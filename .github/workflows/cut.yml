@@ -1,0 +1,22 @@
+name: Cut out example photos
+on:
+  push:
+    paths: ['tools/cut-urls.json', 'tools/cut.py', '.github/workflows/cut.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install onnxruntime pillow numpy
+      - run: curl -sSL -o isnet.onnx https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx
+      - run: python tools/cut.py
+      - run: |
+          git config user.name "tangaza-bot"; git config user.email "actions@users.noreply.github.com"
+          git add cut tools/sheets; git commit -m "Cut out the example photos (ISNet)" || echo nothing
+          git pull --rebase && git push
