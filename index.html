@@ -268,7 +268,7 @@ header{position:relative}.hdrBtns{position:absolute;right:14px;top:50%;transform
 .learn-list button:hover{border-color:#8B3DFF}.learn-list small{color:#888;white-space:nowrap}
 #coach{position:fixed;z-index:120;background:#18191B;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:15px;line-height:1.4}
 #coach[hidden]{display:none}#coach p{margin:8px 0 12px}
-.co-h{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;color:#E9D5FF}.co-h button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+.co-h{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;color:#E9D5FF}.co-m{display:flex;gap:12px;align-items:flex-start;margin:8px 0 4px}.co-m p{margin:0;flex:1}.co-vw{flex:0 0 104px}.co-v{display:block;width:104px;border-radius:10px;background:#000;box-shadow:0 0 0 2px #F2B705}@media(max-width:760px){.co-vw{flex-basis:88px}.co-v{width:88px}}.co-h button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
 .co-f{display:flex;align-items:center;gap:8px}.co-f span{flex:1;color:#aaa;font-size:12px}
 .co-f button{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;background:#2E3035;color:#fff}.co-f .co-next{background:#2BD47D;color:#08311d}
 .coachHi{outline:3px solid #2BD47D!important;outline-offset:3px;animation:cohi 1.2s ease-in-out infinite;position:relative;z-index:5}
@@ -336,7 +336,7 @@ header{position:relative}.hdrBtns{position:absolute;right:14px;top:50%;transform
 .st-fx .fx-highlight b{background:#FFD23F;padding:0 4px}
 .st-layers{display:flex;flex-direction:column;gap:4px}
 .st-layer{display:flex;align-items:center;gap:6px;border:1px solid #eceef1;border-radius:8px;padding:6px 8px;font-size:12.5px;cursor:pointer;background:#fff}
-.st-layer:not(.on) button[data-lyr]{display:none}.st-layer .lst{margin-left:auto;font-size:12px;opacity:.7}.st-layer.on .lst{display:none}.st-layer.on{box-shadow:0 0 0 2px var(--brand) inset}
+.st-layer{flex-wrap:wrap}.lyr-acts{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.lyr-acts button{min-height:38px;border:1px solid #d9dce1;border-radius:8px;background:#f7f8fa;font:inherit;font-size:13px;font-weight:600;color:#18191B;cursor:pointer}.lyr-acts button:active{background:#eceff3}.st-layer .lst{margin-left:auto;font-size:12px;opacity:.7}.st-layer.on .lst{display:none}.st-layer.on{box-shadow:0 0 0 2px var(--brand) inset}
 .st-layer:hover{border-color:#c9b3ff}.st-layer.on{border-color:#8B3DFF;background:#f4edff}.st-layer.off{opacity:.5}
 .st-layer .ln{font-weight:700;min-width:58px}.st-layer .lt{flex:1;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-layer button{border:none;background:none;cursor:pointer;font-size:12px;padding:2px 4px;border-radius:4px}.st-layer button:hover{background:#eee}
@@ -457,7 +457,7 @@ body:not(.simpleUI) [data-simple="0"],.simpleUI [data-simple="1"],body:not(.simp
 @media(max-width:600px){.psg-h{flex-wrap:wrap}.psg-h>div{flex:1 1 calc(100% - 60px);min-width:0}.psg-h .psg-learn{order:3}}
 @media(max-width:350px){.st-top{gap:2px;padding:0 3px}.st-top .st-btn{padding:7px 6px;min-width:34px}.st-top .st-ic{width:32px}}
 #stToolbar .doneBtn{background:var(--brand);color:#fff;font-weight:800;padding:0 16px}
-@media(max-width:760px){.st-layer button[data-lyr]{min-width:36px;min-height:36px;font-size:16px}.st-layer{gap:4px}}
+@media(max-width:760px){.lyr-acts button{min-height:40px;font-size:14px}.st-layer{gap:4px}}
 /* ---- v43: hero, fun, install ---- */
 header p{display:none}
 .tzHero{position:relative;background:var(--brand);color:#fff;overflow:hidden;isolation:isolate}
@@ -5511,8 +5511,9 @@ function renderDrawer(){
     h = head('Layers', 'Top of the list = in front. Tap a row to choose it; its buttons appear.') + `<div class="st-layers">${els.map((e, i) => i).reverse().map(i => { const e = els[i];
       const label = e.text ? esc(String(e.text).slice(0, 26)) : e.type === 'icon' ? e.name : e.type === 'emoji' ? e.ch : '';
       return `<div class="st-layer${e === el ? ' on' : ''}${e.hidden ? ' off' : ''}" data-layer="${i}"><span class="ln">${elName(e)}</span><span class="lt">${label}</span>
-        <span class="lst">${e.hidden ? '◌' : ''}${e.locked ? '🔒' : ''}</span><button data-lyr="up" data-i="${i}" title="Forward">▲</button><button data-lyr="down" data-i="${i}" title="Backward">▼</button>
-        <button data-lyr="hide" data-i="${i}" title="Hide or show">${e.hidden ? '◌' : '👁'}</button><button data-lyr="lock" data-i="${i}" title="Lock">${e.locked ? '🔒' : '🔓'}</button></div>`; }).join('')}</div>`;
+        <span class="lst">${e.hidden ? 'hidden' : ''}${e.hidden && e.locked ? ' · ' : ''}${e.locked ? 'locked' : ''}</span>${e === el ? `<div class="lyr-acts">
+        <button data-lyr="up" data-i="${i}">Forward</button><button data-lyr="top" data-i="${i}">To front</button><button data-lyr="down" data-i="${i}">Backward</button><button data-lyr="bottom" data-i="${i}">To back</button>
+        <button data-lyr="hide" data-i="${i}">${e.hidden ? 'Show' : 'Hide'}</button><button data-lyr="lock" data-i="${i}">${e.locked ? 'Unlock' : 'Lock'}</button></div>` : ''}</div>`; }).join('')}</div>`;
   } else if (k === 'fx' && isText(el)){
     const fx = el.stroke ? (el.color === 'rgba(0,0,0,0)' ? 'hollow' : 'outline') : el.glow ? 'glow' : (el.tshadow || (el.sh && !el.sh.off)) ? 'shadow' : el.hl ? 'highlight' : 'none';
     h = head('Text effects') + `<div class="st-grid3 st-fx">${[['none','Aa','None'],['shadow','Aa','Shadow'],['outline','Aa','Outline'],['hollow','Aa','Hollow'],['glow','Aa','Glow'],['highlight','Aa','Highlight']]
@@ -5711,7 +5712,9 @@ function layerClick(op, i){
   else if (op === 'lock') el.locked = !el.locked;
   else if (op === 'up' && i < els.length - 1){ els.splice(i, 1); els.splice(i + 1, 0, el); }
   else if (op === 'down' && i > 0){ els.splice(i, 1); els.splice(i - 1, 0, el); }
-  renderDrawer(); renderToolbar(); render();
+  else if (op === 'top'){ els.splice(i, 1); els.push(el); }
+  else if (op === 'bottom'){ els.splice(i, 1); els.unshift(el); }
+  edit.sel = el; renderDrawer(); renderToolbar(); render();
 }
 function applyProp(input){
   const el = edit.sel; if (!el) return; const k = input.dataset.p, s = edit.scene.s;
@@ -6290,8 +6293,13 @@ function coachShow(){
     let b = $('coach'); if (!b){ b = document.createElement('div'); b.id = 'coach'; document.body.appendChild(b); }
     const tg = [...document.querySelectorAll(st.sel)].find(e => e.offsetParent !== null) || document.querySelector(st.sel), last = COACH.i === L.steps.length - 1;
     if (tg){ tg.classList.add('coachHi'); tg.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'}); }
-    b.innerHTML = `<div class="co-h"><span>${L.t}</span><button data-coach="x" aria-label="Close">×</button></div><p>${st.txt}</p>
+    const vsrc = 'lessons/' + COACH.lesson + '.mp4', oldV = b.querySelector('video.co-v');   /* v59: a short video of the whole lesson plays in the box, like Photoshop's tips */
+    b.innerHTML = `<div class="co-h"><span>${L.t}</span><button data-coach="x" aria-label="Close">×</button></div><div class="co-m"><div class="co-vw"></div><p>${st.txt}</p></div>
       <div class="co-f"><span>${COACH.i + 1} / ${L.steps.length}</span>${COACH.i ? '<button data-coach="back">Back</button>' : ''}<button class="co-next" data-coach="next">${last ? 'Finish ✓' : 'Next →'}</button></div>`;
+    const vbox = b.querySelector('.co-vw');
+    if (oldV && oldV.dataset.src === vsrc) vbox.appendChild(oldV);
+    else { const v = document.createElement('video'); v.className = 'co-v'; v.dataset.src = vsrc; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+      v.onerror = () => vbox.remove(); v.src = vsrc; vbox.appendChild(v); const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
     b.hidden = false;
     const r = tg ? tg.getBoundingClientRect() : null, vw = window.innerWidth, vh = window.innerHeight, bw = Math.min(330, vw - 20);
     b.style.width = bw + 'px';
