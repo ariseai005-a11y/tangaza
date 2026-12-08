@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Tangaza — Admin</title>
+<style>
+:root{--g:#0B6E4F;--gd:#074A35;--y:#F2B705;--ink:#17211C;--mut:#5D6B64;--line:#DCE5E0;--bg:#F2F6F3;--red:#B42318}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(90deg,var(--gd),var(--g));color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header h1{margin:0;font-size:19px}header .who{margin-left:auto;font-size:13px;opacity:.92;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.role{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:800;font-size:12px}.role.owner{background:var(--y);color:var(--ink)}.role.team{background:#fff;color:var(--g)}
+main{max-width:1180px;margin:0 auto;padding:14px}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font:700 14px inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+nav.tabs button[aria-selected=true]{background:var(--g);border-color:var(--g);color:#fff}
+nav.tabs .n{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--y);color:var(--ink);font-size:12px}
+section.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+section.card h2{margin:0 0 4px;font-size:18px}section.card p.sub{margin:0 0 12px;color:var(--mut);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}.kpi b{display:block;font-size:26px;line-height:1.1}.kpi span{color:var(--mut);font-size:13px}
+.kpi.warn{border-color:var(--y);background:#FFF9E6}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:700 14px inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
+.btn.g{background:var(--g);border-color:var(--g);color:#fff}.btn.r{color:var(--red);border-color:#F3C2BD}.btn.y{background:var(--y);border-color:var(--y)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font:inherit;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;color:var(--mut);font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px 6px;border-bottom:1px solid #EEF2EF;vertical-align:top}.wrap{overflow-x:auto}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;background:#EEF2EF}.pill.ok{background:#E3F4EA;color:var(--g)}.pill.bad{background:#FDECEA;color:var(--red)}.pill.wait{background:#FFF4D6;color:#8A6100}.pill.pro{background:#FFF1C9;color:#6B4E00}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:6px}.bars i{flex:1;background:var(--g);border-radius:4px 4px 0 0;min-height:2px;position:relative}.bars i:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:11px;padding:2px 6px;border-radius:6px;white-space:nowrap;font-style:normal}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #E6ECE8}.list{list-style:none;margin:0;padding:0}
+.muted{color:var(--mut)}.small{font-size:12.5px}.team-mark{background:#FFF4D6;border-left:4px solid var(--y)}
+.codes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.codes code{font:800 16px ui-monospace,Menlo,monospace;background:#EEF5F1;padding:6px 10px;border-radius:8px}
+.design-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.dg{border:1.5px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:6px}.dg.hid{background:#F6F6F6;opacity:.85}.dg b{font-size:14px}
+.thumb{width:64px;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#EEF2EF}
+#login{max-width:420px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+#login h2{margin:0 0 6px}#login input{width:100%;margin:6px 0}#login .btn{width:100%;margin-top:8px;padding:12px}
+.msg{padding:10px 12px;border-radius:10px;background:#FDECEA;color:var(--red);font-weight:700;margin:8px 0}.msg.ok{background:#E3F4EA;color:var(--g)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}#toast.on{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>🛡️ Tangaza Admin</h1><div class="who" id="who"></div></header>
+<main>
+  <div id="login" hidden>
+    <h2>Admin log in</h2>
+    <p class="muted">Only Tangaza admins can open this page. Use the same account as in the Tangaza app.</p>
+    <input id="lEmail" type="email" placeholder="Email" autocomplete="username">
+    <input id="lPass" type="password" placeholder="Password" autocomplete="current-password">
+    <div id="lMsg"></div>
+    <button class="btn g" id="lGo">Log in</button>
+    <button class="btn" id="lGoogle">Continue with Google</button>
+  </div>
+  <div id="noaccess" hidden><section class="card"><h2>⛔ Not an admin</h2><p class="sub">This account is not a Tangaza admin. Ask an Own Administrator to add your email.</p><button class="btn" data-act="logout">Log out</button></section></div>
+  <div id="app" hidden>
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <div id="view"></div>
+  </div>
+</main>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const URL_ = 'https://mjncniodslawenxgkbrh.supabase.co', KEY = 'sb_publishable_UsTudCdfdL5W2JqLyLWE7g_PyPQ4VBB';
+const STYLES = ["Sale","Magazine","Mega Promo","Clean Card","Split","Elegant","Full Photo","Boutique","Pop","Coupon","Neon Night","Bold Frame","Side Panel","Polaroid","Dreamscape (AI)","Gallery (AI)","Spotlight (AI)","Storybook (AI)","Cinema","Kitenge","Luxe","Big Type","Billboard","Stamp","Tilt","Bubbles","Cover","Swiss","Retro","Kraft","Glass Card","Newspaper","Sticker","Waves","Corner","Film Strip","Price First","Duo","Ribbon","Hazard Sale","Neon Glow","Price Tag","Imigongo","Golden Hour","Flash Deal","Clean Studio","Kitenge Royale","Midnight Neon","Magazine Cover","Fresh Market","Pastel Bloom","Tech Spec","Big Price","Elegant Minimal","Fiesta","Kigali Nights","City Tower","Convention Gold","Arena Hype","Made in Kigali","Market Sticker","Eco Park Fresh","Skyline Glass","Cover Star","Pop Echo","Neon Outline","Split Poster","Fountain Plaza","Glitch City","Big Word","Sticker Bomb","Concert Live","Wedding & Gala","Kigali Summit","Worship Night","Match Day","Graduation","Culture Festival","Grand Opening","Comedy Show","Birthday Party","Countdown","Aurora Glass","Ivory Gold","Sunburst Pop","Retro Sunset","Kitenge Frame","Hills Sunrise","Gold Night","Brush Stroke","Duotone Price","Imigongo Arch","Topo Tech","Ribbon Party"];
+const TPLS = [["clothes","👗 Clothes"],["shoes","👟 Shoes"],["food","🍢 Food menu"],["build","🧱 Builder / Painter"],["hardware","🛠️ Hardware shop"],["salon","💇 Salon & beauty"],["phones","📱 Phones & electronics"],["solar","☀️ Solar & energy"],["harvest","🌽 Harvest (farmers)"],["property","🏠 House / room for rent"],["jobs","💼 Job vacancy"],["tailor","🧵 Tailor & fashion"],["bakery","🎂 Cakes & bakery"],["garage","🔧 Garage & mechanics"],["tutoring","📚 Classes & training"],["event","📣 Event / announcement"],["general","🛍️ Any product"]];
+const THEMES = [["green","Tangaza Green"],["dark","Dark (night)"],["sunset","Kigali Sunset"],["kivu","Lake Kivu"],["imigongo","Imigongo"],["coffee","Rwandan Coffee"],["hills","Thousand Hills"]];
+const FONTS = [["system","Phone's normal font"],["inter","Inter"],["poppins","Poppins"],["nunito","Nunito"],["montserrat","Montserrat"]];
+const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const frw = n => Number(n || 0).toLocaleString('en-US') + ' Frw', day = t => t ? new Date(t).toLocaleString('en-GB', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '—';
+const sb = window.supabase.createClient(URL_, KEY, {auth:{persistSession:true, autoRefreshToken:true, storageKey:'tangaza.admin.auth'}});
+const S = {role:null, me:null, tab:null, cfg:{}, range:30};
+function toast(t){ const n = $('toast'); n.textContent = t; n.classList.add('on'); clearTimeout(n.__t); n.__t = setTimeout(() => n.classList.remove('on'), 2400); }
+async function rpc(name, args){ const {data, error} = await sb.rpc(name, args || {}); if (error) throw error; return data; }
+async function sel(table, q){ let x = sb.from(table).select(q && q.cols || '*'); if (q && q.order) x = x.order(q.order, {ascending:!!q.asc}); if (q && q.limit) x = x.limit(q.limit); if (q && q.gte) x = x.gte(q.gte[0], q.gte[1]); const {data, error} = await x; if (error) throw error; return data || []; }
+const ask = (t, def) => { const v = prompt(t, def || ''); return v == null ? null : v.trim(); };
+
+/* ---------- log in ---------- */
+async function start(){
+  const {data} = await sb.auth.getSession(); S.me = data.session ? data.session.user : null;
+  if (!S.me){ $('login').hidden = false; $('app').hidden = true; $('noaccess').hidden = true; $('who').innerHTML = ''; return; }
+  let plan = null; try { plan = await rpc('my_plan'); } catch(e){}
+  S.role = plan && plan.admin; $('login').hidden = true;
+  $('who').innerHTML = `${esc(S.me.email)} ${S.role ? `<span class="role ${S.role}">${S.role === 'owner' ? 'Own Administrator' : 'Arise Team'}</span>` : ''} <button class="btn" data-act="logout">Log out</button>`;
+  if (!S.role){ $('noaccess').hidden = false; $('app').hidden = true; return; }
+  $('noaccess').hidden = true; $('app').hidden = false;
+  try { (await sel('app_config')).forEach(r => S.cfg[r.key] = r.value); } catch(e){}
+  tabs(); go(S.tab || (S.role === 'owner' ? 'overview' : 'customers'));
+}
+$('lGo').onclick = async () => { $('lMsg').innerHTML = ''; const {error} = await sb.auth.signInWithPassword({email:$('lEmail').value.trim(), password:$('lPass').value});
+  if (error){ $('lMsg').innerHTML = `<div class="msg">${esc(/Invalid/i.test(error.message) ? 'Wrong email or password.' : error.message)}</div>`; return; } start(); };
+$('lGoogle').onclick = () => sb.auth.signInWithOAuth({provider:'google', options:{redirectTo:location.href.split('#')[0]}});
+$('lPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('lGo').click(); });
+document.addEventListener('click', async e => { if (e.target.closest('[data-act="logout"]')){ await sb.auth.signOut(); S.role = null; start(); } });
+
+/* ---------- tabs (what each role can see) ---------- */
+const TABS = {owner:[['overview','📊 Overview'],['payments','💰 Payments'],['codes','🎟️ Free codes'],['customers','👥 Customers'],['designs','🎨 Designs'],['settings','⚙️ Settings'],['admins','🛡️ Admins'],['log','📝 Activity']],
+  team:[['customers','👥 Customers'],['designs','🎨 Designs'],['log','📝 My activity']]};
+function tabs(extra){ $('tabs').innerHTML = TABS[S.role].map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${n}${extra && extra[k] ? `<span class="n">${extra[k]}</span>` : ''}</button>`).join(''); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
+async function go(t){ if (!TABS[S.role].some(x => x[0] === t)) t = TABS[S.role][0][0]; S.tab = t; tabs(S.badges); $('view').innerHTML = '<section class="card"><p class="muted">Loading…</p></section>';
+  try { await VIEWS[t](); } catch(err){ $('view').innerHTML = `<section class="card"><div class="msg">${esc(err.message || err)}</div></section>`; } }
+const VIEWS = {};
+
+/* ---------- 📊 overview (owners) ---------- */
+VIEWS.overview = async () => {
+  const since = new Date(Date.now() - S.range*864e5).toISOString();
+  let ev = [], page = 0; for (;;){ const {data, error} = await sb.from('events').select('at,visitor,kind,detail,tpl,lang,device,src').gte('at', since).order('at', {ascending:false}).range(page*1000, page*1000 + 999); if (error) throw error; ev = ev.concat(data || []); if (!data || data.length < 1000 || page > 30) break; page++; }
+  const real = ev.filter(x => x.src !== 'test'), test = ev.length - real.length;
+  const [cust, pays, codes] = await Promise.all([rpc('admin_customers', {p_search:'', p_limit:1000}), sel('payments', {order:'at'}), sel('free_codes', {order:'created_at'})]);
+  const now = Date.now(), cnt = k => real.filter(x => x.kind === k).length, uniq = new Set(real.filter(x => x.kind === 'visit').map(x => x.visitor)).size;
+  const pro = cust.filter(c => c.pro_until && Date.parse(c.pro_until) > now).length, newAcc = cust.filter(c => Date.parse(c.created_at) > Date.parse(since)).length;
+  const paid = pays.filter(p => p.status === 'confirmed' && Date.parse(p.at) > Date.parse(since)), pend = pays.filter(p => p.status === 'pending');
+  const used = codes.filter(c => c.used_at && Date.parse(c.used_at) > Date.parse(since)).length;
+  const days = []; for (let i = S.range - 1; i >= 0; i--){ const d = new Date(now - i*864e5).toISOString().slice(0, 10); days.push([d, new Set(real.filter(x => x.kind === 'visit' && x.at.slice(0, 10) === d).map(x => x.visitor)).size]); }
+  const mx = Math.max(1, ...days.map(d => d[1]));
+  const group = (rows, key) => { const m = {}; rows.forEach(r => { const v = r[key] || '—'; m[v] = (m[v] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const fails = {}; real.filter(x => x.kind === 'login_failed').forEach(x => { const k = x.detail || '?'; fails[k] = fails[k] || {n:0, last:x.at}; fails[k].n++; if (x.at > fails[k].last) fails[k].last = x.at; });
+  const resets = real.filter(x => x.kind === 'password_reset');
+  const li = (arr, f) => arr.length ? `<ul class="list">${arr.map(f).join('')}</ul>` : '<p class="muted">Nothing yet.</p>';
+  const tl = k => (TPLS.find(t => t[0] === k) || [k, k])[1];
+  $('view').innerHTML = `
+  <div class="row"><span class="muted">Show the last</span>${[1, 7, 30, 90].map(n => `<button class="btn ${S.range === n ? 'g' : ''}" data-range="${n}">${n === 1 ? 'today' : n + ' days'}</button>`).join('')}<span class="muted small">${test ? `(${test} test visits from files are not counted)` : ''}</span></div>
+  <div class="kpis">
+    <div class="kpi"><b>${uniq}</b><span>people visited</span></div>
+    <div class="kpi"><b>${newAcc}</b><span>new accounts</span></div>
+    <div class="kpi"><b>${cnt('download') + cnt('share') + cnt('print')}</b><span>posters saved / shared / printed</span></div>
+    <div class="kpi"><b>${pro}</b><span>customers with Pro now</span></div>
+    <div class="kpi"><b>${cust.filter(c => c.plan_source === 'test' && c.pro_until && Date.parse(c.pro_until) > now).length}</b><span>testers with free Pro</span></div>
+    <div class="kpi"><b>${frw(paid.reduce((a, p) => a + (p.amount || 0), 0))}</b><span>confirmed payments</span></div>
+    <div class="kpi ${pend.length ? 'warn' : ''}"><b>${pend.length}</b><span>payments waiting</span></div>
+    <div class="kpi"><b>${used}</b><span>free codes used</span></div>
+    <div class="kpi ${Object.keys(fails).length ? 'warn' : ''}"><b>${Object.values(fails).reduce((a, f) => a + f.n, 0)}</b><span>wrong passwords</span></div>
+  </div>
+  <section class="card"><h2>People per day</h2><div class="bars">${days.map(d => `<i style="height:${Math.round(d[1]/mx*100)}%" data-t="${d[0]}: ${d[1]}"></i>`).join('')}</div></section>
+  <div class="grid2">
+    <section class="card"><h2>🔐 Wrong passwords (who tried many times)</h2>${li(Object.entries(fails).sort((a, b) => b[1].n - a[1].n), ([em, f]) => `<li><span>${esc(em)}</span><span><b>${f.n}×</b> <span class="muted small">${day(f.last)}</span></span></li>`)}
+      <h2 style="margin-top:12px">📧 Asked for a new password</h2>${li(resets.slice(0, 20), r => `<li><span>${esc(r.detail || '?')}</span><span class="muted small">${day(r.at)}</span></li>`)}</section>
+    <section class="card"><h2>Who made an account (latest)</h2>${li(cust.slice(0, 12), c => `<li><span>${esc(c.email)}${c.business ? ` · <span class="muted">${esc(c.business)}</span>` : ''}</span><span class="muted small">${day(c.created_at)}</span></li>`)}</section>
+    <section class="card"><h2>Who paid (latest)</h2>${li(pays.filter(p => p.status === 'confirmed').slice(0, 12), p => `<li><span>${esc(p.email)} · ${frw(p.amount)}</span><span class="muted small">${day(p.at)}</span></li>`)}</section>
+    <section class="card"><h2>Free codes used</h2>${li(codes.filter(c => c.used_at).slice(0, 12), c => `<li><span><code>${esc(c.code)}</code> → ${esc(c.used_email)}</span><span class="muted small">by ${esc(c.created_by)} · ${day(c.used_at)}</span></li>`)}</section>
+    <section class="card"><h2>Types of work used</h2>${li(group(real.filter(x => x.kind === 'category'), 'detail').slice(0, 10), ([k, n]) => `<li><span>${esc(tl(k))}</span><b>${n}</b></li>`)}</section>
+    <section class="card"><h2>Languages · phones or computers</h2>${li(group(real.filter(x => x.kind === 'visit'), 'lang'), ([k, n]) => `<li><span>${esc(k)}</span><b>${n}</b></li>`)}${li(group(real.filter(x => x.kind === 'visit'), 'device'), ([k, n]) => `<li><span>${esc(k)}</span><b>${n}</b></li>`)}</section>
+    <section class="card"><h2>Where Pro was asked (paywall)</h2>${li(group(real.filter(x => x.kind === 'paywall'), 'detail').slice(0, 8), ([k, n]) => `<li><span>${esc(k)}</span><b>${n}</b></li>`)}</section>
+    <section class="card"><h2>Latest activity</h2>${li(real.slice(0, 15), x => `<li><span>${esc(x.kind)}${x.detail ? ` · <span class="muted">${esc(x.detail)}</span>` : ''}</span><span class="muted small">${day(x.at)}</span></li>`)}</section>
+  </div>`;
+  S.badges = {payments:pend.length || 0}; tabs(S.badges);
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-range]'); if (b){ S.range = +b.dataset.range; go('overview'); } });
+
+/* ---------- 💰 payments (owners) ---------- */
+VIEWS.payments = async () => {
+  const pays = await sel('payments', {order:'at'}); const pend = pays.filter(p => p.status === 'pending');
+  const row = p => `<tr><td>${day(p.at)}</td><td>${esc(p.email)}</td><td><b>${frw(p.amount)}</b> · ${p.months} mo</td><td>${esc(p.phone || '')}</td><td>${esc(p.momo_ref || '—')}</td><td><code>${esc(p.ref_code || '')}</code></td>
+    <td>${p.status === 'pending' ? `<button class="btn g" data-pay="${p.id}" data-ok="1">✓ Confirm</button> <button class="btn r" data-pay="${p.id}" data-ok="0">✕ Reject</button>` : `<span class="pill ${p.status === 'confirmed' ? 'ok' : 'bad'}">${p.status}</span> <span class="muted small">${esc(p.decided_by || '')}${p.note ? ' · ' + esc(p.note) : ''}</span>`}</td></tr>`;
+  $('view').innerHTML = `<section class="card"><h2>💰 MoMo payments waiting (${pend.length})</h2><p class="sub">Check your MoMo account: the amount, the phone number and the code (TZ-…) in the message. Then confirm — Pro opens for one month at once. Reject if you did not receive it.</p>
+    <div class="wrap"><table class="tbl"><tr><th>When</th><th>Customer</th><th>Amount</th><th>Paid from</th><th>MoMo ID</th><th>Code</th><th></th></tr>${pend.map(row).join('') || '<tr><td colspan="7" class="muted">No payment is waiting.</td></tr>'}</table></div></section>
+    <section class="card"><h2>All payments</h2><div class="wrap"><table class="tbl"><tr><th>When</th><th>Customer</th><th>Amount</th><th>Paid from</th><th>MoMo ID</th><th>Code</th><th>Status</th></tr>${pays.filter(p => p.status !== 'pending').map(row).join('') || '<tr><td colspan="7" class="muted">None yet.</td></tr>'}</table></div></section>`;
+};
+document.addEventListener('click', async e => { const b = e.target.closest('[data-pay]'); if (!b) return; const ok = b.dataset.ok === '1';
+  const note = ask(ok ? 'Note (optional):' : 'Why do you reject it? (the customer did not pay, wrong amount…)'); if (note === null) return; if (!ok && !note) return toast('Please write why.');
+  try { await rpc('decide_payment', {p_id:+b.dataset.pay, p_ok:ok, p_note:note || null}); toast(ok ? '✓ Confirmed — Pro is open for this customer' : 'Rejected'); go('payments'); } catch(err){ toast(err.message); } });
+
+/* ---------- 🎟️ free codes (owners) ---------- */
+VIEWS.codes = async () => {
+  const codes = await sel('free_codes', {order:'created_at'});
+  $('view').innerHTML = `<section class="card"><h2>🎟️ Make free codes</h2><p class="sub">Each code works <b>one time only</b> and gives Pro for the number of days you choose (normally 30 days = 1 month). Only Own Administrators can make codes.</p>
+    <div class="row"><label>How many <input id="cN" type="number" min="1" max="100" value="1" style="width:80px"></label><label>Days <input id="cD" type="number" min="1" max="366" value="30" style="width:90px"></label>
+    <input id="cNote" placeholder="For whom / why (e.g. Kimironko market demo)" style="flex:1;min-width:220px"><button class="btn g" id="cMake">Make codes</button></div><div id="cNew"></div></section>
+    <section class="card"><h2>All codes (${codes.length})</h2><div class="wrap"><table class="tbl"><tr><th>Code</th><th>Days</th><th>Made by</th><th>Note</th><th>Used by</th><th>Status</th><th></th></tr>
+    ${codes.map(c => `<tr><td><code>${esc(c.code)}</code></td><td>${c.days}</td><td>${esc(c.created_by)}<div class="muted small">${day(c.created_at)}</div></td><td>${esc(c.note || '')}</td><td>${c.used_email ? esc(c.used_email) + `<div class="muted small">${day(c.used_at)}</div>` : '—'}</td>
+      <td>${c.used_at ? '<span class="pill ok">used</span>' : c.active ? '<span class="pill wait">not used yet</span>' : '<span class="pill bad">cancelled</span>'}</td>
+      <td>${!c.used_at && c.active ? `<button class="btn" data-share="${esc(c.code)}">Share</button> <button class="btn r" data-cancel="${esc(c.code)}">Cancel</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">No codes yet.</td></tr>'}</table></div></section>`;
+  $('cMake').onclick = async () => { try { const list = await rpc('create_codes', {p_count:+$('cN').value || 1, p_days:+$('cD').value || 30, p_note:$('cNote').value.trim() || null});
+    $('cNew').innerHTML = `<div class="msg ok">✓ New codes — copy or share them:</div><div class="codes">${(list || []).map(c => `<code>${esc(c)}</code> <button class="btn" data-share="${esc(c)}">Share</button>`).join('')}</div>`; toast('Codes made'); setTimeout(() => go('codes'), 6000); } catch(err){ toast(err.message); } };
+};
+document.addEventListener('click', async e => {
+  const s = e.target.closest('[data-share]'); if (s){ const c = s.dataset.share, t = `Your free Tangaza Pro code: ${c}\nIt gives you one month of Pro. Open Tangaza → 👑 Go Pro → "I have a free code". It works one time only.`;
+    if (navigator.share){ try { await navigator.share({text:t}); } catch(x){} } else { try { await navigator.clipboard.writeText(t); toast('Copied — paste it in WhatsApp'); } catch(x){ prompt('Copy this:', t); } } return; }
+  const c = e.target.closest('[data-cancel]'); if (c){ if (!confirm('Cancel code ' + c.dataset.cancel + '? Nobody will be able to use it.')) return; try { await rpc('cancel_code', {p_code:c.dataset.cancel}); go('codes'); } catch(err){ toast(err.message); } }
+});
+
+/* ---------- 👥 customers (owners + team) ---------- */
+VIEWS.customers = async () => {
+  $('view').innerHTML = `<section class="card"><h2>👥 Customers</h2><p class="sub">${S.role === 'owner' ? 'Search, give or remove Pro, block or unblock (always write why).' : 'Search a customer to help them. You can unblock an account; giving Pro and blocking are for Own Administrators.'}</p>
+    <div class="row"><input id="qS" placeholder="Email, business or phone" style="flex:1;min-width:220px"><button class="btn g" id="qGo">Search</button></div><div id="qRes"></div></section>`;
+  const run = async () => { const list = await rpc('admin_customers', {p_search:$('qS').value.trim(), p_limit:300}); const now = Date.now();
+    $('qRes').innerHTML = `<div class="wrap"><table class="tbl"><tr><th>Customer</th><th>Joined · last log in</th><th>Plan</th><th>Account</th><th></th></tr>${list.map(c => {
+      const pro = c.pro_until && Date.parse(c.pro_until) > now;
+      return `<tr><td><b>${esc(c.email)}</b><div class="muted small">${esc(c.business || '')} ${esc(c.phone || '')}</div></td><td class="small">${day(c.created_at)}<br><span class="muted">${day(c.last_sign_in_at)}</span></td>
+      <td>${pro ? `<span class="pill pro">👑 Pro</span><div class="muted small">until ${day(c.pro_until)}<br>${esc(c.plan_source || '')}</div>` : '<span class="pill">Free</span>'}</td>
+      <td>${c.blocked ? `<span class="pill bad">blocked</span><div class="muted small">${esc(c.block_reason || '')}</div>` : '<span class="pill ok">active</span>'}</td>
+      <td>${S.role === 'owner' ? `<button class="btn" data-pro="${c.id}">Give Pro</button> ${pro ? `<button class="btn r" data-unpro="${c.id}">Remove Pro</button> ` : ''}` : ''}${c.blocked ? `<button class="btn" data-unblock="${c.id}">Unblock</button>` : (S.role === 'owner' ? `<button class="btn r" data-block="${c.id}">Block</button>` : '')}</td></tr>`; }).join('') || '<tr><td colspan="5" class="muted">No customer found.</td></tr>'}</table></div>`; };
+  $('qGo').onclick = () => run().catch(err => toast(err.message)); $('qS').addEventListener('keydown', e => { if (e.key === 'Enter') $('qGo').click(); }); await run();
+};
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-pro],[data-unpro],[data-block],[data-unblock]'); if (!t) return;
+  try {
+    if (t.dataset.pro){ const d = ask('How many days of Pro to give?', '30'); if (!d) return; const r = ask('Why? (e.g. gift, payment by cash)'); if (!r) return toast('Please write why.'); await rpc('set_pro', {p_user:t.dataset.pro, p_days:+d, p_reason:r}); }
+    else if (t.dataset.unpro){ const r = ask('Why remove Pro?'); if (!r) return toast('Please write why.'); await rpc('set_pro', {p_user:t.dataset.unpro, p_days:0, p_reason:r}); }
+    else if (t.dataset.block){ const r = ask('Why block this account? (the customer will see this reason)'); if (!r) return toast('Please write why.'); await rpc('block_user', {p_user:t.dataset.block, p_reason:r}); }
+    else if (t.dataset.unblock){ const r = ask('Why unblock? (optional)') ; if (r === null) return; await rpc('unblock_user', {p_user:t.dataset.unblock, p_reason:r || null}); }
+    toast('✓ Done'); $('qGo').click();
+  } catch(err){ toast(err.message); }
+});
+
+/* ---------- 🎨 designs: hide / show (with a reason), Pro designs, team designs ---------- */
+VIEWS.designs = async () => {
+  const cfg = {}; (await sel('app_config')).forEach(r => cfg[r.key] = r.value); S.cfg = cfg;
+  const hidS = cfg.hidden_styles || [], hidT = cfg.hidden_tpls || [], pro = (cfg.pro_styles || []).map(Number), owner = S.role === 'owner';
+  const team = await sel('team_templates', {cols:'id,name,tpl,fmt,thumb,pro,hidden,hidden_reason,created_by,created_at', order:'created_at'});
+  const hs = i => hidS.find(h => +h.si === i), ht = k => hidT.find(h => h.tpl === k);
+  $('view').innerHTML = `
+  <section class="card"><h2>✨ Designs made by the team (${team.length})</h2><p class="sub">To add one: open the Tangaza app logged in with your admin account → design a poster in the editor → tap <b>⭐ Publish</b> at the top. It appears for customers under “New from the Tangaza team”.</p>
+    <div class="design-grid">${team.map(t => `<div class="dg ${t.hidden ? 'hid' : ''}"><div class="row" style="margin:0">${t.thumb ? `<img class="thumb" src="${esc(t.thumb)}" alt="">` : ''}<div><b>${esc(t.name)}</b><div class="muted small">${esc((TPLS.find(x => x[0] === t.tpl) || ['', t.tpl || 'any'])[1])} · by ${esc(t.created_by)}</div>${t.pro ? '<span class="pill pro">👑 Pro</span>' : ''} ${t.hidden ? `<span class="pill bad">hidden</span><div class="muted small">Why: ${esc(t.hidden_reason || '')}</div>` : ''}</div></div>
+      <div class="row" style="margin:0">${t.hidden ? `<button class="btn" data-tshow="${t.id}">Show</button>` : `<button class="btn" data-thide="${t.id}">Hide</button>`}${owner ? ` <button class="btn r" data-tdel="${t.id}">Delete</button>` : ''}</div></div>`).join('') || '<p class="muted">None yet.</p>'}</div></section>
+  <section class="card"><h2>🗂️ Types of work</h2><p class="sub">A hidden type of work disappears for customers. Always write why — the reason is kept for the team.</p>
+    <div class="design-grid">${TPLS.map(([k, n]) => { const h = ht(k); return `<div class="dg ${h ? 'hid' : ''}"><b>${esc(n)}</b>${h ? `<span class="muted small">Hidden: ${esc(h.reason || '')} (${esc(h.by || '')})</span><button class="btn" data-tplshow="${k}">Show</button>` : `<button class="btn" data-tplhide="${k}">Hide</button>`}</div>`; }).join('')}</div></section>
+  <section class="card"><h2>🖼️ Built-in designs</h2><p class="sub">${owner ? 'Hide a design (with a reason) or make it 👑 Pro.' : 'Hide a design (with a reason). Only Own Administrators choose which designs are Pro.'}</p>
+    <div class="design-grid">${STYLES.map((n, i) => { const h = hs(i), p = pro.includes(i); return `<div class="dg ${h ? 'hid' : ''}"><b>${esc(n)} ${p ? '<span class="pill pro">👑 Pro</span>' : ''}</b>${h ? `<span class="muted small">Hidden: ${esc(h.reason || '')} (${esc(h.by || '')})</span>` : ''}
+      <div class="row" style="margin:0">${h ? `<button class="btn" data-sshow="${i}">Show</button>` : `<button class="btn" data-shide="${i}">Hide</button>`}${owner ? ` <button class="btn ${p ? '' : 'y'}" data-spro="${i}">${p ? 'Make free' : 'Make Pro'}</button>` : ''}</div></div>`; }).join('')}</div></section>`;
+};
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-shide],[data-sshow],[data-spro],[data-tplhide],[data-tplshow],[data-thide],[data-tshow],[data-tdel]'); if (!b) return; const d = b.dataset, c = S.cfg;
+  try {
+    if (d.shide != null){ const r = ask('Why hide “' + STYLES[+d.shide] + '”?'); if (!r) return toast('Please write why.'); await rpc('set_config', {p_key:'hidden_styles', p_value:[...(c.hidden_styles || []), {si:+d.shide, reason:r, by:S.me.email}], p_reason:r}); }
+    else if (d.sshow != null) await rpc('set_config', {p_key:'hidden_styles', p_value:(c.hidden_styles || []).filter(h => +h.si !== +d.sshow), p_reason:'show ' + STYLES[+d.sshow]});
+    else if (d.spro != null){ const i = +d.spro, p = (c.pro_styles || []).map(Number); await rpc('set_config', {p_key:'pro_styles', p_value:p.includes(i) ? p.filter(x => x !== i) : [...p, i], p_reason:(p.includes(i) ? 'free: ' : 'pro: ') + STYLES[i]}); }
+    else if (d.tplhide){ const r = ask('Why hide this type of work?'); if (!r) return toast('Please write why.'); await rpc('set_config', {p_key:'hidden_tpls', p_value:[...(c.hidden_tpls || []), {tpl:d.tplhide, reason:r, by:S.me.email}], p_reason:r}); }
+    else if (d.tplshow) await rpc('set_config', {p_key:'hidden_tpls', p_value:(c.hidden_tpls || []).filter(h => h.tpl !== d.tplshow), p_reason:'show ' + d.tplshow});
+    else if (d.thide){ const r = ask('Why hide this design?'); if (!r) return toast('Please write why.'); await rpc('hide_template', {p_id:d.thide, p_hidden:true, p_reason:r}); }
+    else if (d.tshow) await rpc('hide_template', {p_id:d.tshow, p_hidden:false, p_reason:null});
+    else if (d.tdel){ const r = ask('Delete this design for ever? Write why:'); if (!r) return; await rpc('delete_template', {p_id:d.tdel, p_reason:r}); }
+    toast('✓ Saved — customers see it the next time they open Tangaza'); go('designs');
+  } catch(err){ toast(err.message); }
+});
+
+/* ---------- ⚙️ settings (owners) ---------- */
+VIEWS.settings = async () => {
+  const c = {}; (await sel('app_config')).forEach(r => c[r.key] = r.value); S.cfg = c; const pr = c.promo || {}, mm = c.momo || {}, ap = c.auto_pay || {};
+  const tp = c.test_period || {};
+  $('view').innerHTML = `<section class="card"><h2>🧪 Testing period</h2><p class="sub">While it is ON, Pro costs <b>0 Frw</b>: customers log in and tap “Get Pro for 0 Frw”. Their Pro ends on the last day, then the normal price starts by itself — no new app needed.</p>
+    <div class="row"><label><input type="checkbox" id="tOn" ${tp.on ? 'checked' : ''}> Testing period is ON</label><label>Last day <input id="tUntil" type="date" value="${tp.until ? String(tp.until).slice(0, 10) : ''}"></label>
+    <input id="tLabel" placeholder="Name shown to customers" value="${esc(tp.label || 'Testing period')}" style="flex:1;min-width:200px"></div>
+    <button class="btn g" id="tSave">Save testing period</button></section>
+    <section class="card"><h2>🚀 Publish date (NEW badges)</h2><p class="sub">New designs show a <b>NEW</b> badge: <b>blue</b> for the first 14 days, <b>red</b> from day 14 to day 30, then it disappears by itself. Set the day the app goes public; the days count from it. Empty = the badges always show (before publishing).</p>
+    <div class="row"><label>Publish day <input id="lDate" type="date" value="${c.launch_date ? String(c.launch_date).slice(0, 10) : ''}"></label>${c.launch_date ? `<span class="muted small">NEW badges turn red on ${new Date(Date.parse(c.launch_date) + 14*864e5).toLocaleDateString('en-GB', {day:'numeric', month:'short'})} and end on ${new Date(Date.parse(c.launch_date) + 30*864e5).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'})}</span>` : ''}</div>
+    <button class="btn g" id="lSave">Save publish date</button></section>
+    <section class="card"><h2>💳 Payments and price</h2>
+    <div class="row"><label><input type="checkbox" id="sOn" ${c.payments_on !== false ? 'checked' : ''}> Payments are ON (customers must pay for Pro, except with a free code)</label></div>
+    <div class="row"><label>Pro price per month <input id="sPrice" type="number" min="0" step="100" value="${+c.price || 2000}" style="width:120px"> Frw</label></div>
+    <h2 style="margin-top:14px">🎉 Promotion</h2><p class="sub">A lower price for a short time (e.g. 1,000 Frw until the end of the month). Leave the price empty to stop it.</p>
+    <div class="row"><label>Promo price <input id="sPP" type="number" min="0" step="100" value="${pr && pr.price || ''}" style="width:120px"> Frw</label><label>Until <input id="sPU" type="date" value="${pr && pr.until ? String(pr.until).slice(0, 10) : ''}"></label><input id="sPL" placeholder="Name shown to customers, e.g. December promotion" value="${esc(pr && pr.label || '')}" style="flex:1;min-width:220px"></div>
+    <h2 style="margin-top:14px">📱 MoMo that receives payments</h2><div class="row"><select id="sMK"><option value="code" ${mm.kind !== 'number' ? 'selected' : ''}>MoMo Pay code</option><option value="number" ${mm.kind === 'number' ? 'selected' : ''}>MoMo phone number</option></select><input id="sMN" placeholder="e.g. 002680" value="${esc(mm.number || '')}"><input id="sMA" placeholder="Name on the MoMo account" value="${esc(mm.name || '')}" style="flex:1;min-width:200px"></div>
+    <h2 style="margin-top:14px">💳 Automatic online payment (later)</h2><div class="row"><label><input type="checkbox" id="sAO" ${ap.on ? 'checked' : ''}> Show “Pay online”</label><input id="sAU" placeholder="Payment page link from the payment company (https://…)" value="${esc(ap.url || '')}" style="flex:1;min-width:260px"></div>
+    <button class="btn g" id="sSavePay">Save payments</button></section>
+    <section class="card"><h2>🎨 Look of the app</h2>
+    <div class="row"><label>Default theme <select id="sTh">${THEMES.map(([k, n]) => `<option value="${k}" ${c.default_theme === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    <label>Font of the app <select id="sFo">${FONTS.map(([k, n]) => `<option value="${k}" ${c.app_font === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
+    <div class="row"><input id="sNo" placeholder="Message for all customers (empty = no message)" value="${esc(c.notice || '')}" style="flex:1;min-width:260px"></div>
+    <button class="btn g" id="sSaveLook">Save look</button><p class="muted small">Customers who chose their own theme keep it.</p></section>`;
+  const save = async pairs => { const why = ask('Why this change? (kept in the activity log)', ''); if (why === null) return;
+    try { for (const [k, v] of pairs) if (JSON.stringify(c[k]) !== JSON.stringify(v)) await rpc('set_config', {p_key:k, p_value:v, p_reason:why || null}); toast('✓ Saved'); go('settings'); } catch(err){ toast(err.message); } };
+  $('sSavePay').onclick = () => { const pp = +$('sPP').value, pu = $('sPU').value;
+    if (pp && !pu) return toast('Choose until when the promotion runs.');
+    const mn = $('sMN').value.trim(), mk = $('sMK').value; if (mn && mk === 'number' && mn.replace(/\D/g, '').length < 9) return toast('The MoMo number looks too short.');
+    const au = $('sAU').value.trim(); if (au && !/^https:\/\//.test(au)) return toast('The payment link must start with https://');
+    save([['payments_on', $('sOn').checked], ['price', +$('sPrice').value || 2000], ['promo', pp ? {price:pp, until:pu + 'T21:59:59Z', label:$('sPL').value.trim()} : null],
+      ['momo', {number:mn, name:$('sMA').value.trim(), kind:mk}], ['auto_pay', {on:$('sAO').checked && !!au, url:au}]]); };
+  $('tSave').onclick = () => { const u = $('tUntil').value; if ($('tOn').checked && !u) return toast('Choose the last day of the testing period.');
+    save([['test_period', {on:$('tOn').checked, until:u ? u + 'T21:59:59Z' : null, label:$('tLabel').value.trim() || 'Testing period'}]]); };
+  $('lSave').onclick = () => { const d = $('lDate').value; save([['launch_date', d ? d + 'T00:00:00+02:00' : null]]); };
+  $('sSaveLook').onclick = () => save([['default_theme', $('sTh').value], ['app_font', $('sFo').value], ['notice', $('sNo').value.trim()]]);
+};
+
+/* ---------- 🛡️ admins (owners) ---------- */
+VIEWS.admins = async () => {
+  const st = await sel('staff', {order:'added_at', asc:true});
+  $('view').innerHTML = `<section class="card"><h2>🛡️ Admins</h2><p class="sub"><b>Own Administrator</b>: everything. <b>Arise Team</b>: help customers, hide/show designs (with a reason), add designs — every change is written in the Activity log. The person must log in with this same email.</p>
+    <div class="wrap"><table class="tbl"><tr><th>Email</th><th>Role</th><th>Added</th><th></th></tr>${st.map(a => `<tr><td>${esc(a.email)}</td><td><span class="role ${a.role}">${a.role === 'owner' ? 'Own Administrator' : 'Arise Team'}</span></td><td class="small muted">${day(a.added_at)} · ${esc(a.added_by || '')}</td>
+      <td>${a.email !== S.me.email.toLowerCase() ? `<button class="btn r" data-unstaff="${esc(a.email)}">Remove</button>` : '<span class="muted small">you</span>'}</td></tr>`).join('')}</table></div>
+    <div class="row"><input id="aE" type="email" placeholder="Email of the new admin" style="flex:1;min-width:220px"><select id="aR"><option value="team">Arise Team</option><option value="owner">Own Administrator</option></select><button class="btn g" id="aAdd">Add</button></div></section>`;
+  $('aAdd').onclick = async () => { const em = $('aE').value.trim().toLowerCase(); if (!/^\S+@\S+\.\S+$/.test(em)) return toast('Type a correct email.');
+    if ($('aR').value === 'owner' && !confirm('Give ALL rights to ' + em + '?')) return; try { await rpc('set_staff', {p_email:em, p_role:$('aR').value}); toast('✓ Added'); go('admins'); } catch(err){ toast(err.message); } };
+};
+document.addEventListener('click', async e => { const b = e.target.closest('[data-unstaff]'); if (!b) return; if (!confirm('Remove ' + b.dataset.unstaff + ' from the admins?')) return;
+  try { await rpc('set_staff', {p_email:b.dataset.unstaff, p_role:null}); toast('Removed'); go('admins'); } catch(err){ toast(err.message); } });
+
+/* ---------- 📝 activity log ---------- */
+VIEWS.log = async () => {
+  const log = await sel('admin_log', {order:'at', limit:400}); const teamN = log.filter(l => l.role === 'team').length;
+  const nice = l => { const d = l.details || {}; return esc(Object.entries(d).filter(([, v]) => v != null && v !== '').map(([k, v]) => k + ': ' + (typeof v === 'object' ? JSON.stringify(v).slice(0, 120) : v)).join(' · ')); };
+  $('view').innerHTML = `<section class="card"><h2>📝 ${S.role === 'owner' ? 'Everything the admins changed' : 'What you changed'}</h2>${S.role === 'owner' ? `<p class="sub">Changes made by <b>Arise Team</b> admins are marked in yellow (${teamN}).</p>` : ''}
+    <div class="wrap"><table class="tbl"><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr>${log.map(l => `<tr class="${l.role === 'team' ? 'team-mark' : ''}"><td class="small">${day(l.at)}</td><td>${esc(l.email)} <span class="role ${l.role}">${l.role === 'owner' ? 'Own' : 'Team'}</span></td><td><b>${esc(l.action.replace(/_/g, ' '))}</b></td><td class="small">${nice(l)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Nothing yet.</td></tr>'}</table></div></section>`;
+};
+
+sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT') start(); });
+start();
+})();
+</script>
+</body>
+</html>

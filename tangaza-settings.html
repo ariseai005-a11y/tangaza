@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tangaza — Team settings</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f7f5;color:#1d1f1e}
+header{background:#0B6E4F;color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9}
+main{max-width:860px;margin:0 auto;padding:16px}
+section{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+h2{margin:0 0 10px;font-size:19px;display:flex;gap:10px;align-items:center}
+h2 span{background:#F2B705;color:#1d1f1e;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 30px}
+label.f{display:block;font-weight:700;margin:14px 0 4px}
+.help{color:#5b625f;font-size:14px;margin:2px 0 6px}
+input[type=text],input[type=tel],input[type=url],input[type=number],select,textarea{width:100%;padding:11px 12px;border:1.5px solid #d5dad7;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:70px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.checks label{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1.5px solid #e3e6e4;border-radius:10px;cursor:pointer}
+.checks input{width:18px;height:18px}
+.radio{display:flex;gap:10px;flex-wrap:wrap}.radio label{flex:1 1 200px;border:1.5px solid #e3e6e4;border-radius:12px;padding:10px 12px;cursor:pointer}
+.radio label:has(input:checked),.checks label:has(input:checked){border-color:#0B6E4F;background:#f1faf5}
+.btn{border:0;border-radius:999px;padding:12px 18px;font:800 16px inherit;font-family:inherit;cursor:pointer;background:#e9ecea;color:#1d1f1e}
+.btn.green{background:#0B6E4F;color:#fff}.btn.big{width:100%;padding:16px;font-size:18px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.file{display:block;border:2px dashed #0B6E4F;border-radius:14px;padding:22px;text-align:center;background:#f1faf5;cursor:pointer;font-weight:700;color:#0B6E4F}
+.file input{display:none}
+.ok{color:#0B6E4F;font-weight:700}.bad{color:#b3261e;font-weight:700}
+.words{width:100%;border-collapse:collapse;font-size:14px}.words th{text-align:left;padding:6px 4px;color:#5b625f}
+.words td{padding:4px}.words input{padding:8px}.words .x{background:#fde8e6;color:#b3261e;border:0;border-radius:8px;padding:8px 10px;cursor:pointer}
+.wordsWrap{overflow-x:auto}
+.steps li{margin:4px 0}
+#lock[hidden],#form[hidden]{display:none}
+.sum{background:#fff7e0;border:1px solid #F2B705;border-radius:12px;padding:12px 14px;font-size:14px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><h1>⚙️ Tangaza — Team settings</h1><p>Change the app without touching any code. Only for the Tangaza team — customers never see this page.</p></header>
+<main>
+  <section>
+    <h2><span>1</span>Open the app file</h2>
+    <p class="help">Choose the app file <b>index.html</b> (in Google Drive: <i>Mission-M-001 Tangaza › app</i>). Nothing is sent anywhere — everything stays on this computer.</p>
+    <label class="file">📂 Choose index.html<input type="file" id="pick" accept=".html,text/html"></label>
+    <p id="pickMsg"></p>
+  </section>
+
+  <div id="form" hidden>
+  <section>
+    <h2><span>2</span>How customers start</h2>
+    <div class="radio">
+      <label><input type="radio" name="simple" value="1"> <b>Simple (recommended)</b><br><small>Only the main tools. Customers tap “➕ More tools” to see everything.</small></label>
+      <label><input type="radio" name="simple" value="0"> <b>All tools</b><br><small>Every tool shows from the start.</small></label>
+    </div>
+    <label class="f">Sizes shown first (in Simple)</label>
+    <p class="help">The other sizes appear when the customer taps “➕ More sizes”.</p>
+    <div class="checks" id="sizes"></div>
+    <label class="f">How many designs to show first (in Simple)</label>
+    <p class="help">The rest appear with “See all designs”. Write 0 to show all of them.</p>
+    <input type="number" id="nDesigns" min="0" max="60">
+    <label class="f">Start language</label>
+    <p class="help">Used the first time. Customers can still change the language.</p>
+    <select id="lang"><option value="en">English</option><option value="rw">Kinyarwanda</option><option value="fr">Français</option><option value="sw">Kiswahili</option></select>
+  </section>
+
+  <section>
+    <h2><span>3</span>Types of work</h2>
+    <p class="help">Untick a type of work to hide it from customers. Tick it again to bring it back.</p>
+    <div class="checks" id="works"></div>
+  </section>
+
+  <section>
+    <h2><span>4</span>Messages and contacts</h2>
+    <label class="f">Message for all customers (optional)</label>
+    <p class="help">A yellow line at the top of the app, for example: “New: Christmas designs are here!”</p>
+    <input type="text" id="notice" maxlength="160">
+    <label class="f">Help WhatsApp number (optional)</label>
+    <p class="help">Shows a green “Need help? WhatsApp us” button. Example: 0788 123 456</p>
+    <input type="tel" id="help">
+    <label class="f">Tangaza online link (optional)</label>
+    <p class="help">Fill this only after the app is online (after Mr. Peter's “approved”). Empty QR codes will then open this link.</p>
+    <input type="url" id="link" placeholder="https://...">
+    <label class="f">Bottom text (optional)</label>
+    <p class="help">The small text at the bottom of the app. Empty = keep the normal text.</p>
+    <input type="text" id="footer" maxlength="200">
+  </section>
+
+  <section>
+    <h2><span>5</span>Change words in the app</h2>
+    <p class="help">In the first box, copy the English words exactly as they are in the app (a button, a title…). Then write the new words. Leave a language empty to keep its normal words.</p>
+    <div class="wordsWrap"><table class="words"><thead><tr><th>Words now (English)</th><th>New English</th><th>Kinyarwanda</th><th>Français</th><th>Kiswahili</th><th></th></tr></thead><tbody id="words"></tbody></table></div>
+    <button class="btn" id="addWord" type="button" style="margin-top:8px">＋ Add words to change</button>
+  </section>
+
+  <section>
+    <h2><span>6</span>Save the new app file</h2>
+    <div class="sum" id="sum"></div>
+    <p></p>
+    <button class="btn green big" id="save" type="button">💾 Save the new index.html</button>
+    <ol class="steps help">
+      <li>The new <b>index.html</b> goes to your Downloads folder.</li>
+      <li>Open it once to check it looks right.</li>
+      <li>Put it in Google Drive <i>Mission-M-001 Tangaza › app</i> in place of the old one (or ask Claude to do it).</li>
+    </ol>
+  </section>
+  </div>
+</main>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const DEF = {link:'', simpleStart:true, simpleSizes:['status','square','portrait','a4'], simpleDesigns:8, lang:'en', hideWork:[], notice:'', helpWhatsApp:'', footer:'', words:{}};
+const RE = /(<script type="application\/json" id="tangazaSettings">)([\s\S]*?)(<\/script>)/;
+let html = '', name = 'index.html', S = null;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
+
+$('pick').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return; name = f.name;
+  const r = new FileReader();
+  r.onload = () => {
+    html = String(r.result); const m = html.match(RE);
+    if (!m){ $('pickMsg').innerHTML = '<span class="bad">❌ This file has no team settings. Choose the Tangaza app file (index.html) made on 4 Dec 2026 or later.</span>'; $('form').hidden = true; return; }
+    try { S = Object.assign({}, DEF, JSON.parse(m[2])); } catch(err){ S = Object.assign({}, DEF); }
+    $('pickMsg').innerHTML = '<span class="ok">✅ Opened “' + esc(f.name) + '”. Change what you want below.</span>';
+    fill(); $('form').hidden = false;
+  };
+  r.readAsText(f);
+});
+
+function fill(){
+  document.querySelector(`input[name=simple][value="${S.simpleStart === false ? 0 : 1}"]`).checked = true;
+  const fmts = [...html.matchAll(/<button class="chip" data-fmt="([a-z0-9]+)"[^>]*>([\s\S]*?)<\/button>/g)].map(m => [m[1], strip(m[2])]);
+  $('sizes').innerHTML = fmts.map(([k, n]) => `<label><input type="checkbox" value="${k}"${S.simpleSizes.includes(k) ? ' checked' : ''}> ${esc(n)}</label>`).join('');
+  const works = [...html.matchAll(/<button class="chip" data-tpl="([a-z0-9]+)"[^>]*>([\s\S]*?)<\/button>/g)].map(m => [m[1], strip(m[2])]);
+  $('works').innerHTML = works.map(([k, n]) => `<label><input type="checkbox" value="${k}"${S.hideWork.includes(k) ? '' : ' checked'}> ${esc(n)}</label>`).join('');
+  $('nDesigns').value = S.simpleDesigns; $('lang').value = S.lang || 'en';
+  $('notice').value = S.notice || ''; $('help').value = S.helpWhatsApp || ''; $('link').value = S.link || ''; $('footer').value = S.footer || '';
+  $('words').innerHTML = ''; Object.entries(S.words || {}).forEach(([k, v]) => addRow(k, v)); if (!$('words').children.length) addRow();
+  summary();
+}
+function addRow(k, v){
+  v = v || {};
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input type="text" data-w="k" value="${esc(k || '')}" placeholder="e.g. Share to WhatsApp status"></td>` +
+    ['en','rw','fr','sw'].map(l => `<td><input type="text" data-w="${l}" value="${esc(v[l] || '')}"></td>`).join('') +
+    `<td><button class="x" type="button" title="Remove">✕</button></td>`;
+  tr.querySelector('.x').onclick = () => { tr.remove(); summary(); };
+  $('words').appendChild(tr);
+}
+$('addWord').onclick = () => addRow();
+
+function read(){
+  const out = {
+    link: $('link').value.trim(),
+    simpleStart: document.querySelector('input[name=simple]:checked').value === '1',
+    simpleSizes: [...$('sizes').querySelectorAll('input:checked')].map(i => i.value),
+    simpleDesigns: Math.max(0, Math.min(60, parseInt($('nDesigns').value, 10) || 0)),
+    lang: $('lang').value,
+    hideWork: [...$('works').querySelectorAll('input:not(:checked)')].map(i => i.value),
+    notice: $('notice').value.trim(), helpWhatsApp: $('help').value.trim(), footer: $('footer').value.trim(), words: {}
+  };
+  if (!out.simpleSizes.length) out.simpleSizes = ['status'];
+  [...$('words').children].forEach(tr => {
+    const k = tr.querySelector('[data-w=k]').value.trim(); if (!k) return;
+    const v = {}; ['en','rw','fr','sw'].forEach(l => { const x = tr.querySelector(`[data-w=${l}]`).value.trim(); if (x) v[l] = x; });
+    if (Object.keys(v).length) out.words[k] = v;
+  });
+  return out;
+}
+function problems(o){
+  const p = [];
+  if (o.link && !/^https:\/\/[^\s]+\.[^\s]+/.test(o.link)) p.push('The online link must start with https:// (for example https://tangaza.app).');
+  if (o.helpWhatsApp && o.helpWhatsApp.replace(/[^0-9]/g, '').length < 9) p.push('The help WhatsApp number looks too short.');
+  if (o.hideWork.length >= [...$('works').querySelectorAll('input')].length) p.push('At least one type of work must stay ticked.');
+  return p;
+}
+function summary(){
+  if (!S) return; const o = read(), p = problems(o);
+  const lines = [
+    'Customers start with: ' + (o.simpleStart ? 'Simple (main tools only)' : 'All tools'),
+    'Sizes shown first: ' + o.simpleSizes.length + ' · Designs shown first: ' + (o.simpleDesigns || 'all'),
+    'Hidden types of work: ' + (o.hideWork.length ? o.hideWork.join(', ') : 'none'),
+    'Message for customers: ' + (o.notice || '—'),
+    'Help WhatsApp: ' + (o.helpWhatsApp || '—'),
+    'Online link: ' + (o.link || '— (not online yet)'),
+    'Words changed: ' + Object.keys(o.words).length
+  ];
+  $('sum').textContent = lines.join('\n') + (p.length ? '\n\n⚠️ Please fix first:\n• ' + p.join('\n• ') : '');
+  $('save').disabled = p.length > 0;
+}
+document.addEventListener('input', summary); document.addEventListener('change', summary);
+
+$('save').onclick = () => {
+  const o = read(); if (problems(o).length) return summary();
+  const json = JSON.stringify(o, null, 1).replace(/</g, '\\u003c');
+  const out = html.replace(RE, (m, a, b, c) => a + '\n' + json + '\n' + c);
+  const chk = out.match(RE); try { JSON.parse(chk[2]); } catch(e){ alert('Something went wrong. Nothing was saved.'); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([out], {type:'text/html'})); a.download = 'index.html';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  $('sum').textContent += '\n\n✅ Saved. Look in your Downloads folder for index.html.';
+};
+})();
+</script>
+</body>
+</html>
