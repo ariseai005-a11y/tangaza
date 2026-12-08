@@ -804,7 +804,7 @@ body.tzWiz.tzWizAway #tzWizBar{transform:translateY(110%)}
 #tzWizBar .wb-mid{flex:1;text-align:center;font:600 12px Inter,system-ui,sans-serif;color:var(--muted)}
 #tzWizBar .wb-dots{display:flex;gap:5px;justify-content:center;margin-bottom:3px}#tzWizBar .wb-dots i{width:8px;height:8px;border-radius:50%;background:#d9dce1}#tzWizBar .wb-dots i.on{background:var(--brand);width:20px;border-radius:5px}
 #tzWizBar .wb-next{flex:0 0 auto;border:0;background:var(--brand2);color:var(--onBrand2,#17211C);border-radius:12px;padding:12px 18px;font:800 15px Inter,system-ui,sans-serif;box-shadow:0 3px 0 var(--brand2Dark)}
-body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wizIn .3s ease both}
+body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wizIn .18s ease-out both}
 @keyframes wizIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 }
 
@@ -879,6 +879,35 @@ body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wi
   #tzPrev .pv-b button{flex:1;border:0;border-radius:12px;padding:14px;font:800 15px Inter,system-ui,sans-serif}
   #tzPrev .pv-use{background:var(--brand2);color:var(--onBrand2,#17211C)}#tzPrev .pv-other{background:#fff;color:#17211C}
 }
+
+/* v59: everything readable in every theme */
+.btn.primary{background:#128C4A!important;color:#fff!important}   /* WhatsApp green, dark enough for white words */
+.tzCutBtn{background:linear-gradient(135deg,#0369A1,#1D4ED8)!important}
+:root{--bc1:#F2B705;--bc2:#FFD54A;--bc3:#FFB38A;--bc4:#B9F0D6}
+[data-theme=sunset]{--bc1:#FBBF24;--bc2:#FFE08A;--bc3:#FFC4A8;--bc4:#FFE9D6}
+[data-theme=kivu]{--bc1:#FDE047;--bc2:#A5F3FC;--bc3:#FFF3B0;--bc4:#FBCFE8}
+[data-theme=imigongo]{--bc1:#F0B37E;--bc2:#E9B44C;--bc3:#F4EDE4;--bc4:#F6C9A8}
+[data-theme=coffee]{--bc1:#E9B44C;--bc2:#F5D7A1;--bc3:#F2C9A8;--bc4:#FFF3E0}
+[data-theme=hills]{--bc1:#F59E0B;--bc2:#FDE68A;--bc3:#D9F99D;--bc4:#FFF7CC}
+[data-theme=dark]{--bc1:#2BD47D;--bc2:#7CF0C0;--bc3:#F2B705;--bc4:#8FD3FF}
+@keyframes tzBtnHue{0%,100%{background-color:var(--bc1)}25%{background-color:var(--bc2)}50%{background-color:var(--bc3)}75%{background-color:var(--bc4)}}
+.tzGo,.tzFree{color:#17211C!important}
+/* dark theme: light words never sit on light boxes */
+[data-theme=dark] .btn:not(.primary),[data-theme=dark] .toggle button:not([aria-pressed=true]),[data-theme=dark] #tzWizBar .wb-back,[data-theme=dark] .chip,[data-theme=dark] .photoBtn .ph{background:#1C2A24!important;color:var(--ink)!important;border-color:#2C4038!important}
+[data-theme=dark] #tzWizBar{background:#0F1814!important;box-shadow:0 -6px 20px rgba(0,0,0,.5)}
+[data-theme=dark] #tzWizBar .wb-mid,[data-theme=dark] .hint,[data-theme=dark] .photoBtn span{color:#B7CABF!important}
+[data-theme=dark] .artQ,[data-theme=dark] .qrForm b,[data-theme=dark] #qrForm b{color:var(--ink)!important}
+[data-theme=dark] .tzHero-h .tzL2{text-shadow:0 2px 14px rgba(0,0,0,.55)}
+[data-theme=dark] header h1 i{color:#F2B705!important}
+/* header icon buttons: always a light round button, so the icon shows on every theme */
+@media(max-width:760px){header .hdrBtns .projBtn,header .hdrBtns .acctChip,header .hdrBtns .tzTheme{background:rgba(255,255,255,.92)!important;color:#17211C!important;box-shadow:0 2px 6px rgba(0,0,0,.18)}header .hdrBtns .langSel{background:rgba(255,255,255,.92)!important;color:#17211C!important}}
+
+[data-theme=dark] .artPick{background:#16231D!important;border-color:#2C4038!important}
+[data-theme=dark] .artPick button,[data-theme=dark] .artPick .ap{background:#1C2A24!important;color:var(--ink)!important;border-color:#2C4038!important}
+[data-theme=dark] .photoBtn{background:#16231D!important;color:#B7CABF!important}
+[data-theme=dark] .qrForm,[data-theme=dark] #qrForm,[data-theme=dark] .qrForm *:not(button):not(svg):not(img){background-color:transparent}
+[data-theme=dark] .qrForm{background:#16231D!important;border-color:#2C4038!important}
+[data-theme=dark] .qrForm b,[data-theme=dark] .qrForm .hint{color:#D9E6DE!important}
 </style>
 <style id="pageSize"></style>
 </head>
@@ -11137,14 +11166,14 @@ setLang(LANG);
     bar.innerHTML = `<button type="button" class="wb-back" data-w="back" ${step ? '' : 'disabled'}>← ${T('Back')}</button>
       <div class="wb-mid"><div class="wb-dots">${Array.from({length:N}, (_, i) => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>${T('Step')} ${step + 1}/${N} · ${T(NAMES[step])}</div>
       <button type="button" class="wb-next" data-w="next">${step < N - 1 ? T('Next') + ' →' : '✏️ ' + T('Edit my poster')}</button>`;
-    if (on && scroll){ const m = document.querySelector('main'); if (m) window.scrollTo({top:m.getBoundingClientRect().top + scrollY - 8, behavior:'smooth'}); }
+    if (on && scroll){ const m = document.querySelector('main'); if (m) window.scrollTo({top:m.getBoundingClientRect().top + scrollY - 8, behavior:'instant'}); }
   }
   window.tzWizGo = i => { step = Math.max(0, Math.min(N - 1, i)); paint(false); };
   Object.defineProperty(window, '__tzWizStep', {get:() => step, configurable:true});
   window.tzWizShowFor = sel => { if (!document.body.classList.contains('tzWiz')) return; const el = document.querySelector(sel); if (!el) return; const i = secs().findIndex(x => x && x.contains(el)); if (i >= 0 && i !== step){ step = i; paint(false); } };
   // picking a type of work moves on to the designs by itself
   document.addEventListener('click', e => { if (!document.body.classList.contains('tzWiz')) return; const c = e.target.closest && e.target.closest('#tplChips [data-tpl]');
-    if (c && step === 0 && c.dataset.tpl !== 'blank') setTimeout(() => { step = 1; paint(true); }, 250); });
+    if (c && step === 0 && c.dataset.tpl !== 'blank') requestAnimationFrame(() => { step = 1; paint(true); }); });
   // hide the bar while the keyboard is open, so it never covers the field you type in
   document.addEventListener('focusin', e => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) document.body.classList.add('tzWizAway'); });
   document.addEventListener('focusout', () => setTimeout(() => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)) document.body.classList.remove('tzWizAway'); }, 120));
@@ -11213,15 +11242,15 @@ setLang(LANG);
       if (e.target.closest('#tzMoreD')) return tzSideOpen();
       if (e.target.closest('#tzSideDim') || e.target.closest('#tzSideHead button')) return tzSideClose();
       if (e.target.closest('#tzPrev .pv-other')) return tzPrevClose();
-      if (e.target.closest('#tzPrev .pv-use')){ tzPrevClose(); tzSideClose(); if (window.tzWizGo) tzWizGo(2); return; }
+      if (e.target.closest('#tzPrev .pv-use')){ tzPrevClose(); tzSideClose(); try { track('wizard_edit', 'design'); } catch(err){} enterEdit(); return; }   // straight into the editor, like Photo Studio
       const d = e.target.closest('#designs .design'); if (!d || !wiz()) return;
       setTimeout(() => {   // show the chosen design big, so the customer sees what they picked
         const src = document.getElementById('poster'); if (!src) return; tzPrevClose();
         const name = (d.textContent || '').replace(/PRO|NEW/g, '').trim();
-        document.body.insertAdjacentHTML('beforeend', `<div id="tzPrev"><div class="pv-n">${name}</div><canvas></canvas><div class="pv-b"><button type="button" class="pv-other">${T('Choose another')}</button><button type="button" class="pv-use">✓ ${T('Use this design')}</button></div></div>`);
+        document.body.insertAdjacentHTML('beforeend', `<div id="tzPrev"><div class="pv-n">${name}</div><canvas></canvas><div class="pv-b"><button type="button" class="pv-other">${T('Choose another')}</button><button type="button" class="pv-use">✏️ ${T('Use this design')}</button></div></div>`);
         const draw = () => { const c = document.querySelector('#tzPrev canvas'); if (!c) return; const k = Math.min(1, 900/Math.max(src.width, src.height)); c.width = Math.round(src.width*k); c.height = Math.round(src.height*k); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); };
         draw(); setTimeout(draw, 700); setTimeout(draw, 1800);   // again when its photos arrive
-      }, 350);
+      }, 120);
     }, true);
   } }
 
