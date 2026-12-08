@@ -808,6 +808,22 @@ body.tzWiz.tzWizAway #tzWizBar{transform:translateY(110%)}
 body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wizIn .3s ease both}
 @keyframes wizIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 }
+
+/* v59 phone: "Three steps" becomes one short row of three small cards */
+@media(max-width:760px){
+  .tzHowTo{margin:14px auto 4px;padding:0 12px}
+  .tzHowTo-t{font-size:22px;margin-bottom:8px}
+  .tzHowTo ol{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+  .tzHowTo li{display:flex!important;flex-direction:column;align-items:center;text-align:center;padding:8px 6px 10px!important;border-radius:14px}
+  .tzHowTo li .tzPic{height:64px!important;width:100%;grid-row:auto}
+  .tzHowTo .tzS{margin-top:6px!important;font-size:12.5px!important;line-height:1.2}
+  .tzHowTo .tzD{display:none!important}
+  .tzPic1 b{width:26px!important;height:26px!important;font-size:15px!important;border-radius:8px}
+  .tzMini{width:34px!important;height:52px!important;padding:4px}.tzMiniImg{height:20px!important}.tzMiniLn{height:4px;margin-top:4px}.tzMiniTag{right:-18px;bottom:6px;font-size:8px!important;padding:2px 4px}
+  .tzPic3{padding:6px 7px!important;gap:4px!important}.tzBub{font-size:9px!important;padding:3px 6px!important}
+  .tzN{width:20px!important;height:20px!important;font-size:11px!important;top:4px;left:4px}
+  body.tzWiz.tzWizOff #tzWizBar{transform:translateY(110%)}
+}
 </style>
 <style id="pageSize"></style>
 </head>
@@ -11077,6 +11093,7 @@ setLang(LANG);
   document.addEventListener('focusin', e => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) document.body.classList.add('tzWizAway'); });
   document.addEventListener('focusout', () => setTimeout(() => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)) document.body.classList.remove('tzWizAway'); }, 120));
   new MutationObserver(() => paint(false)).observe(document.body, {attributes:true, attributeFilter:['class']});
+  { const m = document.querySelector('main'); if (m && 'IntersectionObserver' in window){ const io = new IntersectionObserver(es => es.forEach(en => document.body.classList.toggle('tzWizOff', !en.isIntersecting)), {rootMargin:'-35% 0px -35% 0px'}); io.observe(m); } }
   mq.addEventListener ? mq.addEventListener('change', () => paint(false)) : mq.addListener(() => paint(false));
   paint(false);
 }
