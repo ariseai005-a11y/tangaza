@@ -1,7 +1,7 @@
 name: Cut out example photos
 on:
   push:
-    paths: ['tools/cut-urls.json', 'tools/cut.py', '.github/workflows/cut.yml']
+    paths: ['tools/cut-urls.json', 'tools/cut.py', 'tools/sheets.py', '.github/workflows/cut.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -9,14 +9,30 @@ jobs:
   cut:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install onnxruntime pillow numpy
       - run: curl -sSL -o isnet.onnx https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx
-      - run: python tools/cut.py
+      - run: python tools/cut.py ${{ matrix.shard }} 8
+      - uses: actions/upload-artifact@v4
+        with: {name: 'part-${{ matrix.shard }}', path: out}
+  save:
+    needs: cut
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pillow
+      - uses: actions/download-artifact@v4
+        with: {path: parts}
+      - run: python tools/sheets.py
       - run: |
           git config user.name "tangaza-bot"; git config user.email "actions@users.noreply.github.com"
-          git add cut tools/sheets; git commit -m "Cut out the example photos (ISNet)" || echo nothing
+          git add cut tools/sheets2; git commit -m "Cut out the poster example photos (ISNet)" || echo nothing
           git pull --rebase && git push
