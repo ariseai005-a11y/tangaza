@@ -784,83 +784,104 @@ body{background:transparent!important}html{background:var(--bg)}
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
 <div id="tzSplash" aria-hidden="true"><style>
-#tzSplash{position:fixed;inset:0;z-index:2147483000;display:none;overflow:hidden;background:#1B1530;clip-path:circle(150% at 50% 62%)}
+#tzSplash{position:fixed;inset:0;z-index:2147483000;display:none;overflow:hidden;background:#14101F;clip-path:circle(150% at 50% 50%);font-family:Poppins,"Segoe UI",system-ui,sans-serif}
 #tzSplash.on{display:block}#tzSplash.out{animation:spReveal .7s cubic-bezier(.7,0,.25,1) forwards}
-#tzSplash .sp-cards{position:absolute;left:50%;top:41%;width:0;height:0}
-#tzSplash .sp-card{position:absolute;left:-62px;top:-92px;width:124px;height:184px;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.85);opacity:0;transform:translateY(60vh) rotate(0);animation:spCard .95s cubic-bezier(.2,1.25,.35,1) both,spFloat 2.4s ease-in-out infinite alternate}
-#tzSplash .sp-card img{position:absolute;left:50%;bottom:30px;max-width:92%;max-height:118px;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
-#tzSplash .sp-card b{position:absolute;left:8px;top:8px;right:8px;font:800 12px/1.1 Poppins,system-ui,sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.4px}
-#tzSplash .sp-card i{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);white-space:nowrap;background:#F2B705;color:#1d1b20;font:800 11px/1 Poppins,system-ui,sans-serif;font-style:normal;padding:5px 9px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
-#tzSplash .c1{background:linear-gradient(160deg,#B0154E,#6B0F35);--r:-15deg;--x:-92px;--y:10px;animation-delay:1.0s,1.95s}
-#tzSplash .c2{background:linear-gradient(160deg,#1F3A93,#0E1E55);--r:0deg;--x:0px;--y:-14px;animation-delay:1.12s,2.05s;z-index:2}
-#tzSplash .c3{background:linear-gradient(160deg,#E85D04,#9C2A00);--r:15deg;--x:92px;--y:10px;animation-delay:1.24s,2.15s}
-#tzSplash .sp-c{position:absolute;left:0;right:0;top:50%;display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(-50%);animation:spDown .8s cubic-bezier(.6,0,.2,1) .9s both}
-#tzSplash .sp-lw{position:relative;width:104px;height:104px}
-#tzSplash .sp-l{position:relative;z-index:2;width:104px;height:104px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45));animation:spPop .85s cubic-bezier(.2,1.6,.4,1) .1s both,spShout .45s ease-in-out 1.7s 2}
-#tzSplash .sp-l .w1,#tzSplash .sp-l .w2{opacity:0;animation:spWave .45s ease-out 1.7s 4 alternate}#tzSplash .sp-l .w2{animation-delay:1.82s}
-#tzSplash .sp-r{position:absolute;inset:0;border-radius:30px;border:3px solid #F2B705;opacity:0;animation:spRing 1s ease-out .35s,spRing 1s ease-out 1.7s}
-#tzSplash .sp-t{font:800 42px/1 Poppins,"Segoe UI",system-ui,sans-serif;color:#fff;letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.35);display:flex}
+#tzSplash .sc{display:none;position:absolute;inset:0}
+#tzSplash.v1 .s1,#tzSplash.v2 .s2,#tzSplash.v3 .s3,#tzSplash.v4 .s4{display:block}
+#tzSplash img{display:block;max-width:100%;max-height:100%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+#tzSplash .ring img{width:56px;height:56px;object-fit:contain}#tzSplash .tile img{width:78px;height:108px;object-fit:contain}#tzSplash .pop img{width:86px;height:86px;object-fit:contain}#tzSplash .card img{width:96px;height:112px;object-fit:contain}
+/* the logo and name, shared */
+#tzSplash .sp-c{position:absolute;left:0;right:0;top:50%;display:flex;flex-direction:column;align-items:center;gap:12px;transform:translateY(-50%);z-index:5}
+#tzSplash .sp-l{width:100px;height:100px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45));animation:spPop .85s cubic-bezier(.2,1.6,.4,1) .15s both,spShout .45s ease-in-out 1.75s 2}
+#tzSplash .sp-l .w1,#tzSplash .sp-l .w2{opacity:0;animation:spWave .45s ease-out 1.75s 4 alternate}#tzSplash .sp-l .w2{animation-delay:1.87s}
+#tzSplash .sp-t{font-weight:800;font-size:40px;line-height:1;color:#fff;display:flex;text-shadow:0 4px 18px rgba(0,0,0,.4)}
 #tzSplash .sp-t span{display:inline-block;opacity:0;transform:translateY(22px) rotate(8deg);animation:spUp .5s cubic-bezier(.2,1.4,.4,1) both}
 #tzSplash .sp-t span.y{color:#F2B705}
-#tzSplash .sp-s{font:600 14px/1.3 Poppins,system-ui,sans-serif;color:#FFE7A3;opacity:0;animation:spUp .5s ease 1.55s both;transform:translateY(10px)}
-#tzSplash .sp-k{position:absolute;width:10px;height:10px;opacity:0;background:#FFE27A;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spTwinkle 1.1s ease-in-out infinite}
-#tzSplash .sp-m{position:absolute;left:0;right:0;bottom:0;height:30px;opacity:.55;background:repeating-linear-gradient(135deg,transparent 0 10px,#F2B705 10px 12px,transparent 12px 22px),repeating-linear-gradient(45deg,transparent 0 10px,#F2B705 10px 12px,transparent 12px 22px);transform-origin:left;animation:spDraw 2.2s ease .2s both}
+#tzSplash .sp-s{font-weight:600;font-size:14px;color:#FFE7A3;opacity:0;transform:translateY(10px);animation:spUp .5s ease 1.5s both}
 
-#tzSplash .sp-bg,#tzSplash .sp-bg2{position:absolute;inset:0;pointer-events:none}
-/* v1 Night Kigali: deep blue, slow twinkling city lights, warm horizon */
-#tzSplash.v1{background:linear-gradient(180deg,#0B1026 0%,#18234D 55%,#3B2A55 82%,#C46A2B 100%)}
-#tzSplash.v1 .sp-bg{background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 34% 9%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 58% 22%,#FFE7A3 50%,transparent 51%),radial-gradient(1.5px 1.5px at 81% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90% 33%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 7% 41%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 46% 5%,#fff 50%,transparent 51%);animation:spTw 2.4s ease-in-out infinite alternate}
-#tzSplash.v1 .sp-bg2{top:auto;height:24vh;background:radial-gradient(70% 100% at 18% 100%,#0A0F24 58%,transparent 59%),radial-gradient(80% 85% at 80% 100%,#121A3D 58%,transparent 59%),radial-gradient(1.5px 1.5px at 22% 80%,#FFD54A 60%,transparent 61%),radial-gradient(1.5px 1.5px at 30% 88%,#FFD54A 60%,transparent 61%),radial-gradient(1.5px 1.5px at 70% 78%,#FFD54A 60%,transparent 61%),radial-gradient(1.5px 1.5px at 84% 86%,#FFD54A 60%,transparent 61%),radial-gradient(1.5px 1.5px at 62% 92%,#FFD54A 60%,transparent 61%)}   /* Kigali hills with small lights */
-@keyframes spTw{from{opacity:.45}to{opacity:1}}
-/* v2 Clean light: white with one slow golden wave */
-#tzSplash.v2{background:#FFFDF7}
-#tzSplash.v2 .sp-bg{top:auto;height:34vh;background:radial-gradient(120% 100% at 50% 100%,#F2B705 0%,#FFD54A 35%,rgba(255,213,74,0) 70%);animation:spBreath 3s ease-in-out infinite alternate;transform-origin:50% 100%}
-#tzSplash.v2 .sp-t,#tzSplash.v2 .sp-s{color:#1d1b20;text-shadow:none}#tzSplash.v2 .sp-t span.y{color:#D99A00}#tzSplash.v2 .sp-k{background:#E0A800}
-@keyframes spBreath{from{transform:scaleY(.9)}to{transform:scaleY(1.08)}}
-/* v3 Imigongo: charcoal, the Rwandan pattern draws itself slowly */
-#tzSplash.v3{background:#17120F}
-#tzSplash.v3 .sp-bg{opacity:.16;background:repeating-linear-gradient(45deg,transparent 0 22px,#E9D8B4 22px 25px,transparent 25px 47px),repeating-linear-gradient(-45deg,transparent 0 22px,#E9D8B4 22px 25px,transparent 25px 47px);-webkit-mask:linear-gradient(180deg,#000,transparent 85%);animation:spRise 2.2s ease .1s both}
-#tzSplash.v3 .sp-bg2{background:radial-gradient(60% 40% at 50% 45%,rgba(166,58,30,.55),transparent 70%)}
-@keyframes spRise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
-/* v4 Sunrise: soft peach sky and one sun rising behind the logo */
+/* 1. ORBIT: real pictures circle around the logo, then fall into it */
+#tzSplash.v1{background:radial-gradient(70% 50% at 50% 50%,#2A1F55 0%,#14101F 70%)}
+#tzSplash .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spOrbit 3s linear both,spSuck .55s cubic-bezier(.6,0,.9,.4) 2.2s forwards}
+#tzSplash .ring div{position:absolute;left:-38px;top:-38px;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#FFF3C9 100%);display:grid;place-items:center;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.4);transform:rotate(var(--a)) translateY(-138px) rotate(calc(var(--a) * -1));opacity:0;animation:spIn .5s ease both}
+#tzSplash .ring div img{animation:spCounter 3s linear both}
+#tzSplash .halo{position:absolute;left:50%;top:50%;width:276px;height:276px;margin:-138px 0 0 -138px;border-radius:50%;border:2px dashed rgba(242,183,5,.45);animation:spSpin 6s linear infinite reverse,spFadeIn .6s ease .3s both}
+@keyframes spOrbit{to{transform:rotate(300deg)}}
+@keyframes spCounter{to{transform:rotate(-300deg)}}
+@keyframes spSuck{to{transform:rotate(380deg) scale(0);opacity:0}}
+@keyframes spIn{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
+
+/* 2. POSTER WALL: rows of poster cards slide past, tilted */
+#tzSplash.v2{background:#1B0F2E}
+#tzSplash .wall{position:absolute;left:-40%;right:-40%;top:-10%;bottom:-10%;transform:rotate(-14deg);display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.55}
+#tzSplash .row{display:flex;gap:14px;width:max-content;animation:spSlide 3.4s linear both}
+#tzSplash .row.r2{animation-name:spSlide2}
+#tzSplash .tile{width:96px;height:132px;border-radius:12px;display:grid;place-items:center;padding:10px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+#tzSplash .t1{background:linear-gradient(160deg,#B0154E,#6B0F35)}#tzSplash .t2{background:linear-gradient(160deg,#1F3A93,#0E1E55)}#tzSplash .t3{background:linear-gradient(160deg,#E85D04,#9C2A00)}#tzSplash .t4{background:linear-gradient(160deg,#F2B705,#C78F00)}
+#tzSplash .s2 .shade{position:absolute;inset:0;background:radial-gradient(55% 40% at 50% 50%,rgba(27,15,46,.95) 0%,rgba(27,15,46,.6) 60%,rgba(27,15,46,0) 100%)}
+@keyframes spSlide{from{transform:translateX(0)}to{transform:translateX(-330px)}}
+@keyframes spSlide2{from{transform:translateX(-330px)}to{transform:translateX(0)}}
+
+/* 3. DIZZY SPIRAL: a spinning hypnotic disc, pictures pop out around it */
+#tzSplash.v3{background:#0F0C1A}
+#tzSplash .disc{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;border-radius:50%;background:repeating-conic-gradient(from 0deg,#F2B705 0 10deg,#1d1b20 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 30%,transparent 62%);animation:spDizzy 3.2s cubic-bezier(.4,0,.3,1) both;opacity:.85}
+#tzSplash .rings{position:absolute;left:50%;top:50%;width:0;height:0}
+#tzSplash .rings i{position:absolute;border-radius:50%;border:3px solid rgba(255,255,255,.7);left:0;top:0;transform:translate(-50%,-50%);width:40px;height:40px;opacity:0;animation:spWide 1.6s ease-out infinite}
+#tzSplash .rings i:nth-child(2){animation-delay:.4s}#tzSplash .rings i:nth-child(3){animation-delay:.8s}#tzSplash .rings i:nth-child(4){animation-delay:1.2s}
+#tzSplash .pop{position:absolute;width:86px;height:86px;opacity:0;animation:spPopIn .6s cubic-bezier(.2,1.6,.4,1) both,spWobble 1.2s ease-in-out infinite alternate}
+#tzSplash.v3 .sp-l{animation:spSpinIn 1s cubic-bezier(.2,1.2,.3,1) .1s both,spShout .45s ease-in-out 1.75s 2}
+#tzSplash.v3 .sp-c{background:radial-gradient(circle,rgba(15,12,26,.9) 0%,rgba(15,12,26,.7) 50%,transparent 72%);padding:40px 30px}
+@keyframes spDizzy{from{transform:rotate(0) scale(.6)}to{transform:rotate(540deg) scale(1)}}
+@keyframes spWide{0%{width:40px;height:40px;opacity:.9}100%{width:420px;height:420px;opacity:0}}
+@keyframes spPopIn{from{opacity:0;transform:scale(0) rotate(-40deg)}to{opacity:1;transform:none}}
+@keyframes spWobble{to{translate:0 -10px;rotate:6deg}}
+@keyframes spSpinIn{from{opacity:0;transform:rotate(-720deg) scale(0)}to{opacity:1;transform:none}}
+
+/* 4. FAN OF POSTERS on a sunrise */
 #tzSplash.v4{background:linear-gradient(180deg,#FFB38A 0%,#FF8E72 45%,#C2456E 100%)}
-#tzSplash.v4 .sp-bg{left:50%;top:auto;bottom:-20vw;width:90vw;height:90vw;margin-left:-45vw;border-radius:50%;background:radial-gradient(circle,#FFE9A8 0%,#FFD15C 45%,rgba(255,209,92,0) 70%);animation:spSun 2.6s cubic-bezier(.3,0,.2,1) both}
+#tzSplash .sun{position:absolute;left:50%;bottom:-20vw;width:90vw;height:90vw;margin-left:-45vw;border-radius:50%;background:radial-gradient(circle,#FFE9A8 0%,#FFD15C 45%,rgba(255,209,92,0) 70%);animation:spSun 2.6s cubic-bezier(.3,0,.2,1) both}
+#tzSplash .fan{position:absolute;left:50%;top:38%;width:0;height:0}
+#tzSplash .card{position:absolute;left:-60px;top:-88px;width:120px;height:176px;border-radius:14px;padding:26px 10px 30px;display:grid;place-items:center;border:2px solid rgba(255,255,255,.85);box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;animation:spCard .95s cubic-bezier(.2,1.25,.35,1) both}
+#tzSplash .card b{position:absolute;left:8px;top:7px;font-size:11px;font-weight:800;color:#fff;text-transform:uppercase}
+#tzSplash .card u{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);text-decoration:none;white-space:nowrap;background:#F2B705;color:#1d1b20;font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px}
+#tzSplash .k1{--r:-15deg;--x:-90px;--y:10px;animation-delay:1s}#tzSplash .k2{--r:0deg;--x:0px;--y:-14px;animation-delay:1.12s;z-index:2}#tzSplash .k3{--r:15deg;--x:90px;--y:10px;animation-delay:1.24s}
+#tzSplash.v4 .sp-c{animation:spDown .8s cubic-bezier(.6,0,.2,1) .9s both}
+#tzSplash.v4 .sp-t,#tzSplash.v4 .sp-s{color:#3B0F2A;text-shadow:0 2px 10px rgba(255,255,255,.35)}#tzSplash.v4 .sp-t span.y{color:#8E1B4E}
 @keyframes spSun{from{transform:translateY(40vh)}to{transform:translateY(-12vh)}}
-#tzSplash.v4 .sp-t,#tzSplash.v4 .sp-s{color:#3B0F2A;text-shadow:0 2px 10px rgba(255,255,255,.35)}#tzSplash.v4 .sp-t span.y{color:#8E1B4E}#tzSplash.v4 .sp-k{background:#fff}
-/* the cards come in differently in each opening */
-#tzSplash.v2 .sp-card{animation-name:spCardSide,spFloat}
-#tzSplash.v3 .sp-card{animation-name:spCardDrop,spFloat}
-@keyframes spCardSide{0%{opacity:0;transform:translate(calc(var(--x) * 4),var(--y)) rotate(calc(var(--r) * 3))}100%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
-@keyframes spCardDrop{0%{opacity:0;transform:translate(var(--x),-60vh) rotate(calc(var(--r) * -2))}100%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@keyframes spCard{0%{opacity:0;transform:translate(0,60vh) rotate(0) scale(.6)}100%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@keyframes spDown{to{transform:translateY(calc(-50% + 21vh))}}
+
 @keyframes spPop{0%{opacity:0;transform:scale(.2) rotate(-25deg)}100%{opacity:1;transform:none}}
 @keyframes spShout{50%{transform:scale(1.1) rotate(-4deg)}}
 @keyframes spWave{to{opacity:1}}
-@keyframes spRing{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.3)}}
 @keyframes spUp{to{opacity:1;transform:none}}
-@keyframes spFade{from{opacity:0}to{opacity:1}}
 @keyframes spSpin{to{transform:rotate(360deg)}}
-@keyframes spDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes spDown{to{transform:translateY(calc(-50% + 21vh))}}
-@keyframes spCard{0%{opacity:0;transform:translate(0,60vh) rotate(0) scale(.6)}100%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
-@keyframes spFloat{from{transform:translate(var(--x),var(--y)) rotate(var(--r))}to{transform:translate(var(--x),calc(var(--y) - 8px)) rotate(calc(var(--r) * 1.15))}}
-@keyframes spTwinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
-@keyframes spReveal{to{clip-path:circle(0% at 50% 62%)}}
+@keyframes spFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spReveal{to{clip-path:circle(0% at 50% 50%)}}
 @media (prefers-reduced-motion:reduce){#tzSplash *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
-<span class="sp-bg"></span><span class="sp-bg2"></span>
-<div class="sp-cards">
-<div class="sp-card c1"><b>New arrivals</b><img src="splash/fashion.webp" alt=""><i>15,000 Frw</i></div>
-<div class="sp-card c3"><b>Party cakes</b><img src="splash/cake.webp" alt=""><i>25,000 Frw</i></div>
-<div class="sp-card c2"><b>Hot burgers</b><img src="splash/food.webp" alt=""><i>3,500 Frw</i></div>
-</div>
-<span class="sp-k" style="left:16%;top:18%;animation-delay:1.3s"></span><span class="sp-k" style="left:82%;top:15%;width:14px;height:14px;animation-delay:1.6s"></span><span class="sp-k" style="left:10%;top:52%;animation-delay:1.9s"></span><span class="sp-k" style="left:88%;top:48%;width:8px;height:8px;animation-delay:1.45s"></span><span class="sp-k" style="left:50%;top:9%;width:12px;height:12px;animation-delay:2.1s"></span>
-<div class="sp-c"><div class="sp-lw"><span class="sp-r"></span>
-<svg class="sp-l" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="#F2B705"/><path d="M11 21h5l14-8v22l-14-8h-5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z" fill="#0B6E4F"/><path d="M16 27l2 8h4l-1.6-6.5" fill="#0B6E4F"/><path class="w1" d="M34 18c2.5 3 2.5 9 0 12" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="w2" d="M37.5 15c4 5 4 13 0 18" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div>
+<div class="sc s1"><span class="halo"></span><div class="ring">
+<div style="--a:0deg;animation-delay:.2s"><img data-s="fashion" alt=""></div><div style="--a:60deg;animation-delay:.3s"><img data-s="food" alt=""></div><div style="--a:120deg;animation-delay:.4s"><img data-s="shoes" alt=""></div><div style="--a:180deg;animation-delay:.5s"><img data-s="cake" alt=""></div><div style="--a:240deg;animation-delay:.6s"><img data-s="phones" alt=""></div><div style="--a:300deg;animation-delay:.7s"><img data-s="juice" alt=""></div></div></div>
+<div class="sc s2"><div class="wall">
+<div class="row"><div class="tile t1"><img data-s="dress" alt=""></div><div class="tile t2"><img data-s="phones" alt=""></div><div class="tile t3"><img data-s="food" alt=""></div><div class="tile t4"><img data-s="shoes" alt=""></div><div class="tile t1"><img data-s="cake" alt=""></div><div class="tile t2"><img data-s="juice" alt=""></div><div class="tile t3"><img data-s="fashion" alt=""></div><div class="tile t4"><img data-s="donuts" alt=""></div></div>
+<div class="row r2"><div class="tile t3"><img data-s="donuts" alt=""></div><div class="tile t4"><img data-s="fashion" alt=""></div><div class="tile t1"><img data-s="juice" alt=""></div><div class="tile t2"><img data-s="cake" alt=""></div><div class="tile t3"><img data-s="shoes" alt=""></div><div class="tile t4"><img data-s="food" alt=""></div><div class="tile t1"><img data-s="phones" alt=""></div><div class="tile t2"><img data-s="dress" alt=""></div></div>
+<div class="row"><div class="tile t2"><img data-s="shoes" alt=""></div><div class="tile t3"><img data-s="cake" alt=""></div><div class="tile t4"><img data-s="dress" alt=""></div><div class="tile t1"><img data-s="food" alt=""></div><div class="tile t2"><img data-s="donuts" alt=""></div><div class="tile t3"><img data-s="phones" alt=""></div><div class="tile t4"><img data-s="juice" alt=""></div><div class="tile t1"><img data-s="fashion" alt=""></div></div>
+<div class="row r2"><div class="tile t4"><img data-s="juice" alt=""></div><div class="tile t1"><img data-s="donuts" alt=""></div><div class="tile t2"><img data-s="fashion" alt=""></div><div class="tile t3"><img data-s="dress" alt=""></div><div class="tile t4"><img data-s="cake" alt=""></div><div class="tile t1"><img data-s="shoes" alt=""></div><div class="tile t2"><img data-s="food" alt=""></div><div class="tile t3"><img data-s="phones" alt=""></div></div>
+</div><span class="shade"></span></div>
+<div class="sc s3"><span class="disc"></span><div class="rings"><i></i><i></i><i></i><i></i></div>
+<div class="pop" style="left:8%;top:12%;animation-delay:.9s,.9s"><img data-s="shoes" alt=""></div><div class="pop" style="right:8%;top:16%;animation-delay:1.1s,1.1s"><img data-s="donuts" alt=""></div><div class="pop" style="left:10%;bottom:14%;animation-delay:1.3s,1.3s"><img data-s="juice" alt=""></div><div class="pop" style="right:9%;bottom:12%;animation-delay:1.5s,1.5s"><img data-s="dress" alt=""></div></div>
+<div class="sc s4"><span class="sun"></span><div class="fan">
+<div class="card k1" style="background:linear-gradient(160deg,#B0154E,#6B0F35)"><b>New arrivals</b><img data-s="fashion" alt=""><u>15,000 Frw</u></div>
+<div class="card k3" style="background:linear-gradient(160deg,#E85D04,#9C2A00)"><b>Party cakes</b><img data-s="cake" alt=""><u>25,000 Frw</u></div>
+<div class="card k2" style="background:linear-gradient(160deg,#1F3A93,#0E1E55)"><b>Hot burgers</b><img data-s="food" alt=""><u>3,500 Frw</u></div></div></div>
+<div class="sp-c"><svg class="sp-l" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="#F2B705"/><path d="M11 21h5l14-8v22l-14-8h-5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z" fill="#0B6E4F"/><path d="M16 27l2 8h4l-1.6-6.5" fill="#0B6E4F"/><path class="w1" d="M34 18c2.5 3 2.5 9 0 12" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="w2" d="M37.5 15c4 5 4 13 0 18" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
 <div class="sp-t"><span style="animation-delay:.45s">T</span><span style="animation-delay:.52s">a</span><span style="animation-delay:.59s">n</span><span style="animation-delay:.66s">g</span><span style="animation-delay:.73s">a</span><span class="y" style="animation-delay:.84s">z</span><span class="y" style="animation-delay:.91s">a</span></div>
 <div class="sp-s">Your shop, on every phone.</div></div>
 <script>(function(){var s=document.getElementById('tzSplash');try{
 if(window.innerWidth>760||sessionStorage.getItem('tzSplash')){s.remove();return;}sessionStorage.setItem('tzSplash','1');}catch(e){if(window.innerWidth>760){s.remove();return;}}
-var v=1+Math.floor(Math.random()*4);try{var l=+localStorage.getItem('tzSplashV');if(v===l)v=v%4+1;localStorage.setItem('tzSplashV',v);}catch(e){}s.className='on v'+v;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,t=rm?900:2700;
+var v=1+Math.floor(Math.random()*4);try{var l=+localStorage.getItem('tzSplashV');if(v===l)v=v%4+1;localStorage.setItem('tzSplashV',v);}catch(e){}
+var sc=s.querySelector('.s'+v);[].forEach.call(sc.querySelectorAll('img[data-s]'),function(im){im.src='splash/'+im.getAttribute('data-s')+'.webp';});   /* only this opening's pictures load */
+[].forEach.call(s.querySelectorAll('.sc:not(.s'+v+')'),function(x){x.remove();});
+s.className='on v'+v;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,t=rm?900:2750;
 setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},750);},t);})();</script></div>
 <header><svg class="logo" aria-hidden="true" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="#F2B705"/><path d="M11 21h5l14-8v22l-14-8h-5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z" fill="#0B6E4F"/><path d="M16 27l2 8h4l-1.6-6.5" fill="#0B6E4F"/><path class="lw1" d="M34 18c2.5 3 2.5 9 0 12" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="lw2" d="M37.5 15c4 5 4 13 0 18" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><h1>Tanga<i>za</i></h1><p>Make a clear poster in 30 seconds</p><div class="hdrBtns"><button type="button" class="projBtn" data-projshow="1">📁 My projects <span class="projState"></span></button><button type="button" class="acctChip" data-acshow="1">👤 <span>Log in</span></button></div></header>
 <div class="learnBar" id="learnBar"><span class="lb-ic">🎓</span><div><b>New to Tangaza? It's free to learn.</b><span>Short lessons show you every step — even if you never edited a picture before.</span></div>
