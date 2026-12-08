@@ -96,7 +96,9 @@ async function start(){
 }
 $('lGo').onclick = async () => { $('lMsg').innerHTML = ''; const {error} = await sb.auth.signInWithPassword({email:$('lEmail').value.trim(), password:$('lPass').value});
   if (error){ $('lMsg').innerHTML = `<div class="msg">${esc(/Invalid/i.test(error.message) ? 'Wrong email or password.' : error.message)}</div>`; return; } start(); };
-$('lGoogle').onclick = () => sb.auth.signInWithOAuth({provider:'google', options:{redirectTo:location.href.split('#')[0]}});
+$('lGoogle').onclick = async () => { try { const st = await fetch(URL_ + '/auth/v1/settings', {headers:{apikey:KEY}}).then(r => r.json());
+  if (st && st.external && st.external.google === false){ alert('Google sign-in is not switched on yet in Supabase. Please log in with email and password.'); return; } } catch(e){}
+  sb.auth.signInWithOAuth({provider:'google', options:{redirectTo:location.href.split('#')[0]}}); };
 $('lPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('lGo').click(); });
 document.addEventListener('click', async e => { if (e.target.closest('[data-act="logout"]')){ await sb.auth.signOut(); S.role = null; start(); } });
 

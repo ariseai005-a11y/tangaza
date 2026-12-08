@@ -9332,7 +9332,9 @@ function acctClose(){ const m = $('acctModal'); if (m) m.hidden = true; }
 function chipHTML(){ const u = CLOUD.user; return u ? `${avatarHTML(u, 26)}<span>${projEsc(userName(u).split(' ')[0])}</span>` : '👤 <span>Log in</span>'; }
 async function acctGoogle(){
   if (location.protocol === 'file:'){ CLOUD.msg = '“Continue with Google” works when Tangaza is online (on its web address). For now, please use email and password.'; return cloudPaint(); }
-  try { const sb = await cloudLib(); const {error} = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo:location.href.split('#')[0]}}); if (error) throw error; }
+  try { const st = await fetch(CLOUD.url + '/auth/v1/settings', {headers:{apikey:CLOUD.key}}).then(r => r.json()).catch(() => null);   // v59: is Google switched on? if not, say so here instead of a technical page
+    if (st && st.external && st.external.google === false){ CLOUD.msg = 'Google sign-in is not switched on yet. Please use email and password for now.'; return cloudPaint(); }
+    const sb = await cloudLib(); const {error} = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo:location.href.split('#')[0]}}); if (error) throw error; }
   catch(e){ CLOUD.msg = 'Google sign-in is not ready yet. Please use email and password for now.'; cloudPaint(); }
 }
 async function acctForgot(){
