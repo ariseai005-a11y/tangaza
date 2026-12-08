@@ -484,6 +484,18 @@ header p{display:none}
 .tzImi{height:22px;background:#17211C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='22' viewBox='0 0 26 22'%3E%3Cpath d='M13 1 25 11 13 21 1 11z' fill='%23F4EDE4'/%3E%3Cpath d='M13 5 20 11 13 17 6 11z' fill='%2317211C'/%3E%3Cpath d='M13 8 16.5 11 13 14 9.5 11z' fill='%23B4532A'/%3E%3C/svg%3E") repeat-x center/26px 22px}
 .tzPlay .tzHero-h .tzL1,.tzPlay .tzHero-h .tzL2{animation:tzRise .7s cubic-bezier(.2,.8,.2,1) both}
 .tzPlay .tzHero-h .tzL2{animation-delay:.12s}
+/* v59: "on every phone." slowly changes colour, with colours that suit each theme; it starts at a random colour */
+:root{--hc1:#F2B705;--hc2:#FFD54A;--hc3:#FF9E7A;--hc4:#9BE7C4}
+[data-theme=sunset]{--hc1:#FBBF24;--hc2:#FFE08A;--hc3:#FFB4A2;--hc4:#FFFFFF}
+[data-theme=kivu]{--hc1:#FDE047;--hc2:#A5F3FC;--hc3:#FFFFFF;--hc4:#FCA5A5}
+[data-theme=imigongo]{--hc1:#C2582E;--hc2:#E9B44C;--hc3:#F4EDE4;--hc4:#E8A07A}
+[data-theme=coffee]{--hc1:#E9B44C;--hc2:#F5D7A1;--hc3:#E8A07A;--hc4:#FFF3E0}
+[data-theme=hills]{--hc1:#F59E0B;--hc2:#FDE68A;--hc3:#BEF264;--hc4:#FFFFFF}
+[data-theme=dark]{--hc1:#2BD47D;--hc2:#7CF0C0;--hc3:#F2B705;--hc4:#8FD3FF}
+@keyframes tzHue{0%,100%{color:var(--hc1)}25%{color:var(--hc2)}50%{color:var(--hc3)}75%{color:var(--hc4)}}
+.tzHero-h .tzL2{animation:tzHue 16s ease-in-out var(--hd,0s) infinite}
+.tzPlay .tzHero-h .tzL2{animation:tzRise .7s cubic-bezier(.2,.8,.2,1) .12s both,tzHue 16s ease-in-out var(--hd,0s) infinite}
+@media (prefers-reduced-motion:reduce){.tzHero-h .tzL2{animation:none!important}}
 .tzPlay .tzCard.c0{animation:tzFan0 .9s .25s cubic-bezier(.2,.9,.25,1.15) both}
 .tzPlay .tzCard.c1{animation:tzFan1 .9s .15s cubic-bezier(.2,.9,.25,1.15) both}
 .tzPlay .tzCard.c2{animation:tzFan2 .9s .35s cubic-bezier(.2,.9,.25,1.15) both}
@@ -877,7 +889,7 @@ body{background:transparent!important}html{background:var(--bg)}
 <div class="sp-c"><svg class="sp-l" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="#F2B705"/><path d="M11 21h5l14-8v22l-14-8h-5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z" fill="#0B6E4F"/><path d="M16 27l2 8h4l-1.6-6.5" fill="#0B6E4F"/><path class="w1" d="M34 18c2.5 3 2.5 9 0 12" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="w2" d="M37.5 15c4 5 4 13 0 18" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
 <div class="sp-t"><span style="animation-delay:.45s">T</span><span style="animation-delay:.52s">a</span><span style="animation-delay:.59s">n</span><span style="animation-delay:.66s">g</span><span style="animation-delay:.73s">a</span><span class="y" style="animation-delay:.84s">z</span><span class="y" style="animation-delay:.91s">a</span></div>
 <div class="sp-s">Your shop, on every phone.</div></div>
-<script>(function(){var s=document.getElementById('tzSplash');try{
+<script>try{document.documentElement.style.setProperty('--hd',(-Math.random()*16).toFixed(1)+'s');}catch(e){}</script><script>(function(){var s=document.getElementById('tzSplash');try{
 if(window.innerWidth>760||sessionStorage.getItem('tzSplash')){s.remove();return;}sessionStorage.setItem('tzSplash','1');}catch(e){if(window.innerWidth>760){s.remove();return;}}
 var v=1+Math.floor(Math.random()*4);try{var l=+localStorage.getItem('tzSplashV');if(v===l)v=v%4+1;localStorage.setItem('tzSplashV',v);}catch(e){}
 var sc=s.querySelector('.s'+v);[].forEach.call(sc.querySelectorAll('img[data-s]'),function(im){im.src='splash/'+im.getAttribute('data-s')+'.webp';});   /* only this opening's pictures load */
