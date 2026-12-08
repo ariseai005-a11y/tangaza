@@ -336,6 +336,7 @@ header{position:relative}.hdrBtns{position:absolute;right:14px;top:50%;transform
 .st-fx .fx-highlight b{background:#FFD23F;padding:0 4px}
 .st-layers{display:flex;flex-direction:column;gap:4px}
 .st-layer{display:flex;align-items:center;gap:6px;border:1px solid #eceef1;border-radius:8px;padding:6px 8px;font-size:12.5px;cursor:pointer;background:#fff}
+.st-layer:not(.on) button[data-lyr]{display:none}.st-layer .lst{margin-left:auto;font-size:12px;opacity:.7}.st-layer.on .lst{display:none}.st-layer.on{box-shadow:0 0 0 2px var(--brand) inset}
 .st-layer:hover{border-color:#c9b3ff}.st-layer.on{border-color:#8B3DFF;background:#f4edff}.st-layer.off{opacity:.5}
 .st-layer .ln{font-weight:700;min-width:58px}.st-layer .lt{flex:1;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-layer button{border:none;background:none;cursor:pointer;font-size:12px;padding:2px 4px;border-radius:4px}.st-layer button:hover{background:#eee}
@@ -801,19 +802,19 @@ body{background:transparent!important}html{background:var(--bg)}
 
 /* 1. ORBIT: real pictures circle around the logo, then fall into it */
 #tzSplash.v1{background:radial-gradient(70% 50% at 50% 50%,#2A1F55 0%,#14101F 70%)}
-#tzSplash .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spOrbit 3s linear both,spSuck .55s cubic-bezier(.6,0,.9,.4) 2.2s forwards}
+#tzSplash .ring{position:absolute;left:50%;top:50%;width:0;height:0;animation:spOrbit 3.8s linear both,spSuck .55s cubic-bezier(.6,0,.9,.4) 3s forwards}
 #tzSplash .ring div{position:absolute;left:-38px;top:-38px;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#FFF3C9 100%);display:grid;place-items:center;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.4);transform:rotate(var(--a)) translateY(-138px) rotate(calc(var(--a) * -1));opacity:0;animation:spIn .5s ease both}
-#tzSplash .ring div img{animation:spCounter 3s linear both}
+#tzSplash .ring div img{animation:spCounter 3.8s linear both}
 #tzSplash .halo{position:absolute;left:50%;top:50%;width:276px;height:276px;margin:-138px 0 0 -138px;border-radius:50%;border:2px dashed rgba(242,183,5,.45);animation:spSpin 6s linear infinite reverse,spFadeIn .6s ease .3s both}
-@keyframes spOrbit{to{transform:rotate(300deg)}}
-@keyframes spCounter{to{transform:rotate(-300deg)}}
-@keyframes spSuck{to{transform:rotate(380deg) scale(0);opacity:0}}
+@keyframes spOrbit{to{transform:rotate(380deg)}}
+@keyframes spCounter{to{transform:rotate(-380deg)}}
+@keyframes spSuck{to{transform:rotate(460deg) scale(0);opacity:0}}
 @keyframes spIn{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
 
 /* 2. POSTER WALL: rows of poster cards slide past, tilted */
 #tzSplash.v2{background:#1B0F2E}
 #tzSplash .wall{position:absolute;left:-40%;right:-40%;top:-10%;bottom:-10%;transform:rotate(-14deg);display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.55}
-#tzSplash .row{display:flex;gap:14px;width:max-content;animation:spSlide 3.4s linear both}
+#tzSplash .row{display:flex;gap:14px;width:max-content;animation:spSlide 4.6s linear both}
 #tzSplash .row.r2{animation-name:spSlide2}
 #tzSplash .tile{width:96px;height:132px;border-radius:12px;display:grid;place-items:center;padding:10px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 #tzSplash .t1{background:linear-gradient(160deg,#B0154E,#6B0F35)}#tzSplash .t2{background:linear-gradient(160deg,#1F3A93,#0E1E55)}#tzSplash .t3{background:linear-gradient(160deg,#E85D04,#9C2A00)}#tzSplash .t4{background:linear-gradient(160deg,#F2B705,#C78F00)}
@@ -823,7 +824,7 @@ body{background:transparent!important}html{background:var(--bg)}
 
 /* 3. DIZZY SPIRAL: a spinning hypnotic disc, pictures pop out around it */
 #tzSplash.v3{background:#0F0C1A}
-#tzSplash .disc{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;border-radius:50%;background:repeating-conic-gradient(from 0deg,#F2B705 0 10deg,#1d1b20 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 30%,transparent 62%);animation:spDizzy 3.2s cubic-bezier(.4,0,.3,1) both;opacity:.85}
+#tzSplash .disc{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;border-radius:50%;background:repeating-conic-gradient(from 0deg,#F2B705 0 10deg,#1d1b20 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 30%,transparent 62%);animation:spDizzy 3.8s cubic-bezier(.4,0,.3,1) both;opacity:.85}
 #tzSplash .rings{position:absolute;left:50%;top:50%;width:0;height:0}
 #tzSplash .rings i{position:absolute;border-radius:50%;border:3px solid rgba(255,255,255,.7);left:0;top:0;transform:translate(-50%,-50%);width:40px;height:40px;opacity:0;animation:spWide 1.6s ease-out infinite}
 #tzSplash .rings i:nth-child(2){animation-delay:.4s}#tzSplash .rings i:nth-child(3){animation-delay:.8s}#tzSplash .rings i:nth-child(4){animation-delay:1.2s}
@@ -881,7 +882,7 @@ if(window.innerWidth>760||sessionStorage.getItem('tzSplash')){s.remove();return;
 var v=1+Math.floor(Math.random()*4);try{var l=+localStorage.getItem('tzSplashV');if(v===l)v=v%4+1;localStorage.setItem('tzSplashV',v);}catch(e){}
 var sc=s.querySelector('.s'+v);[].forEach.call(sc.querySelectorAll('img[data-s]'),function(im){im.src='splash/'+im.getAttribute('data-s')+'.webp';});   /* only this opening's pictures load */
 [].forEach.call(s.querySelectorAll('.sc:not(.s'+v+')'),function(x){x.remove();});
-s.className='on v'+v;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,t=rm?900:2750;
+s.className='on v'+v;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,t=rm?900:[3500,4000,3400,2900][v-1];   /* Orbit 3.5 s, Poster wall 4 s, Spiral 3.4 s, Fan 2.9 s (+0.7 s circle) */
 setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},750);},t);})();</script></div>
 <header><svg class="logo" aria-hidden="true" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="#F2B705"/><path d="M11 21h5l14-8v22l-14-8h-5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z" fill="#0B6E4F"/><path d="M16 27l2 8h4l-1.6-6.5" fill="#0B6E4F"/><path class="lw1" d="M34 18c2.5 3 2.5 9 0 12" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="lw2" d="M37.5 15c4 5 4 13 0 18" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><h1>Tanga<i>za</i></h1><p>Make a clear poster in 30 seconds</p><div class="hdrBtns"><button type="button" class="projBtn" data-projshow="1">📁 My projects <span class="projState"></span></button><button type="button" class="acctChip" data-acshow="1">👤 <span>Log in</span></button></div></header>
 <div class="learnBar" id="learnBar"><span class="lb-ic">🎓</span><div><b>New to Tangaza? It's free to learn.</b><span>Short lessons show you every step — even if you never edited a picture before.</span></div>
@@ -5495,10 +5496,10 @@ function renderDrawer(){
     h = head('Write your post', 'Words to post with your poster. Choose the language and the place.') + `<div id="postDrawer">${postPanelHTML(true)}</div>`;
   } else if (k === 'layers'){
     const els = edit.scene.els;
-    h = head('Layers', 'Top of the list = in front. Tap a row to select it.') + `<div class="st-layers">${els.map((e, i) => i).reverse().map(i => { const e = els[i];
+    h = head('Layers', 'Top of the list = in front. Tap a row to choose it; its buttons appear.') + `<div class="st-layers">${els.map((e, i) => i).reverse().map(i => { const e = els[i];
       const label = e.text ? esc(String(e.text).slice(0, 26)) : e.type === 'icon' ? e.name : e.type === 'emoji' ? e.ch : '';
       return `<div class="st-layer${e === el ? ' on' : ''}${e.hidden ? ' off' : ''}" data-layer="${i}"><span class="ln">${elName(e)}</span><span class="lt">${label}</span>
-        <button data-lyr="up" data-i="${i}" title="Forward">▲</button><button data-lyr="down" data-i="${i}" title="Backward">▼</button>
+        <span class="lst">${e.hidden ? '◌' : ''}${e.locked ? '🔒' : ''}</span><button data-lyr="up" data-i="${i}" title="Forward">▲</button><button data-lyr="down" data-i="${i}" title="Backward">▼</button>
         <button data-lyr="hide" data-i="${i}" title="Hide or show">${e.hidden ? '◌' : '👁'}</button><button data-lyr="lock" data-i="${i}" title="Lock">${e.locked ? '🔒' : '🔓'}</button></div>`; }).join('')}</div>`;
   } else if (k === 'fx' && isText(el)){
     const fx = el.stroke ? (el.color === 'rgba(0,0,0,0)' ? 'hollow' : 'outline') : el.glow ? 'glow' : (el.tshadow || (el.sh && !el.sh.off)) ? 'shadow' : el.hl ? 'highlight' : 'none';
@@ -8474,6 +8475,22 @@ function drawOverlay(ctx, sc){
     ctx.save(); ctx.font = `700 ${14*k}px system-ui`; const w = ctx.measureText(txt).width + 14*k; ctx.fillStyle = '#18191B';
     rr(ctx, c.x - w/2, c.y - 12*k, w, 24*k, 6*k); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, c.x, c.y); ctx.restore(); }
 }
+/* v59: in the editor, a finger only CHOOSES something with a real tap. Sliding over the poster never picks a new item;
+   only the item already chosen can be dragged, resized or turned. (Mouse on a computer works as before.) */
+cv.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' || !edit.on || !studioOpen() || edit.tool || edit.multiOn || edit.drawing) return;
+  const p = toPt(e), cur = edit.sel, k = edit.px || 1;
+  if (cur && cur._bb && !cur.hidden){
+    const lp = toLocal(cur, p); if (inBB(cur._bb, lp, 10*k)) return;   // on the chosen item: drag it
+    try { const H = handles(cur); if (Math.hypot(lp.x - H.rot.x, lp.y - H.rot.y) < 26*k || Math.hypot(lp.x - H.rs.x, lp.y - H.rs.y) < 28*k) return; } catch(err){}
+    if (cur.g && groupOf(cur).some(m => m._bb && inBB(m._bb, toLocal(m, p), 8*k))) return;   // on its group
+  }
+  e.stopImmediatePropagation(); e.preventDefault(); cv.__eTap = {x:e.clientX, y:e.clientY, t:Date.now(), p};
+}, true);
+cv.addEventListener('pointerup', e => { const t = cv.__eTap; if (!t) return; cv.__eTap = null; e.stopImmediatePropagation();
+  if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 || Date.now() - t.t > 700) return;   // a slide or a long press: nothing changes
+  edit.sel = hitAt(t.p) || null; renderPanel(); render(); }, true);
+cv.addEventListener('pointercancel', () => { cv.__eTap = null; }, true);
 /* v59: on a phone, a real tap (finger still, short) counts; a scroll or a long press does not. Two real taps open the editor */
 cv.addEventListener('pointerup', e => { const t = cv.__tap; cv.__tap = null; if (!t || (edit.on && studioOpen())) return;
   if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 || Date.now() - t.t > 600) return;
