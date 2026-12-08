@@ -336,7 +336,7 @@ header{position:relative}.hdrBtns{position:absolute;right:14px;top:50%;transform
 .st-fx .fx-highlight b{background:#FFD23F;padding:0 4px}
 .st-layers{display:flex;flex-direction:column;gap:4px}
 .st-layer{display:flex;align-items:center;gap:6px;border:1px solid #eceef1;border-radius:8px;padding:6px 8px;font-size:12.5px;cursor:pointer;background:#fff}
-.st-layer{flex-wrap:wrap}.lyr-acts{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.lyr-acts button{min-height:38px;border:1px solid #d9dce1;border-radius:8px;background:#f7f8fa;font:inherit;font-size:13px;font-weight:600;color:#18191B;cursor:pointer}.lyr-acts button:active{background:#eceff3}.st-layer .lst{margin-left:auto;font-size:12px;opacity:.7}.st-layer.on .lst{display:none}.st-layer.on{box-shadow:0 0 0 2px var(--brand) inset}
+.st-layer{flex-wrap:wrap}.lyr-acts{flex-basis:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.lyr-acts button{min-height:38px;border:1px solid #d9dce1;border-radius:8px;background:#f7f8fa;font:inherit;font-size:13px;font-weight:600;color:#18191B;cursor:pointer}.lyr-acts button:active{background:#eceff3}.st-layer .lyr-acts button{border:1.5px solid #cfd3da!important;background:#fff!important;border-radius:10px!important;min-height:42px;font-weight:700;color:#18191B!important;box-shadow:0 1px 2px rgba(0,0,0,.06)}.st-layer.lyr-one{cursor:default}.st-layer .lst{margin-left:auto;font-size:12px;opacity:.7}.st-layer.on .lst{display:none}.st-layer.on{box-shadow:0 0 0 2px var(--brand) inset}
 .st-layer:hover{border-color:#c9b3ff}.st-layer.on{border-color:#8B3DFF;background:#f4edff}.st-layer.off{opacity:.5}
 .st-layer .ln{font-weight:700;min-width:58px}.st-layer .lt{flex:1;color:#666;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-layer button{border:none;background:none;cursor:pointer;font-size:12px;padding:2px 4px;border-radius:4px}.st-layer button:hover{background:#eee}
@@ -5506,14 +5506,13 @@ function renderDrawer(){
   } else if (k === 'draw'){ h = drawDrawer(head, sw);
   } else if (k === 'post'){
     h = head('Write your post', 'Words to post with your poster. Choose the language and the place.') + `<div id="postDrawer">${postPanelHTML(true)}</div>`;
-  } else if (k === 'layers'){
-    const els = edit.scene.els;
-    h = head('Layers', 'Top of the list = in front. Tap a row to choose it; its buttons appear.') + `<div class="st-layers">${els.map((e, i) => i).reverse().map(i => { const e = els[i];
-      const label = e.text ? esc(String(e.text).slice(0, 26)) : e.type === 'icon' ? e.name : e.type === 'emoji' ? e.ch : '';
-      return `<div class="st-layer${e === el ? ' on' : ''}${e.hidden ? ' off' : ''}" data-layer="${i}"><span class="ln">${elName(e)}</span><span class="lt">${label}</span>
-        <span class="lst">${e.hidden ? 'hidden' : ''}${e.hidden && e.locked ? ' · ' : ''}${e.locked ? 'locked' : ''}</span>${e === el ? `<div class="lyr-acts">
-        <button data-lyr="up" data-i="${i}">Forward</button><button data-lyr="top" data-i="${i}">To front</button><button data-lyr="down" data-i="${i}">Backward</button><button data-lyr="bottom" data-i="${i}">To back</button>
-        <button data-lyr="hide" data-i="${i}">${e.hidden ? 'Show' : 'Hide'}</button><button data-lyr="lock" data-i="${i}">${e.locked ? 'Unlock' : 'Lock'}</button></div>` : ''}</div>`; }).join('')}</div>`;
+  } else if (k === 'layers'){   /* v59: no list — only the item you tapped on the poster, with plain-word buttons */
+    const els = edit.scene.els, i = el ? els.indexOf(el) : -1;
+    h = head('Layers', 'Tap anything on the poster. Its layer buttons appear here.') + (i < 0 ? '<div class="hint">Nothing is chosen yet. Tap a word, photo, QR code or shape on the poster.</div>' :
+      `<div class="st-layer on lyr-one" data-layer="${i}"><span class="ln">${elName(el)}</span><span class="lt">${el.text ? esc(String(el.text).slice(0, 26)) : ''}</span>
+      <div class="lyr-acts"><button data-lyr="up" data-i="${i}">Forward</button><button data-lyr="top" data-i="${i}">To front</button>
+      <button data-lyr="down" data-i="${i}">Backward</button><button data-lyr="bottom" data-i="${i}">To back</button>
+      <button data-lyr="hide" data-i="${i}">${el.hidden ? 'Show' : 'Hide'}</button><button data-lyr="lock" data-i="${i}">${el.locked ? 'Unlock' : 'Lock'}</button></div></div>`);
   } else if (k === 'fx' && isText(el)){
     const fx = el.stroke ? (el.color === 'rgba(0,0,0,0)' ? 'hollow' : 'outline') : el.glow ? 'glow' : (el.tshadow || (el.sh && !el.sh.off)) ? 'shadow' : el.hl ? 'highlight' : 'none';
     h = head('Text effects') + `<div class="st-grid3 st-fx">${[['none','Aa','None'],['shadow','Aa','Shadow'],['outline','Aa','Outline'],['hollow','Aa','Hollow'],['glow','Aa','Glow'],['highlight','Aa','Highlight']]
