@@ -43,6 +43,7 @@ input,select,textarea{font:inherit;padding:9px 10px;border:1.5px solid var(--lin
 .msg{padding:10px 12px;border-radius:10px;background:#FDECEA;color:var(--red);font-weight:700;margin:8px 0}.msg.ok{background:#E3F4EA;color:var(--g)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}#toast.on{opacity:1}
 [hidden]{display:none!important}
+.chg{display:block;font-style:normal;font-size:12px;font-weight:700;color:#6b6670;margin-top:3px}.chg.up{color:#0B8A5A}.chg.dn{color:#C0392B}
 </style>
 </head>
 <body>
@@ -111,7 +112,10 @@ const VIEWS = {};
 
 /* ---------- 📋 the report (what Mr. Peter asked to measure, and who is using Tangaza) ---------- */
 const MADE = ['download', 'share', 'print', 'status'];
-function report(real, cust, since){
+function nums(real){ const byV = {}; real.forEach(x => { const v = byV[x.visitor] = byV[x.visitor] || {days:new Set(), made:0, shared:0, printed:0}; v.days.add(x.at.slice(0, 10)); if (MADE.includes(x.kind)) v.made++; if (x.kind === 'share' || x.kind === 'status') v.shared++; if (x.kind === 'print') v.printed++; });
+  const V = Object.values(byV); return {people:V.length, visits:new Set(real.map(x => x.session).filter(Boolean)).size, tried:V.filter(v => v.made).length, back:V.filter(v => v.days.size >= 2).length, backMade:V.filter(v => v.made && v.days.size >= 2).length, shared:V.filter(v => v.shared).length, printed:V.filter(v => v.printed).length, posters:real.filter(x => MADE.includes(x.kind)).length}; }
+function report(real, cust, since, prev){
+  const N = nums(real), P = nums(prev || []), range = S.range;
   const byV = {}; real.forEach(x => { const v = byV[x.visitor] = byV[x.visitor] || {days:new Set(), made:0, shared:0, printed:0, email:null, first:x.at, last:x.at, dev:x.device};
     v.days.add(x.at.slice(0, 10)); if (MADE.includes(x.kind)) v.made++; if (x.kind === 'share' || x.kind === 'status') v.shared++; if (x.kind === 'print') v.printed++;
     if (x.email) v.email = x.email; if (x.device) v.dev = x.device; if (x.at < v.first) v.first = x.at; if (x.at > v.last) v.last = x.at; });
@@ -125,23 +129,32 @@ function report(real, cust, since){
   window.__report = {since, rows:[['Measure', 'Number'], ['People who visited', V.length], ['Visits (sessions)', sess], ['People who made at least 1 poster', tried], ['People who came back on 2 or more days', back],
     ['People who made posters on 2 or more days', backMade], ['People who shared a poster', shared], ['People who printed', printed], ['Posters saved, shared or printed', posters], ['New accounts', accounts]],
     people:[['Email', 'First seen', 'Last seen', 'Days active', 'Posters made', 'Shared', 'Device']].concat(people.map(p => [p.email, p.first.slice(0, 16).replace('T', ' '), p.last.slice(0, 16).replace('T', ' '), p.days.size, p.made, p.shared, p.dev || '']))};
-  const k = (n, t) => `<div class="kpi"><b>${n}</b><span>${t}</span></div>`;
-  return `<section class="card"><div class="row" style="justify-content:space-between"><h2>📋 Report — the numbers from the mission brief</h2><button class="btn" data-act="csv">⬇ Download report (Excel / CSV)</button></div>
+  const ch = key => { const a = N[key], b = P[key]; if (!prev || (!a && !b)) return ''; const d = a - b, pct = b ? Math.round(d/b*100) : null;
+    return `<em class="chg ${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${d > 0 ? '▲' : d < 0 ? '▼' : '='} ${d > 0 ? '+' : ''}${d}${pct != null ? ` (${pct > 0 ? '+' : ''}${pct}%)` : ''}</em>`; };
+  const per = range === 1 ? 'yesterday' : `the ${range} days before`;
+  const k = (n, t, key) => `<div class="kpi"><b>${n}</b><span>${t}</span>${key ? ch(key) : ''}</div>`;
+  window.__wa = `*Tangaza — report* (${range === 1 ? 'today' : 'last ' + range + ' days'}, compared with ${per})\n` +
+    [['people visited','people'],['visits','visits'],['made at least 1 poster','tried'],['came back on 2+ days','back'],['shared a poster','shared'],['printed','printed'],['posters saved / shared / printed','posters']]
+    .map(([t, key]) => `• ${t}: *${N[key]}* (before: ${P[key]})`).join('\n') + `\n• new accounts: *${accounts}*\n• logged-in people: *${people.length}*`;
+  return `<section class="card"><div class="row" style="justify-content:space-between"><h2>📋 Report — the numbers from the mission brief</h2><span><button class="btn" data-act="wa">📋 Copy for WhatsApp</button> <button class="btn" data-act="csv">⬇ Download report (Excel / CSV)</button></span></div>
     <p class="muted small">Counted from ${day(since)} until now. Each phone or computer counts as one person. Emails show only for people who were logged in.</p>
-    <div class="kpis">${k(V.length, 'people visited')}${k(sess, 'visits')}${k(tried, 'made at least 1 poster')}${k(back, 'came back on 2+ days')}${k(backMade, 'made posters on 2+ days')}${k(shared, 'shared a poster')}${k(printed, 'printed')}${k(posters, 'posters saved / shared / printed')}</div>
+    <p class="muted small">▲▼ = change compared with ${per}.</p>
+    <div class="kpis">${k(V.length, 'people visited', 'people')}${k(sess, 'visits', 'visits')}${k(tried, 'made at least 1 poster', 'tried')}${k(back, 'came back on 2+ days', 'back')}${k(backMade, 'made posters on 2+ days', 'backMade')}${k(shared, 'shared a poster', 'shared')}${k(printed, 'printed', 'printed')}${k(posters, 'posters saved / shared / printed', 'posters')}</div>
     <h2 style="margin-top:14px">👤 People who were logged in (${people.length})</h2>
     ${people.length ? `<div style="overflow-x:auto"><table class="tbl"><tr><th>Email</th><th>First seen</th><th>Last seen</th><th>Days</th><th>Posters</th><th>Shared</th><th>Device</th></tr>${people.map(p => `<tr><td>${esc(p.email)}</td><td>${day(p.first)}</td><td>${day(p.last)}</td><td>${p.days.size}</td><td>${p.made}</td><td>${p.shared}</td><td>${esc(p.dev || '')}</td></tr>`).join('')}</table></div>` : '<p class="muted">Nobody logged in yet in this period.</p>'}
   </section>`;
 }
+document.addEventListener('click', async e => { const b = e.target.closest('[data-act="wa"]'); if (!b || !window.__wa) return;
+  try { await navigator.clipboard.writeText(window.__wa); b.textContent = '✓ Copied — paste it in WhatsApp'; } catch(err){ prompt('Copy this:', window.__wa); } setTimeout(() => { b.textContent = '📋 Copy for WhatsApp'; }, 3000); });
 document.addEventListener('click', e => { if (!e.target.closest('[data-act="csv"]') || !window.__report) return;
   const R = window.__report, q = v => '"' + String(v).replace(/"/g, '""') + '"', lines = [['Tangaza report', 'from ' + R.since.slice(0, 10) + ' to ' + new Date().toISOString().slice(0, 10)]].concat([[]], R.rows, [[]], R.people);
   const blob = new Blob(['﻿' + lines.map(r => r.map(q).join(',')).join('\r\n')], {type:'text/csv;charset=utf-8'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tangaza-report-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
 /* ---------- 📊 overview (owners) ---------- */
 VIEWS.overview = async () => {
-  const since = new Date(Date.now() - S.range*864e5).toISOString();
-  let ev = [], page = 0; for (;;){ const {data, error} = await sb.from('events').select('*').gte('at', since).order('at', {ascending:false}).range(page*1000, page*1000 + 999); if (error) throw error; ev = ev.concat(data || []); if (!data || data.length < 1000 || page > 30) break; page++; }
-  const real = ev.filter(x => x.src !== 'test'), test = ev.length - real.length;
+  const since = new Date(Date.now() - S.range*864e5).toISOString(), since0 = new Date(Date.now() - 2*S.range*864e5).toISOString();
+  let ev = [], page = 0; for (;;){ const {data, error} = await sb.from('events').select('*').gte('at', since0).order('at', {ascending:false}).range(page*1000, page*1000 + 999); if (error) throw error; ev = ev.concat(data || []); if (!data || data.length < 1000 || page > 30) break; page++; }
+  const all = ev.filter(x => x.src !== 'test'), prev = all.filter(x => x.at < since), real = all.filter(x => x.at >= since), test = ev.filter(x => x.at >= since).length - real.length;
   const [cust, pays, codes] = await Promise.all([rpc('admin_customers', {p_search:'', p_limit:1000}), sel('payments', {order:'at'}), sel('free_codes', {order:'created_at'})]);
   const now = Date.now(), cnt = k => real.filter(x => x.kind === k).length, uniq = new Set(real.filter(x => x.kind === 'visit').map(x => x.visitor)).size;
   const pro = cust.filter(c => c.pro_until && Date.parse(c.pro_until) > now).length, newAcc = cust.filter(c => Date.parse(c.created_at) > Date.parse(since)).length;
@@ -167,7 +180,7 @@ VIEWS.overview = async () => {
     <div class="kpi"><b>${used}</b><span>free codes used</span></div>
     <div class="kpi ${Object.keys(fails).length ? 'warn' : ''}"><b>${Object.values(fails).reduce((a, f) => a + f.n, 0)}</b><span>wrong passwords</span></div>
   </div>
-  ${report(real, cust, since)}
+  ${report(real, cust, since, prev)}
   <section class="card"><h2>People per day</h2><div class="bars">${days.map(d => `<i style="height:${Math.round(d[1]/mx*100)}%" data-t="${d[0]}: ${d[1]}"></i>`).join('')}</div></section>
   <div class="grid2">
     <section class="card"><h2>🔐 Wrong passwords (who tried many times)</h2>${li(Object.entries(fails).sort((a, b) => b[1].n - a[1].n), ([em, f]) => `<li><span>${esc(em)}</span><span><b>${f.n}×</b> <span class="muted small">${day(f.last)}</span></span></li>`)}
