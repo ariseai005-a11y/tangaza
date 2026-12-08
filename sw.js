@@ -1,5 +1,5 @@
 /* Tangaza service worker: the app opens even without internet, and pictures already seen stay on the phone. */
-const VERSION = 'tangaza-2026-12-08m';
+const VERSION = 'tangaza-2026-12-08n';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './splash/fashion.webp', './splash/food.webp', './splash/cake.webp'];
 const PIC_HOSTS = ['cdn.pixabay.com', 'images.unsplash.com', 'images.pexels.com', 'wsrv.nl', 'i0.wp.com', 'fonts.gstatic.com', 'fonts.googleapis.com', 'cdn.jsdelivr.net'];
 const PIC_LIMIT = 400;

@@ -784,11 +784,17 @@ body{background:transparent!important}html{background:var(--bg)}
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
 <div id="tzSplash" aria-hidden="true"><style>
-#tzSplash{position:fixed;inset:0;z-index:2147483000;display:none;overflow:hidden;background:radial-gradient(110% 70% at 50% 42%,#FFFDF5 0%,#FFF3C9 58%,#FBE08A 100%);clip-path:circle(150% at 50% 62%)}
+#tzSplash{position:fixed;inset:0;z-index:2147483000;display:none;overflow:hidden;background:linear-gradient(165deg,#24062F 0%,#4A0D4F 34%,#8E1B4E 62%,#D9480F 86%,#F2B705 100%);clip-path:circle(150% at 50% 62%)}
 #tzSplash.on{display:block}#tzSplash.out{animation:spReveal .7s cubic-bezier(.7,0,.25,1) forwards}
-#tzSplash .sp-glow{position:absolute;left:50%;top:40%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:conic-gradient(from 0deg,rgba(242,183,5,0) 0 8%,rgba(242,183,5,.16) 10% 14%,rgba(242,183,5,0) 16% 33%,rgba(242,183,5,.16) 35% 39%,rgba(242,183,5,0) 41% 58%,rgba(242,183,5,.16) 60% 64%,rgba(242,183,5,0) 66% 83%,rgba(242,183,5,.16) 85% 89%,rgba(242,183,5,0) 91%);animation:spSpin 9s linear infinite,spFade .8s ease .9s both}
+#tzSplash .sp-b{position:absolute;border-radius:50%;filter:blur(40px);opacity:.75;mix-blend-mode:screen;animation:spBlob 6s ease-in-out infinite alternate}
+#tzSplash .b1{width:70vw;height:70vw;left:-20vw;top:-10vh;background:#B5179E}
+#tzSplash .b2{width:80vw;height:80vw;right:-30vw;top:30vh;background:#F77F00;animation-delay:-2s}
+#tzSplash .b3{width:60vw;height:60vw;left:10vw;bottom:-20vh;background:#F2B705;animation-delay:-4s}
+#tzSplash .sp-pat{position:absolute;inset:0;opacity:.09;background:repeating-linear-gradient(45deg,transparent 0 18px,#fff 18px 20px,transparent 20px 38px),repeating-linear-gradient(-45deg,transparent 0 18px,#fff 18px 20px,transparent 20px 38px)}
+@keyframes spBlob{from{transform:translate(0,0) scale(1)}to{transform:translate(8vw,-6vh) scale(1.25)}}
+#tzSplash .sp-glow{position:absolute;left:50%;top:40%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:conic-gradient(from 0deg,rgba(242,183,5,0) 0 8%,rgba(255,214,90,.13) 10% 14%,rgba(242,183,5,0) 16% 33%,rgba(255,214,90,.13) 35% 39%,rgba(242,183,5,0) 41% 58%,rgba(255,214,90,.13) 60% 64%,rgba(242,183,5,0) 66% 83%,rgba(255,214,90,.13) 85% 89%,rgba(242,183,5,0) 91%);animation:spSpin 9s linear infinite,spFade .8s ease .9s both}
 #tzSplash .sp-cards{position:absolute;left:50%;top:41%;width:0;height:0}
-#tzSplash .sp-card{position:absolute;left:-62px;top:-92px;width:124px;height:184px;border-radius:14px;overflow:hidden;box-shadow:0 18px 38px rgba(90,60,0,.28);opacity:0;transform:translateY(60vh) rotate(0);animation:spCard .95s cubic-bezier(.2,1.25,.35,1) both,spFloat 2.4s ease-in-out infinite alternate}
+#tzSplash .sp-card{position:absolute;left:-62px;top:-92px;width:124px;height:184px;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.85);opacity:0;transform:translateY(60vh) rotate(0);animation:spCard .95s cubic-bezier(.2,1.25,.35,1) both,spFloat 2.4s ease-in-out infinite alternate}
 #tzSplash .sp-card img{position:absolute;left:50%;bottom:30px;max-width:92%;max-height:118px;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
 #tzSplash .sp-card b{position:absolute;left:8px;top:8px;right:8px;font:800 12px/1.1 Poppins,system-ui,sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.4px}
 #tzSplash .sp-card i{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);white-space:nowrap;background:#F2B705;color:#1d1b20;font:800 11px/1 Poppins,system-ui,sans-serif;font-style:normal;padding:5px 9px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.2)}
@@ -797,15 +803,15 @@ body{background:transparent!important}html{background:var(--bg)}
 #tzSplash .c3{background:linear-gradient(160deg,#E85D04,#9C2A00);--r:15deg;--x:92px;--y:10px;animation-delay:1.24s,2.15s}
 #tzSplash .sp-c{position:absolute;left:0;right:0;top:50%;display:flex;flex-direction:column;align-items:center;gap:14px;transform:translateY(-50%);animation:spDown .8s cubic-bezier(.6,0,.2,1) .9s both}
 #tzSplash .sp-lw{position:relative;width:104px;height:104px}
-#tzSplash .sp-l{position:relative;z-index:2;width:104px;height:104px;filter:drop-shadow(0 14px 26px rgba(185,138,0,.4));animation:spPop .85s cubic-bezier(.2,1.6,.4,1) .1s both,spShout .45s ease-in-out 1.7s 2}
+#tzSplash .sp-l{position:relative;z-index:2;width:104px;height:104px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45));animation:spPop .85s cubic-bezier(.2,1.6,.4,1) .1s both,spShout .45s ease-in-out 1.7s 2}
 #tzSplash .sp-l .w1,#tzSplash .sp-l .w2{opacity:0;animation:spWave .45s ease-out 1.7s 4 alternate}#tzSplash .sp-l .w2{animation-delay:1.82s}
-#tzSplash .sp-r{position:absolute;inset:0;border-radius:30px;border:3px solid #E0A800;opacity:0;animation:spRing 1s ease-out .35s,spRing 1s ease-out 1.7s}
-#tzSplash .sp-t{font:800 42px/1 Poppins,"Segoe UI",system-ui,sans-serif;color:#1d1b20;letter-spacing:.5px;display:flex}
+#tzSplash .sp-r{position:absolute;inset:0;border-radius:30px;border:3px solid #F2B705;opacity:0;animation:spRing 1s ease-out .35s,spRing 1s ease-out 1.7s}
+#tzSplash .sp-t{font:800 42px/1 Poppins,"Segoe UI",system-ui,sans-serif;color:#fff;letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.35);display:flex}
 #tzSplash .sp-t span{display:inline-block;opacity:0;transform:translateY(22px) rotate(8deg);animation:spUp .5s cubic-bezier(.2,1.4,.4,1) both}
-#tzSplash .sp-t span.y{color:#D99A00}
-#tzSplash .sp-s{font:600 14px/1.3 Poppins,system-ui,sans-serif;color:#6b5a1e;opacity:0;animation:spUp .5s ease 1.55s both;transform:translateY(10px)}
-#tzSplash .sp-k{position:absolute;width:10px;height:10px;opacity:0;background:#E0A800;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spTwinkle 1.1s ease-in-out infinite}
-#tzSplash .sp-m{position:absolute;left:0;right:0;bottom:0;height:30px;opacity:.5;background:repeating-linear-gradient(135deg,transparent 0 10px,#E0A800 10px 12px,transparent 12px 22px),repeating-linear-gradient(45deg,transparent 0 10px,#E0A800 10px 12px,transparent 12px 22px);transform-origin:left;animation:spDraw 2.2s ease .2s both}
+#tzSplash .sp-t span.y{color:#F2B705}
+#tzSplash .sp-s{font:600 14px/1.3 Poppins,system-ui,sans-serif;color:#FFE7A3;opacity:0;animation:spUp .5s ease 1.55s both;transform:translateY(10px)}
+#tzSplash .sp-k{position:absolute;width:10px;height:10px;opacity:0;background:#FFE27A;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spTwinkle 1.1s ease-in-out infinite}
+#tzSplash .sp-m{position:absolute;left:0;right:0;bottom:0;height:30px;opacity:.55;background:repeating-linear-gradient(135deg,transparent 0 10px,#F2B705 10px 12px,transparent 12px 22px),repeating-linear-gradient(45deg,transparent 0 10px,#F2B705 10px 12px,transparent 12px 22px);transform-origin:left;animation:spDraw 2.2s ease .2s both}
 @keyframes spPop{0%{opacity:0;transform:scale(.2) rotate(-25deg)}100%{opacity:1;transform:none}}
 @keyframes spShout{50%{transform:scale(1.1) rotate(-4deg)}}
 @keyframes spWave{to{opacity:1}}
@@ -821,7 +827,7 @@ body{background:transparent!important}html{background:var(--bg)}
 @keyframes spReveal{to{clip-path:circle(0% at 50% 62%)}}
 @media (prefers-reduced-motion:reduce){#tzSplash *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
-<span class="sp-glow"></span>
+<span class="sp-b b1"></span><span class="sp-b b2"></span><span class="sp-b b3"></span><span class="sp-pat"></span><span class="sp-glow"></span>
 <div class="sp-cards">
 <div class="sp-card c1"><b>New arrivals</b><img src="splash/fashion.webp" alt=""><i>15,000 Frw</i></div>
 <div class="sp-card c3"><b>Party cakes</b><img src="splash/cake.webp" alt=""><i>25,000 Frw</i></div>
