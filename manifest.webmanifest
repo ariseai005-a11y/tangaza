@@ -7,7 +7,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0B6E4F",
+  "background_color": "#FFFDF5",
   "theme_color": "#0B6E4F",
   "lang": "en",
   "categories": ["business", "productivity", "photo"],
