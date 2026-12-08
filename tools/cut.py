@@ -24,5 +24,5 @@ for u in urls:
         print(k, report[k], flush=True)
     except Exception as e:
         print('ERR', k, e, flush=True); report[k] = {'err': str(e)}
-    time.sleep(1)
+    time.sleep(2)
 json.dump(report, open(f'out/report-{sh}.json', 'w'))
