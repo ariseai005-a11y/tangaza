@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<style>html.tzBoot{background:#14101F}html.tzBoot[data-sv="4"]{background:#FF8E72}html.tzBoot[data-sv="2"]{background:#1B0F2E}html.tzBoot #tzSplash{display:block}html.tzBoot body{background:transparent}html.tzBoot[data-sv="4"] #tzSplash:not(.on){background:#FF8E72}html.tzBoot[data-sv="2"] #tzSplash:not(.on){background:#1B0F2E}</style>
+<script>(function(){try{if(Math.min(screen.width||9999,screen.height||9999)>760||sessionStorage.getItem('tzSplash'))return;var v=1+Math.floor(Math.random()*5),l=+localStorage.getItem('tzSplashV');if(v===l)v=v%5+1;window.__tzV=v;var d=document.documentElement;d.className+=' tzBoot';d.setAttribute('data-sv',v);}catch(e){}})();</script>
 <meta name="description" content="Make a poster for WhatsApp, Instagram and Facebook in 30 seconds. Free, in Kinyarwanda, English, French and Kiswahili.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tangaza">
@@ -1006,13 +1008,13 @@ body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wi
 #tzSplash.v3{background:#0F0C1A}
 #tzSplash .disc{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;border-radius:50%;background:repeating-conic-gradient(from 0deg,#F2B705 0 10deg,#1d1b20 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 0%,rgba(0,0,0,.6) 30%,transparent 62%);animation:spDizzy 3.8s cubic-bezier(.4,0,.3,1) both;opacity:.85}
 #tzSplash .rings{position:absolute;left:50%;top:50%;width:0;height:0}
-#tzSplash .rings i{position:absolute;border-radius:50%;border:3px solid rgba(255,255,255,.7);left:0;top:0;transform:translate(-50%,-50%);width:40px;height:40px;opacity:0;animation:spWide 1.6s ease-out infinite}
+#tzSplash .rings i{position:absolute;border-radius:50%;border:3px solid rgba(255,255,255,.7);left:0;top:0;transform:translate(-50%,-50%) scale(.1);width:420px;height:420px;opacity:0;will-change:transform,opacity;animation:spWide 1.6s ease-out infinite}
 #tzSplash .rings i:nth-child(2){animation-delay:.4s}#tzSplash .rings i:nth-child(3){animation-delay:.8s}#tzSplash .rings i:nth-child(4){animation-delay:1.2s}
 #tzSplash .pop{position:absolute;width:86px;height:86px;opacity:0;animation:spPopIn .6s cubic-bezier(.2,1.6,.4,1) both,spWobble 1.2s ease-in-out infinite alternate}
 #tzSplash.v3 .sp-l{animation:spSpinIn 1s cubic-bezier(.2,1.2,.3,1) .1s both,spShout .45s ease-in-out 1.75s 2}
 #tzSplash.v3 .sp-c{background:radial-gradient(circle,rgba(15,12,26,.9) 0%,rgba(15,12,26,.7) 50%,transparent 72%);padding:40px 30px}
 @keyframes spDizzy{from{transform:rotate(0) scale(.6)}to{transform:rotate(540deg) scale(1)}}
-@keyframes spWide{0%{width:40px;height:40px;opacity:.9}100%{width:420px;height:420px;opacity:0}}
+@keyframes spWide{0%{transform:translate(-50%,-50%) scale(.1);opacity:.9}100%{transform:translate(-50%,-50%) scale(1);opacity:0}}
 @keyframes spPopIn{from{opacity:0;transform:scale(0) rotate(-40deg)}to{opacity:1;transform:none}}
 @keyframes spWobble{to{translate:0 -10px;rotate:6deg}}
 @keyframes spSpinIn{from{opacity:0;transform:rotate(-720deg) scale(0)}to{opacity:1;transform:none}}
@@ -1026,6 +1028,12 @@ body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wi
 #tzSplash .card u{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);text-decoration:none;white-space:nowrap;background:#F2B705;color:#1d1b20;font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px}
 #tzSplash .k1{--r:-15deg;--x:-90px;--y:10px;animation-delay:1s}#tzSplash .k2{--r:0deg;--x:0px;--y:-14px;animation-delay:1.12s;z-index:2}#tzSplash .k3{--r:15deg;--x:90px;--y:10px;animation-delay:1.24s}
 #tzSplash.v4 .sp-c{animation:spDown .8s cubic-bezier(.6,0,.2,1) .9s both}
+/* small phones: the Orbit circles and Fan cards get smaller so nothing touches the edges */
+@media(max-width:379px){#tzSplash .ring,#tzSplash .halo{zoom:.8}#tzSplash .fan{zoom:.82}}
+@media(max-width:339px){#tzSplash .ring,#tzSplash .halo{zoom:.72}#tzSplash .fan{zoom:.74}}
+@media(max-height:620px){#tzSplash .ring,#tzSplash .halo{zoom:.72}#tzSplash .fan{zoom:.74}}
+/* Orbit: the slogan comes after the pictures are pulled into the logo, so no circle covers it */
+#tzSplash.v1 .sp-s{animation:spFadeIn .5s ease 3.45s both!important}
 #tzSplash.v4 .sp-t,#tzSplash.v4 .sp-s{color:#3B0F2A;text-shadow:0 2px 10px rgba(255,255,255,.35)}#tzSplash.v4 .sp-t span.y{color:#8E1B4E}
 @keyframes spSun{from{transform:translateY(40vh)}to{transform:translateY(-12vh)}}
 @keyframes spCard{0%{opacity:0;transform:translate(0,60vh) rotate(0) scale(.6)}100%{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
@@ -1086,12 +1094,12 @@ body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wi
 <div class="sp-t"><span style="animation-delay:.45s">T</span><span style="animation-delay:.52s">a</span><span style="animation-delay:.59s">n</span><span style="animation-delay:.66s">g</span><span style="animation-delay:.73s">a</span><span class="y" style="animation-delay:.84s">z</span><span class="y" style="animation-delay:.91s">a</span></div>
 <div class="sp-s">Your shop, on every phone.</div></div>
 <script>try{document.documentElement.style.setProperty('--hd',(-Math.random()*16).toFixed(1)+'s');}catch(e){}</script><script>(function(){var s=document.getElementById('tzSplash');try{
-if(window.innerWidth>760||sessionStorage.getItem('tzSplash')){s.remove();return;}sessionStorage.setItem('tzSplash','1');}catch(e){if(window.innerWidth>760){s.remove();return;}}
-var v=1+Math.floor(Math.random()*5);try{var l=+localStorage.getItem('tzSplashV');if(v===l)v=v%5+1;localStorage.setItem('tzSplashV',v);}catch(e){}
+if(window.innerWidth>760||(sessionStorage.getItem('tzSplash')&&!window.__tzV)){s.remove();document.documentElement.classList.remove('tzBoot');return;}sessionStorage.setItem('tzSplash','1');}catch(e){if(window.innerWidth>760){s.remove();document.documentElement.classList.remove('tzBoot');return;}}
+var v=window.__tzV||(1+Math.floor(Math.random()*5));try{var l=+localStorage.getItem('tzSplashV');if(!window.__tzV&&v===l)v=v%5+1;localStorage.setItem('tzSplashV',v);}catch(e){}
 var sc=s.querySelector('.s'+v);[].forEach.call(sc.querySelectorAll('img[data-s]'),function(im){im.src='splash/'+im.getAttribute('data-s')+'.webp';});   /* only this opening's pictures load */
 [].forEach.call(s.querySelectorAll('.sc:not(.s'+v+')'),function(x){x.remove();});
-s.className='on v'+v;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,t=rm?900:[3500,4000,3400,2900,4300][v-1];   /* Orbit 3.5 s, Poster wall 4 s, Spiral 3.4 s, Fan 2.9 s (+0.7 s circle) */
-setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},750);},t);})();</script></div>
+s.className='on v'+v;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,t=rm?900:[4000,4000,3400,2900,4300][v-1];   /* Orbit 3.5 s, Poster wall 4 s, Spiral 3.4 s, Fan 2.9 s (+0.7 s circle) */
+var de=document.documentElement;setTimeout(function(){de.classList.remove('tzBoot');s.classList.add('out');setTimeout(function(){s.remove();},750);},t);})();</script></div>
 <header><svg class="logo" aria-hidden="true" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="#F2B705"/><path d="M11 21h5l14-8v22l-14-8h-5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z" fill="#0B6E4F"/><path d="M16 27l2 8h4l-1.6-6.5" fill="#0B6E4F"/><path class="lw1" d="M34 18c2.5 3 2.5 9 0 12" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="lw2" d="M37.5 15c4 5 4 13 0 18" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><h1>Tanga<i>za</i></h1><p>Make a clear poster in 30 seconds</p><div class="hdrBtns"><button type="button" class="projBtn" data-projshow="1">📁 My projects <span class="projState"></span></button><button type="button" class="acctChip" data-acshow="1">👤 <span>Log in</span></button></div></header>
 <div class="learnBar" id="learnBar"><span class="lb-ic">🎓</span><div><b>New to Tangaza? It's free to learn.</b><span>Short lessons show you every step — even if you never edited a picture before.</span></div>
   <button class="lb-go" data-learn="start">▶ Start the tour</button><button class="lb-all" data-learnmenu="1">All lessons</button></div>
