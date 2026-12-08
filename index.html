@@ -824,6 +824,25 @@ body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wi
   .tzN{width:20px!important;height:20px!important;font-size:11px!important;top:4px;left:4px}
   body.tzWiz.tzWizOff #tzWizBar{transform:translateY(110%)}
 }
+
+/* v59 phone: smaller example posters, and the header buttons become small icons on the same line as the logo */
+@media(max-width:760px){
+  .tzFan{height:200px!important}.tzCard{width:92px!important}
+  .tzSt{font-size:11px!important;padding:6px 10px!important}.tzFree{width:56px!important;height:56px!important;font-size:18px!important}
+  .tzBiz .tzMiniP{width:86px!important;padding:5px 5px 7px!important;border-radius:12px}
+  .tzBiz .tzMiniP span{font-size:11px!important;line-height:1.2}
+  header{display:flex;align-items:center;flex-wrap:nowrap!important}
+  header .hdrBtns{position:static!important;transform:none!important;margin:0 0 0 auto!important;flex-wrap:nowrap!important;gap:6px!important}
+  header .hdrBtns .langSel{max-width:52px!important;width:52px;padding:6px 2px!important;font-size:11px!important}
+  header .hdrBtns .projBtn{font-size:0!important;padding:0!important;width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:inline-grid;place-items:center}
+  header .hdrBtns .projBtn::before{content:"📁";font-size:16px;line-height:1}
+  header .hdrBtns .projBtn .projState{display:none}
+  header .hdrBtns .acctChip{padding:0!important;width:34px;height:34px;flex:0 0 34px;border-radius:50%;justify-content:center;font-size:16px!important}
+  header .hdrBtns .acctChip span{display:none}
+  header .hdrBtns>button,header .hdrBtns>a{min-height:34px}header{padding:10px 10px!important;gap:8px!important}header .logo{width:36px!important;height:36px!important}header h1{font-size:20px!important;white-space:nowrap}header .hdrBtns{gap:4px!important}
+  header .hdrBtns .tzProBtn span,header .hdrBtns .tzAdmBtn span{display:none}
+  header>p{display:none}
+}
 </style>
 <style id="pageSize"></style>
 </head>
@@ -11072,7 +11091,7 @@ setLang(LANG);
   let step = 0, bar = null;
   const T = s => { try { return trText(s); } catch(e){ return s; } };
   function paint(scroll){
-    const on = mq.matches && !document.body.classList.contains('editing'); document.body.classList.toggle('tzWiz', on);
+    const st = document.getElementById('studio'), on = mq.matches && !(st && !st.hidden); document.body.classList.toggle('tzWiz', on);
     const S = secs(); S.forEach((x, i) => x && x.classList.toggle('wizOn', i === step));
     const ps = document.querySelector('main .postsec'); if (ps) ps.classList.toggle('wizOn', step === N - 1);
     if (!bar){ bar = document.createElement('div'); bar.id = 'tzWizBar'; document.body.appendChild(bar);
@@ -11085,6 +11104,7 @@ setLang(LANG);
     if (on && scroll){ const m = document.querySelector('main'); if (m) window.scrollTo({top:m.getBoundingClientRect().top + scrollY - 8, behavior:'smooth'}); }
   }
   window.tzWizGo = i => { step = Math.max(0, Math.min(N - 1, i)); paint(false); };
+  Object.defineProperty(window, '__tzWizStep', {get:() => step, configurable:true});
   window.tzWizShowFor = sel => { if (!document.body.classList.contains('tzWiz')) return; const el = document.querySelector(sel); if (!el) return; const i = secs().findIndex(x => x && x.contains(el)); if (i >= 0 && i !== step){ step = i; paint(false); } };
   // picking a type of work moves on to the designs by itself
   document.addEventListener('click', e => { if (!document.body.classList.contains('tzWiz')) return; const c = e.target.closest && e.target.closest('#tplChips [data-tpl]');
@@ -11093,9 +11113,38 @@ setLang(LANG);
   document.addEventListener('focusin', e => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) document.body.classList.add('tzWizAway'); });
   document.addEventListener('focusout', () => setTimeout(() => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName)) document.body.classList.remove('tzWizAway'); }, 120));
   new MutationObserver(() => paint(false)).observe(document.body, {attributes:true, attributeFilter:['class']});
+  { const st = document.getElementById('studio'); if (st) new MutationObserver(() => paint(false)).observe(st, {attributes:true, attributeFilter:['hidden']}); }
   { const m = document.querySelector('main'); if (m && 'IntersectionObserver' in window){ const io = new IntersectionObserver(es => es.forEach(en => document.body.classList.toggle('tzWizOff', !en.isIntersecting)), {rootMargin:'-35% 0px -35% 0px'}); io.observe(m); } }
   mq.addEventListener ? mq.addEventListener('change', () => paint(false)) : mq.addListener(() => paint(false));
   paint(false);
+}
+
+
+/* ==== v59: the phone's Back button works like in an app ====
+   Each thing that opens (a step of the poster maker, the editor, a panel, a window) is one step back. */
+{ const open = id => { const e = document.getElementById(id); return !!(e && !e.hidden && e.offsetParent !== null); };
+  const LAYERS = [   // [is it open?, close it] — the last open one closes first
+    [() => document.body.classList.contains('tzWiz') && window.__tzWizStep > 0, () => window.tzWizGo(window.__tzWizStep - 1)],
+    [() => studioOpen(), () => closeStudio()],
+    [() => studioOpen() && !!edit.drawer && isPhone(), () => { edit.drawer = null; renderDrawer(); }],
+    [() => open('psGallery'), () => psCloseGallery()],
+    [() => open('learnMenu'), () => closeLearnMenu()],
+    [() => !!($('coach') && !$('coach').hidden), () => coachEnd()],
+    [() => open('projModal'), () => projClose()],
+    [() => open('acctModal'), () => acctClose()],
+    [() => open('tzPay'), () => { const m = $('tzPay'); if (m) m.hidden = true; }]];
+  const depth = () => { let n = 0; LAYERS.forEach(([on]) => { try { if (on()) n += (on === LAYERS[0][0] ? window.__tzWizStep : 1); } catch(e){} }); return n; };
+  let had = 0, skip = 0;
+  try { history.replaceState({tz:0}, ''); } catch(e){}
+  const sync = () => { const d = depth();
+    if (d > had){ for (let i = had; i < d; i++) try { history.pushState({tz:i + 1}, ''); } catch(e){} }
+    else if (d < had){ skip += 1; try { history.go(-(had - d)); } catch(e){ skip = 0; } }
+    had = d; };
+  addEventListener('popstate', () => {
+    if (skip > 0){ skip--; return; }   // we went back ourselves after something was closed with its own button
+    for (let i = LAYERS.length - 1; i >= 0; i--){ let on = false; try { on = LAYERS[i][0](); } catch(e){} if (on){ try { LAYERS[i][1](); } catch(e){} break; } }
+    had = depth(); });
+  setInterval(sync, 300);
 }
 
 }
