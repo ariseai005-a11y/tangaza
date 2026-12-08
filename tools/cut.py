@@ -1,5 +1,5 @@
 # Cuts the example photos out with ISNet and writes cut/<name>.webp. Usage: python tools/cut.py SHARD SHARDS
-import json, os, io, sys, urllib.request
+import json, os, io, sys, time, urllib.request
 import numpy as np, onnxruntime as ort
 from PIL import Image
 sh, n = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (0, 1)
@@ -8,7 +8,7 @@ done = set(json.load(open('cut/report.json'))) if os.path.exists('cut/report.jso
 S = ort.InferenceSession('isnet.onnx', providers=['CPUExecutionProvider']); inp = S.get_inputs()[0].name
 report = {}
 for u in urls:
-    k = u.split('/')[-1].rsplit('_', 1)[0]
+    k = ('px-' + u.split('/photos/')[1].split('/')[0]) if 'pexels.com' in u else u.split('/')[-1].rsplit('_', 1)[0]
     if k in done: continue
     try:
         req = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'})
@@ -24,4 +24,5 @@ for u in urls:
         print(k, report[k], flush=True)
     except Exception as e:
         print('ERR', k, e, flush=True); report[k] = {'err': str(e)}
+    time.sleep(1)
 json.dump(report, open(f'out/report-{sh}.json', 'w'))
