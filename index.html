@@ -8408,8 +8408,15 @@ function drawOverlay(ctx, sc){
     ctx.save(); ctx.font = `700 ${14*k}px system-ui`; const w = ctx.measureText(txt).width + 14*k; ctx.fillStyle = '#18191B';
     rr(ctx, c.x - w/2, c.y - 12*k, w, 24*k, 6*k); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, c.x, c.y); ctx.restore(); }
 }
+/* v59: on a phone, a real tap (finger still, short) counts; a scroll or a long press does not. Two real taps open the editor */
+cv.addEventListener('pointerup', e => { const t = cv.__tap; cv.__tap = null; if (!t || (edit.on && studioOpen())) return;
+  if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 || Date.now() - t.t > 600) return;
+  if (!tzTwice(cv, '✏️ Tap the poster again to edit it')) return; enterEdit(); drawScene(cv, edit.scene, false); });
+cv.addEventListener('pointercancel', () => { cv.__tap = null; });
+window.addEventListener('scroll', () => { cv.__tap = null; }, {passive:true});
 cv.addEventListener('pointerdown', e => {
-  if (!edit.on || !studioOpen()){ if (!tzTwice(cv, '✏️ Tap the poster again to edit it')) return; enterEdit(); drawScene(cv, edit.scene, false); }   // tap the poster (twice on a phone) = open the editor
+  if (!edit.on || !studioOpen()){ if (isPhone()){ cv.__tap = {x:e.clientX, y:e.clientY, t:Date.now()}; return; }   // phone: decided on finger-up, so scrolling never counts as a tap
+    enterEdit(); drawScene(cv, edit.scene, false); }   // tap the poster = open the editor
   e.preventDefault();
   const p = toPt(e), s = edit.scene.s, k = edit.px;
   if (picPointer('down', e, p)) return;
