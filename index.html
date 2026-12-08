@@ -841,6 +841,23 @@ body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wi
   header .hdrBtns .tzProBtn span,header .hdrBtns .tzAdmBtn span{display:none}
   header>p{display:none}
 }
+
+/* v59: the first section fades in slowly, again each time you scroll back to it; "Make my poster" and "Free" slowly change colour */
+.tzPlay .tzHero-h .tzL1{animation:tzRise 1.3s cubic-bezier(.2,.8,.2,1) .1s both}
+.tzPlay .tzHero-h .tzL2{animation:tzRise 1.3s cubic-bezier(.2,.8,.2,1) .4s both,tzHue 16s ease-in-out var(--hd,0s) infinite}
+.tzPlay .tzHero-p{animation:tzRise 1.3s cubic-bezier(.2,.8,.2,1) .7s both}
+.tzPlay .tzHero-btns{animation:tzRise 1.3s cubic-bezier(.2,.8,.2,1) 1s both}
+.tzPlay .tzCard.c0{animation:tzFan0 1.6s 1.1s cubic-bezier(.2,.9,.25,1.15) both}
+.tzPlay .tzCard.c1{animation:tzFan1 1.6s .9s cubic-bezier(.2,.9,.25,1.15) both}
+.tzPlay .tzCard.c2{animation:tzFan2 1.6s 1.3s cubic-bezier(.2,.9,.25,1.15) both}
+.tzPlay .tzWa{animation:tzSlideL 1s 2.3s cubic-bezier(.2,.9,.3,1.2) both}
+.tzPlay .tzMo{animation:tzSlideR 1s 2.6s cubic-bezier(.2,.9,.3,1.2) both}
+.tzR.tzIn{animation-duration:1.1s!important}
+@keyframes tzBtnHue{0%,100%{background-color:var(--hc1)}25%{background-color:var(--hc2)}50%{background-color:var(--hc3)}75%{background-color:var(--hc4)}}
+.tzGo{animation:tzBtnHue 12s ease-in-out var(--hd,0s) infinite}
+.tzFree{animation:tzBtnHue 12s ease-in-out calc(var(--hd,0s) - 3s) infinite}
+.tzPlay .tzFree{animation:tzStamp 1s 2s cubic-bezier(.2,.9,.3,1.4) both,tzBtnHue 12s ease-in-out calc(var(--hd,0s) - 3s) infinite}
+@media(prefers-reduced-motion:reduce){.tzGo,.tzFree{animation:none!important}}
 </style>
 <style id="pageSize"></style>
 </head>
@@ -11144,6 +11161,16 @@ setLang(LANG);
     had = depth(); });
   setInterval(sync, 300);
 }
+
+
+/* ==== v59: the first section plays its fade-in again each time it comes back on the screen ==== */
+{ const h = document.querySelector('.tzHero');
+  if (h && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    let away = false;
+    new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting && en.boundingClientRect.bottom < 0 || !en.isIntersecting && en.boundingClientRect.top > innerHeight){ away = true; h.classList.remove('tzPlay'); }
+      else if (en.isIntersecting && away){ away = false; void h.offsetWidth; h.classList.add('tzPlay'); }
+    }), {threshold:0}).observe(h); } }
 
 }
 </script>
