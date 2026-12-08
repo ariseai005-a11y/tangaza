@@ -120,6 +120,7 @@ label.check input{width:18px;height:18px}
 body.editing #editBar{display:flex}
 body.editing #tplChips,body.editing #designs,body.editing #fmtChips,body.editing #tplForm,body.editing #commonForm{opacity:.45;pointer-events:none}
 body.editing canvas#poster{touch-action:none;cursor:pointer}
+.tzTapOnce{outline:3px solid #FFB703!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(255,183,3,.25)!important}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 24px}
 #printArea{display:none}
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block}#printArea img{width:100%;height:100vh;object-fit:contain;display:block}}
@@ -644,6 +645,7 @@ header{position:relative;z-index:60}
 .tzBiz-s{font:600 13px Inter,system-ui,sans-serif;color:var(--onBrand2);opacity:.75}
 .tzMiniRow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 20px 8px;max-width:1180px;margin:0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tzMiniRow::-webkit-scrollbar{display:none}
+.tzMiniP.tzMiniWait{display:none}
 .tzBiz .tzMiniP{flex:0 0 auto;scroll-snap-align:start;width:112px;border:0;background:#fff;border-radius:14px;padding:6px 6px 8px;font:inherit;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.12);transition:transform .15s}
 .tzMiniP:active{transform:scale(.95)}
 .tzMiniP canvas{display:block;width:100%;aspect-ratio:9/16;height:auto;border-radius:9px;background:#EEF2EF}
@@ -756,6 +758,17 @@ body{background:transparent!important}html{background:var(--bg)}
 @media(prefers-reduced-motion:reduce){.tzPlay *{animation:none!important}.tzPop{animation:none}}
 #seePoster{position:fixed;right:12px;bottom:14px;z-index:60;border:0;border-radius:999px;padding:10px 14px;font:800 14px Inter,system-ui,sans-serif;background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
 #seePoster[hidden]{display:none}
+
+/* v59 phone: designs in two rows that swipe sideways, so the page stays short */
+@media(max-width:760px){
+#designs{grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-template-columns:none;grid-auto-columns:40%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+#designs>.design{scroll-snap-align:start}
+.ps-grid{grid-template-columns:1fr 1fr;gap:8px}
+.ps-card{padding:5px;border-radius:12px}
+.ps-card .ps-fav{width:28px;height:28px;font-size:15px;top:5px;right:5px}
+.ps-card b,.ps-card strong{font-size:12.5px;line-height:1.2}
+.ps-card small,.ps-card .ps-sub{font-size:10.5px}
+}
 </style>
 <style id="pageSize"></style>
 </head>
@@ -5135,6 +5148,12 @@ function undo(){ const h = edit.hist.pop(); if (!h) return; edit.redo.push(takeS
 function redo(){ const h = edit.redo.pop(); if (!h) return; edit.hist.push(takeSnap()); restore(h); }
 const studioOpen = () => !$('studio').hidden;
 const isPhone = () => window.innerWidth <= 760;
+/* v59: on a phone, one touch never jumps into editing; tap twice (second tap within 2.5 s) */
+function tzTwice(el, msg){ if (!isPhone()) return true; const now = Date.now();
+  if (el.__tw && now - el.__tw < 2500){ el.__tw = 0; el.classList.remove('tzTapOnce'); return true; }
+  document.querySelectorAll('.tzTapOnce').forEach(x => { x.classList.remove('tzTapOnce'); x.__tw = 0; });
+  el.__tw = now; el.classList.add('tzTapOnce'); try { flash(msg); } catch(e){}
+  clearTimeout(el.__twT); el.__twT = setTimeout(() => { el.classList.remove('tzTapOnce'); el.__tw = 0; }, 2500); return false; }
 let canvasHome = null;
 function fitCanvas(){
   if (!studioOpen()) return;
@@ -8346,7 +8365,7 @@ function drawOverlay(ctx, sc){
     rr(ctx, c.x - w/2, c.y - 12*k, w, 24*k, 6*k); ctx.fill(); ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, c.x, c.y); ctx.restore(); }
 }
 cv.addEventListener('pointerdown', e => {
-  if (!edit.on || !studioOpen()){ enterEdit(); drawScene(cv, edit.scene, false); }   // tap the poster = open the editor
+  if (!edit.on || !studioOpen()){ if (!tzTwice(cv, '✏️ Tap the poster again to edit it')) return; enterEdit(); drawScene(cv, edit.scene, false); }   // tap the poster (twice on a phone) = open the editor
   e.preventDefault();
   const p = toPt(e), s = edit.scene.s, k = edit.px;
   if (picPointer('down', e, p)) return;
@@ -8684,7 +8703,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.psopen){ psOpenGallery(); }
   else if (b.dataset.psai){ psOpenGallery(); const w = document.querySelector('#psGallery .aic-wrap'); if (w){ w.open = true; const t = w.querySelector('.aic-prompt'); if (t) t.focus(); } }
   else if (b.dataset.psclose){ psCloseGallery(); }
-  else if (b.dataset.pstpl){ psOpen(b.dataset.pstpl); }
+  else if (b.dataset.pstpl){ if (tzTwice(b, '✏️ Tap the same template again to open it')) psOpen(b.dataset.pstpl); }
   else if (b.dataset.psmore){ PS_UI.limit += 24; const g = b.closest('.psg-box, #stDrawer'), y = g ? g.scrollTop : 0; if (edit.on && edit.mode === 'photo' && edit.drawer === 'designs' && studioOpen()) renderDrawer(); if ($('psGallery') && !$('psGallery').hidden) psOpenGallery(); const g2 = document.querySelector($('psGallery') && !$('psGallery').hidden ? '#psGallery .psg-box' : '#stDrawer'); if (g2) g2.scrollTop = y; }
   else if (b.dataset.pssub){ PS_UI.sub = b.dataset.pssub; PS_UI.limit = 24; if (edit.on && edit.mode === 'photo' && edit.drawer === 'designs' && studioOpen()) renderDrawer(); if ($('psGallery') && !$('psGallery').hidden) psOpenGallery(); }
   else if (b.dataset.psgroup){ PS_UI.group = b.dataset.psgroup; PS_UI.sub = 'all'; PS_UI.limit = 24; if (edit.on && edit.mode === 'photo' && edit.drawer === 'designs' && studioOpen()) renderDrawer(); if ($('psGallery') && !$('psGallery').hidden) psOpenGallery(); }
@@ -10394,10 +10413,10 @@ loadDetails(); fillDetails(); renderChips(); renderForm(); renderDesigns(); rend
       <div class="tzMiniRow">${tplIds.map(k => `<button type="button" class="tzMiniP" data-bizgo="${k}"><canvas width="132" height="234" aria-hidden="true"></canvas><span>${label(k)}</span></button>`).join('')}</div>`;
     const MINI = {clothes:63, shoes:64, food:61, build:56, hardware:60, salon:65, phones:68, solar:62, harvest:59, property:67, jobs:66, tailor:57, bakery:84, garage:58, tutoring:55, event:72, general:69};   // v59: each business shows a different Pro design with the cut-out photo
     const drawMini = btn => { if (btn.__d) return; btn.__d = 1; const k = btn.dataset.bizgo, m = MINI[k], si = (m != null && STYLES[m] && !STYLES[m].ai && (!STYLES[m].tpls || STYLES[m].tpls.includes(k)) && !tzHiddenStyle(m)) ? m : (DEFAULT_STYLE[k] != null && styleOn(DEFAULT_STYLE[k])) ? DEFAULT_STYLE[k] : 0;
-      const cv = btn.querySelector('canvas'); try { drawSmall(cv, sceneFor(k, si)); } catch(e){}
-      whenReady(k, si, sc => { try { drawSmall(cv, sc); } catch(e){} }); (window.__tzPreWait = window.__tzPreWait || []).push(() => { try { drawSmall(cv, sceneFor(k, si)); } catch(e){} }); };
-    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ drawMini(en.target); io.unobserve(en.target); } }), {rootMargin:'0px 300px 200px 300px'});
-    strip.querySelectorAll('.tzMiniP').forEach(b => io.observe(b));
+      const cv = btn.querySelector('canvas'); btn.classList.add('tzMiniWait');   // v59: a card is shown only when its photos are ready (never "Loading the photo")
+      const wait = round => whenReady(k, si, (sc, ok) => { if (!ok){ if (round < 6) setTimeout(() => wait(round + 1), 1500); return; } try { drawSmall(cv, sc); btn.classList.remove('tzMiniWait'); } catch(e){} }); wait(0);
+      (window.__tzPreWait = window.__tzPreWait || []).push(() => { if (btn.classList.contains('tzMiniWait')) return; try { drawSmall(cv, sceneFor(k, si)); } catch(e){} }); };
+    strip.querySelectorAll('.tzMiniP').forEach((b, i) => setTimeout(() => drawMini(b), i*120));
   }
 })();
 /* ---------- v47: Pro plan, paywall, MoMo payment, free codes, settings from the admins ---------- */
