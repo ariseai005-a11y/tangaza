@@ -24,6 +24,15 @@
 [data-theme=dark] #tzInst .ti-x,[data-theme=dark] #tzInst .ti-ok{background:#22332B;color:#E6EFE9}[data-theme=dark] #tzInst .ti-go{background:#16A877;color:#04140D}
 </style>
 <script>(function(){try{if(Math.min(screen.width||9999,screen.height||9999)>760||sessionStorage.getItem('tzSplash'))return;var v=1+Math.floor(Math.random()*5),l=+localStorage.getItem('tzSplashV');if(v===l)v=v%5+1;window.__tzV=v;var d=document.documentElement;d.className+=' tzBoot';d.setAttribute('data-sv',v);}catch(e){}})();</script>
+<script>/* inside the Tangaza Android app: the app saves, shares and prints for the page */
+(function(){var A=window.TangazaAndroid;if(!A)return;window.TZ_APP=true;try{document.documentElement.classList.add('tzApp');}catch(e){}
+function b64(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'');};r.onerror=no;r.readAsDataURL(blob);});}
+var click=HTMLAnchorElement.prototype.click;
+HTMLAnchorElement.prototype.click=function(){var h=this.href||'';if(this.hasAttribute('download')&&/^(blob|data):/.test(h)){var n=this.getAttribute('download')||'tangaza.png';fetch(h).then(function(r){return r.blob();}).then(function(bl){return b64(bl).then(function(d){A.saveFile(d,n,bl.type||'');});}).catch(function(){});return;}return click.apply(this,arguments);};
+try{navigator.canShare=function(d){return !!(d&&(d.files&&d.files.length||d.text||d.url));};
+navigator.share=function(d){d=d||{};var t=[d.text,d.url].filter(Boolean).join(' ');if(d.files&&d.files.length){var f=d.files[0];return b64(f).then(function(x){A.shareFile(x,f.name||'tangaza-poster.png',f.type||'image/png',t);});}A.shareText(t);return Promise.resolve();};}catch(e){}
+window.print=function(){A.print(window.__tzPrintSize||'a4');};
+})();</script>
 <meta name="description" content="Make a poster for WhatsApp, Instagram and Facebook in 30 seconds. Free, in Kinyarwanda, English, French and Kiswahili.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tangaza">
@@ -9260,7 +9269,7 @@ $('shareBtn').onclick = async () => {
 function printAs(fk){
   $('pageSize').textContent = `@page{size:${fk.toUpperCase()} portrait;margin:0}`;
   const img = $('printImg');
-  img.onload = () => { window.print(); done('Sent to printer (' + fk.toUpperCase() + ')'); };
+  img.onload = () => { window.__tzPrintSize = fk; window.print(); done('Sent to printer (' + fk.toUpperCase() + ')'); };
   try { img.src = makeCanvas(fk).toDataURL('image/png'); } catch(e){ $('msg').textContent = EXPORT_FAIL; }
 }
 $('a5Btn').onclick = () => printAs('a5');
@@ -9530,7 +9539,7 @@ async function acctGoogle(){
   if (location.protocol === 'file:'){ CLOUD.msg = '“Continue with Google” works when Tangaza is online (on its web address). For now, please use email and password.'; return cloudPaint(); }
   try { const st = await fetch(CLOUD.url + '/auth/v1/settings', {headers:{apikey:CLOUD.key}}).then(r => r.json()).catch(() => null);   // v59: is Google switched on? if not, say so here instead of a technical page
     if (st && st.external && st.external.google === false){ CLOUD.msg = 'Google sign-in is not switched on yet. Please use email and password for now.'; return cloudPaint(); }
-    const sb = await cloudLib(); const {error} = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo:location.href.split('#')[0]}}); if (error) throw error; }
+    const sb = await cloudLib(); const {error} = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo: window.TZ_APP ? 'tangaza://auth' : location.href.split('#')[0]}}); if (error) throw error; }
   catch(e){ CLOUD.msg = 'Google sign-in is not ready yet. Please use email and password for now.'; cloudPaint(); }
 }
 async function acctForgot(){
@@ -10605,7 +10614,7 @@ loadDetails(); fillDetails(); renderChips(); renderForm(); renderDesigns(); rend
 
   /* --- install as an app --- */
   const ib = hero.querySelector('[data-install]'); let deferred = null;
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone || !!window.TZ_APP;
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!standalone) ib.hidden = false; });
   addEventListener('appinstalled', () => { ib.hidden = true; if (typeof flash === 'function') flash('Tangaza is installed ✓ Find it on your home screen.'); });
   const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);

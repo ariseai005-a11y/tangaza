@@ -1,0 +1,15 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'rw.tangaza.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'rw.tangaza.app'
+        minSdk 24
+        targetSdk 34
+        versionCode (System.getenv('APP_VERSION_CODE') ?: '1').toInteger()
+        versionName System.getenv('APP_VERSION_NAME') ?: '1.0'
+    }
+    buildTypes { release { minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'androidx.browser:browser:1.8.0' }
