@@ -2131,6 +2131,11 @@ function tzSil(cv, col){ const m = cv._sil || (cv._sil = {}); if (m[col]) return
   x.drawImage(cv, 0, 0, c.width, c.height); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); return (m[col] = c); }
 /* Pro magic: the AI cuts the person / product out of the photo once, then Pro designs can put it in front of words and places */
 const TZCUT = new WeakMap(); let tzCutQ = Promise.resolve(); const TZ_CUT_WANT = new WeakSet();   // photos the customer asked to cut out
+/* v59: example photos come already cut out by hand-checked AI (files in cut/). Customers still use the scissors for their own photos */
+const TZ_PRE = new Set(/*PRECUT*/["09-13-50-176","15-20-04-660","17-51-28-875","african-9993705","african-woman-8738173","ai-generated-7708417","ai-generated-7974773","ai-generated-8006217","ai-generated-8023787","ai-generated-8031559","ai-generated-8073310","ai-generated-8104790","ai-generated-8110991","ai-generated-8125729","ai-generated-8131950","ai-generated-8180661","ai-generated-8195533","ai-generated-8215780","ai-generated-8252866","ai-generated-8256718","ai-generated-8271277","ai-generated-8314574","ai-generated-8321793","ai-generated-8325383","ai-generated-8358420","ai-generated-8394105","ai-generated-8430303","ai-generated-8433812","ai-generated-8434742","ai-generated-8466443","ai-generated-8491792","ai-generated-8491965","ai-generated-8504026","ai-generated-8504034","ai-generated-8512889","ai-generated-8517190","ai-generated-8521378","ai-generated-8525108","ai-generated-8542471","ai-generated-8544823","ai-generated-8544836","ai-generated-8547826","ai-generated-8554782","ai-generated-8572938","ai-generated-8589663","ai-generated-8594918","ai-generated-8595572","ai-generated-8598027","ai-generated-8604725","ai-generated-8606224","ai-generated-8606516","ai-generated-8615472","ai-generated-8633068","ai-generated-8639820","ai-generated-8644405","ai-generated-8648956","ai-generated-8650096","ai-generated-8654778","ai-generated-8658191","ai-generated-8668223","ai-generated-8675418","ai-generated-8679374","ai-generated-8686096","ai-generated-8688151","ai-generated-8701491","ai-generated-8706804","ai-generated-8711270","ai-generated-8714004","ai-generated-8714491","ai-generated-8714510","ai-generated-8723815","ai-generated-8725897","ai-generated-8726015","ai-generated-8733796","ai-generated-8733798","ai-generated-8733800","ai-generated-8776668","ai-generated-8788588","ai-generated-8799910","ai-generated-8807316","ai-generated-8852602","ai-generated-8854752","ai-generated-8878499","ai-generated-8881256","ai-generated-8922092","ai-generated-8930256","ai-generated-8941975","ai-generated-8947960","ai-generated-8948842","ai-generated-8968374","ai-generated-8988980","ai-generated-9021602","ai-generated-9043362","ai-generated-9043367","ai-generated-9050141","ai-generated-9057297","ai-generated-9066963","ai-generated-9067680","ai-generated-9107207","ai-generated-9151100","ai-generated-9153687","ai-generated-9161043","ai-generated-9222018","ai-generated-9252837","ai-generated-9295316","ai-generated-9305657","ai-generated-9428278","ai-generated-9480246","ai-generated-9623962","ai-generated-9700818","ai-generated-9760336","apple-juice-8751130","bian-mannh-8871230","business-8788606","business-8938183","business-8938199","business-9364114","businessman-9274257","cake-8887258","christmas-decor-8450883","diploma-1390785","donuts-8589788","food-8765548","friededia-woman-9192969","girl-8046391","girl-8324270","girl-8555608","grand-opening-7142417","grilled-9907027","guitarist-8779228","hamburger-8869939","holy-spirit-8771124","hospital-8786638","male-8813507","man-8765248","man-8788703","motorcycle-8589644","nigeria-9983473","queen-9092360","rain-7938146","schoolboy-9845677","sewing-4787851","shawarma-9601937","silk-8976448","solar-panels-8593759","steak-8847373","watermelon-8368960","wedding-rings-152336","woman-158343","woman-8682107","woman-9399245"]), TZ_PREC = {};
+function tzPre(url){ if (typeof url !== 'string' || url.indexOf('cdn.pixabay.com') < 0) return null; const k = url.split('/').pop().replace(/_\d+\.(jpg|png)$/, ''); if (!TZ_PRE.has(k)) return null;
+  let p = TZ_PREC[k]; if (!p){ p = TZ_PREC[k] = {ok:false, img:new Image()}; p.img.onload = () => { p.ok = true; try { scheduleRefresh(); } catch(e){} }; p.img.onerror = () => { p.fail = true; }; p.img.src = 'cut/' + k + '.webp'; }
+  return p.ok ? p.img : null; }
 function tzCut(img, allow){ if (!img || typeof img !== 'object') return null; let c = TZCUT.get(img); if (c) return c.cv || null;
   if (!allow && !window.__tzCutMock) return null;   // only the poster the customer chose starts the AI; previews just reuse a finished cutout
   c = {cv:null}; TZCUT.set(img, c); window.__tzCutStarts = (window.__tzCutStarts || 0) + 1;
@@ -4254,7 +4259,8 @@ function buildScene(fk, styleIdx, sample){
     road:'https://cdn.pixabay.com/photo/2020/06/22/06/07/kigali-5327838_1280.jpg'};
   /* the customer's photo, and its AI cutout when ready */
   const PIMG = h2 => { const p = h2.photo; if (!p) return null; if (typeof p === 'string'){ const c = photoCache[p]; return c && c.ok ? c.img : (samplePhoto(p), null); } return p; };
-  const CUT = h2 => { const im = PIMG(h2), main = !sample && si === styleOf(state.tpl); if (!im || typeof h2.photo === 'string') return null;   // example photos are never cut
+  const CUT = h2 => { if (typeof h2.photo === 'string') return tzPre(h2.photo);   // example photos: the ready, checked cutout (or none)
+    const im = PIMG(h2), main = !sample && si === styleOf(state.tpl); if (!im) return null;
     if (main) window.__tzOwnImg = im; if (!TZ_CUT_WANT.has(im)) return null;   // only when the customer tapped ✂️
     if (main) window.__tzCurImg = im; return tzCut(im, main); };
   const IC = (cv, x, y, w, hh, o) => { els.push(Object.assign({type:'image', img:cv, x, y, w, h:hh, r:0, cutout:true, _cut:true, fadeB:0.2, label:'Photo'}, o || {})); return els[els.length - 1]; };
@@ -4740,12 +4746,12 @@ function elCenter(el){
 }
 function drawEl(ctx, el, s){
   if (el.hidden) return;
-  if (el.type === 'image' && el.autoCut && el.img && TZ_CUT_WANT.has(el.img)){   // Photo Studio Pro: the AI cuts this photo out by itself (only for the big poster, previews reuse it)
-    const cv = tzCut(el.img, !DRAW_SMALL);
+  if (el.type === 'image' && el.autoCut && (el.img && TZ_CUT_WANT.has(el.img) || el.src && (!el.img || (photoCache[el.src] && photoCache[el.src].img === el.img)) && TZ_PRE.size)){   // the customer's photo after ✂️, or an example photo with its ready cutout
+    const cv = el.img && TZ_CUT_WANT.has(el.img) ? tzCut(el.img, !DRAW_SMALL) : tzPre(el.src);
     if (cv){ const e2 = Object.assign({}, el, {autoCut:false, img:cv, _cut:true, cutout:true, r:0, shape:null}); if (el.dbl) e2.img = tzDbl(cv, el.dbl) || cv; drawEl(ctx, e2, s); el._bb = e2._bb; return; }
     if (el.cutOnly){ el._bb = [el.x, el.y, el.w, el.h]; return; }
   }
-  if (el.type === 'image' && el.cutOnly && !(el.img && TZ_CUT_WANT.has(el.img))){ el._bb = [el.x, el.y, el.w, el.h]; return; }
+  if (el.type === 'image' && el.cutOnly && !(el.img && TZ_CUT_WANT.has(el.img))){ el._bb = [el.x, el.y, el.w, el.h]; return; }   // (a ready example cutout was drawn above)
   if (el.mask && !ctx._masking) return drawMasked(ctx, el, s);
   ctx.save(); ctx.globalAlpha = el.op ?? 1; if (el.blend && !ctx._masking) ctx.globalCompositeOperation = el.blend;
   if (el.rot || el.flipX || el.flipY){ const c = elCenter(el); ctx.translate(c.x, c.y); if (el.rot) ctx.rotate(el.rot*Math.PI/180); ctx.scale(el.flipX ? -1 : 1, el.flipY ? -1 : 1); ctx.translate(-c.x, -c.y); }
@@ -10800,6 +10806,19 @@ setLang(LANG);
   }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#vidBtn'); if (b){ e.preventDefault(); makeVideo(b); } });
   window.tzMakeVideo = () => makeVideo(document.getElementById('vidBtn'));
+}
+
+/* ==== v58: "See posters for your business" moves by itself, one card every 2.2 s; it stops while the customer touches or hovers it ==== */
+{
+  const start = () => { const row = document.querySelector('.tzMiniRow'); if (!row || row.__auto) return !!row; row.__auto = 1;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
+    let pause = 0; const hold = () => { pause = Date.now() + 6000; };
+    ['pointerdown', 'touchstart', 'wheel', 'mouseenter', 'focusin'].forEach(ev => row.addEventListener(ev, hold, {passive:true}));
+    setInterval(() => { if (document.hidden || Date.now() < pause) return; const r = row.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      const card = row.querySelector('.tzMiniP'); const step = card ? card.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap || 12) : 200;
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) row.scrollTo({left:0, behavior:'smooth'}); else row.scrollBy({left:step, behavior:'smooth'}); }, 2200);
+    return true; };
+  const t = setInterval(() => { if (start()) clearInterval(t); }, 700);
 }
 
 }
