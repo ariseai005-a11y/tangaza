@@ -108,10 +108,39 @@ async function go(t){ if (!TABS[S.role].some(x => x[0] === t)) t = TABS[S.role][
   try { await VIEWS[t](); } catch(err){ $('view').innerHTML = `<section class="card"><div class="msg">${esc(err.message || err)}</div></section>`; } }
 const VIEWS = {};
 
+
+/* ---------- 📋 the report (what Mr. Peter asked to measure, and who is using Tangaza) ---------- */
+const MADE = ['download', 'share', 'print', 'status'];
+function report(real, cust, since){
+  const byV = {}; real.forEach(x => { const v = byV[x.visitor] = byV[x.visitor] || {days:new Set(), made:0, shared:0, printed:0, email:null, first:x.at, last:x.at, dev:x.device};
+    v.days.add(x.at.slice(0, 10)); if (MADE.includes(x.kind)) v.made++; if (x.kind === 'share' || x.kind === 'status') v.shared++; if (x.kind === 'print') v.printed++;
+    if (x.email) v.email = x.email; if (x.device) v.dev = x.device; if (x.at < v.first) v.first = x.at; if (x.at > v.last) v.last = x.at; });
+  const V = Object.values(byV), tried = V.filter(v => v.made > 0).length, back = V.filter(v => v.days.size >= 2).length, backMade = V.filter(v => v.made > 0 && v.days.size >= 2).length;
+  const shared = V.filter(v => v.shared > 0).length, printed = V.filter(v => v.printed > 0).length;
+  const posters = real.filter(x => MADE.includes(x.kind)).length, sess = new Set(real.map(x => x.session).filter(Boolean)).size;
+  const byE = {}; V.filter(v => v.email).forEach(v => { const e = byE[v.email] = byE[v.email] || {email:v.email, days:new Set(), made:0, shared:0, first:v.first, last:v.last, dev:v.dev};
+    v.days.forEach(d => e.days.add(d)); e.made += v.made; e.shared += v.shared; if (v.first < e.first) e.first = v.first; if (v.last > e.last) e.last = v.last; if (v.dev) e.dev = v.dev; });
+  const people = Object.values(byE).sort((a, b) => b.last.localeCompare(a.last));
+  const accounts = cust.filter(c => Date.parse(c.created_at) > Date.parse(since)).length;
+  window.__report = {since, rows:[['Measure', 'Number'], ['People who visited', V.length], ['Visits (sessions)', sess], ['People who made at least 1 poster', tried], ['People who came back on 2 or more days', back],
+    ['People who made posters on 2 or more days', backMade], ['People who shared a poster', shared], ['People who printed', printed], ['Posters saved, shared or printed', posters], ['New accounts', accounts]],
+    people:[['Email', 'First seen', 'Last seen', 'Days active', 'Posters made', 'Shared', 'Device']].concat(people.map(p => [p.email, p.first.slice(0, 16).replace('T', ' '), p.last.slice(0, 16).replace('T', ' '), p.days.size, p.made, p.shared, p.dev || '']))};
+  const k = (n, t) => `<div class="kpi"><b>${n}</b><span>${t}</span></div>`;
+  return `<section class="card"><div class="row" style="justify-content:space-between"><h2>📋 Report — the numbers from the mission brief</h2><button class="btn" data-act="csv">⬇ Download report (Excel / CSV)</button></div>
+    <p class="muted small">Counted from ${day(since)} until now. Each phone or computer counts as one person. Emails show only for people who were logged in.</p>
+    <div class="kpis">${k(V.length, 'people visited')}${k(sess, 'visits')}${k(tried, 'made at least 1 poster')}${k(back, 'came back on 2+ days')}${k(backMade, 'made posters on 2+ days')}${k(shared, 'shared a poster')}${k(printed, 'printed')}${k(posters, 'posters saved / shared / printed')}</div>
+    <h2 style="margin-top:14px">👤 People who were logged in (${people.length})</h2>
+    ${people.length ? `<div style="overflow-x:auto"><table class="tbl"><tr><th>Email</th><th>First seen</th><th>Last seen</th><th>Days</th><th>Posters</th><th>Shared</th><th>Device</th></tr>${people.map(p => `<tr><td>${esc(p.email)}</td><td>${day(p.first)}</td><td>${day(p.last)}</td><td>${p.days.size}</td><td>${p.made}</td><td>${p.shared}</td><td>${esc(p.dev || '')}</td></tr>`).join('')}</table></div>` : '<p class="muted">Nobody logged in yet in this period.</p>'}
+  </section>`;
+}
+document.addEventListener('click', e => { if (!e.target.closest('[data-act="csv"]') || !window.__report) return;
+  const R = window.__report, q = v => '"' + String(v).replace(/"/g, '""') + '"', lines = [['Tangaza report', 'from ' + R.since.slice(0, 10) + ' to ' + new Date().toISOString().slice(0, 10)]].concat([[]], R.rows, [[]], R.people);
+  const blob = new Blob(['﻿' + lines.map(r => r.map(q).join(',')).join('\r\n')], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tangaza-report-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
 /* ---------- 📊 overview (owners) ---------- */
 VIEWS.overview = async () => {
   const since = new Date(Date.now() - S.range*864e5).toISOString();
-  let ev = [], page = 0; for (;;){ const {data, error} = await sb.from('events').select('at,visitor,kind,detail,tpl,lang,device,src').gte('at', since).order('at', {ascending:false}).range(page*1000, page*1000 + 999); if (error) throw error; ev = ev.concat(data || []); if (!data || data.length < 1000 || page > 30) break; page++; }
+  let ev = [], page = 0; for (;;){ const {data, error} = await sb.from('events').select('*').gte('at', since).order('at', {ascending:false}).range(page*1000, page*1000 + 999); if (error) throw error; ev = ev.concat(data || []); if (!data || data.length < 1000 || page > 30) break; page++; }
   const real = ev.filter(x => x.src !== 'test'), test = ev.length - real.length;
   const [cust, pays, codes] = await Promise.all([rpc('admin_customers', {p_search:'', p_limit:1000}), sel('payments', {order:'at'}), sel('free_codes', {order:'created_at'})]);
   const now = Date.now(), cnt = k => real.filter(x => x.kind === k).length, uniq = new Set(real.filter(x => x.kind === 'visit').map(x => x.visitor)).size;
@@ -138,6 +167,7 @@ VIEWS.overview = async () => {
     <div class="kpi"><b>${used}</b><span>free codes used</span></div>
     <div class="kpi ${Object.keys(fails).length ? 'warn' : ''}"><b>${Object.values(fails).reduce((a, f) => a + f.n, 0)}</b><span>wrong passwords</span></div>
   </div>
+  ${report(real, cust, since)}
   <section class="card"><h2>People per day</h2><div class="bars">${days.map(d => `<i style="height:${Math.round(d[1]/mx*100)}%" data-t="${d[0]}: ${d[1]}"></i>`).join('')}</div></section>
   <div class="grid2">
     <section class="card"><h2>🔐 Wrong passwords (who tried many times)</h2>${li(Object.entries(fails).sort((a, b) => b[1].n - a[1].n), ([em, f]) => `<li><span>${esc(em)}</span><span><b>${f.n}×</b> <span class="muted small">${day(f.last)}</span></span></li>`)}

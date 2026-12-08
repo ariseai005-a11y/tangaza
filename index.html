@@ -10160,13 +10160,15 @@ function track(kind, detail){
     STAT.q.push({visitor:STAT_VISITOR, session:STAT_SESSION, kind:String(kind).slice(0, 30), detail:detail == null ? null : String(detail).slice(0, 80),
       tpl:state.tpl || null, fmt:state.format || null, lang:(() => { try { return localStorage.getItem('tangaza.lang') || 'en'; } catch(e){ return 'en'; } })(),
       device:/Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'phone' : 'computer', src:location.protocol === 'file:' ? 'test' : 'web',
-      ref:(document.referrer ? (() => { try { return new URL(document.referrer).hostname; } catch(e){ return null; } })() : null)});
+      ref:(document.referrer ? (() => { try { return new URL(document.referrer).hostname; } catch(e){ return null; } })() : null),
+      ...((() => { try { return (!STAT.noEmail && typeof CLOUD !== 'undefined' && CLOUD.user && CLOUD.user.email) ? {email:String(CLOUD.user.email).toLowerCase().slice(0, 120)} : {}; } catch(e){ return {}; } })())});
     clearTimeout(STAT.t); STAT.t = setTimeout(statSend, 8000);
   } catch(e){}
 }
 function statSend(keep){
   if (!STAT.q.length || !navigator.onLine) return; const rows = STAT.q.splice(0, 50);
-  try { fetch(CLOUD.url + '/rest/v1/events', {method:'POST', keepalive:!!keep, headers:{apikey:CLOUD.key, Authorization:'Bearer ' + CLOUD.key, 'Content-Type':'application/json', Prefer:'return=minimal'}, body:JSON.stringify(rows)}).catch(() => {}); } catch(e){}
+  const send = rs => fetch(CLOUD.url + '/rest/v1/events', {method:'POST', keepalive:!!keep, headers:{apikey:CLOUD.key, Authorization:'Bearer ' + CLOUD.key, 'Content-Type':'application/json', Prefer:'return=minimal,missing=default'}, body:JSON.stringify(rs)});
+  try { send(rows).then(r => { if (r.status === 400 && rows.some(x => x.email)){ STAT.noEmail = true; send(rows.map(({email, ...x}) => x)).catch(() => {}); } }).catch(() => {}); } catch(e){   /* an older database without the email column still gets the visit */}
   if (STAT.q.length) STAT.t = setTimeout(statSend, 3000);
 }
 window.addEventListener('pagehide', () => statSend(true));
