@@ -154,10 +154,16 @@ label.check input{width:18px;height:18px}
 .sw button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #bbb;cursor:pointer;padding:0}
 .panel select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);flex:1}
 .tapHint{font-size:13px;color:var(--brand);text-align:center;margin-top:8px;font-weight:600}
-#editBar{display:none;flex-wrap:wrap;gap:8px;align-items:center;background:#FFF7D6;border:2px solid var(--brand2);border-radius:14px;padding:12px;margin:0 0 14px;font-size:14px}
-#editBar span{flex:1 1 100%}#editBar .btn{flex:1 1 140px;margin:0;padding:10px}
-body.editing #editBar{display:flex}
-body.editing #tplChips,body.editing #designs,body.editing #fmtChips,body.editing #tplForm,body.editing #commonForm{opacity:.45;pointer-events:none}
+/* v60: one small bar at the top of the poster maker, on every step: the poster in progress is never lost, and Continue / New are always one tap away */
+#editBar{display:none;grid-column:1/-1;position:sticky;top:8px;z-index:40;align-items:center;gap:10px;background:var(--card,#fff);border:1.5px solid var(--brand2);border-left:6px solid var(--brand2);border-radius:16px;padding:8px 8px 8px 12px;box-shadow:0 8px 22px rgba(0,0,0,.12);font-size:14px;color:var(--ink)}
+#editBar .eb-ic{font-size:20px;flex:0 0 auto}
+#editBar .eb-t{flex:1;min-width:0;line-height:1.25}#editBar .eb-t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#editBar .eb-t small{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#editBar button{flex:0 0 auto;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;min-height:42px}
+#editBar .eb-go{border:0;background:var(--brand);color:#fff}#editBar .eb-new{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+@media(max-width:360px){#editBar .eb-ic{display:none}#editBar button{padding:10px 11px}}
+
+body.editing:not(.tzStOpen) #editBar{display:flex}
+body.editing #fmtChips{opacity:.45;pointer-events:none}#exitEdit{display:none!important}
 body.editing canvas#poster{touch-action:none;cursor:pointer}
 .tzTapOnce{outline:3px solid #FFB703!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(255,183,3,.25)!important}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 24px}
@@ -1214,10 +1220,10 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
   <div class="psb-chips"><span>▶️ Thumbnails</span><span>🎬 Movie posters</span><span>🖼 Covers</span><span>🛍 Product photos</span><span>🧬 Retouch</span></div>
   <div class="psb-btns"><button class="psb-go" data-psopen="1">Open Photo Studio →</button></div></div>
 <main>
+  <div id="editBar" role="status"><span class="eb-ic">🖼️</span><span class="eb-t"><b>My poster</b><small>Saved ✓</small></span>
+    <button type="button" class="eb-go" data-eb="go">✏️ Continue</button><button type="button" class="eb-new" data-eb="new" aria-label="Start a new poster">＋ New</button></div>
   <div>
     <section>
-      <div id="editBar"><span>✏️ <b>You are editing a design.</b> The form is paused so your changes are safe.</span>
-        <button type="button" class="btn primary" data-eb="go">Continue editing</button><button type="button" class="btn" data-eb="new">Make a new poster</button></div>
       <h2><span>1</span>Choose your work</h2>
       <div class="tplGrid" id="tplChips">
         <button class="chip" data-tpl="clothes" aria-pressed="true"><b>👗</b>Clothes</button>
@@ -1382,6 +1388,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=3d38d07e7d';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=3d38d07e7d&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=c9e63688ad';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=c9e63688ad&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>

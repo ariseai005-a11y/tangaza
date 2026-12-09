@@ -3,9 +3,9 @@
  "name": "1.0.18",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "9f7118088061",
+ "pack": "4f89c1f34889",
  "packUrl": "app/pack.zip",
  "packMB": 1.46,
  "packMinCode": 6,
- "notes": "Updates now switch on by themselves, without closing the app."
+ "notes": "Poster bar on every step; the form works while a poster is open."
 }
