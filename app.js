@@ -4261,6 +4261,12 @@ function tzSyncForm(){
     if (e.img === b.img && f.img !== b.img && f.img){ e.img = f.img; b.img = f.img; }
     if (f.items && JSON.stringify(e.items || null) === b.items){ e.items = f.items; b.items = JSON.stringify(f.items); } }
 }
+/* the Android app asks this before switching on a downloaded update: only when the customer is free (home page, not typing, not editing) */
+window.tzIdle = () => { const st = document.getElementById('studio'); if (st && !st.hidden) return false;
+  if (document.querySelector('#tzPrev,#tzSideDim,#tzInst,.modal:not([hidden]),dialog[open]')) return false;
+  const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return false;
+  if ((window.__tzWizStep || 0) > 0) return false; if (edit && edit.on) return false;
+  return true; };
 window.tzEditScene = () => edit.scene; window.tzState = () => state;
 function enterEdit(){
   if (!edit.on){

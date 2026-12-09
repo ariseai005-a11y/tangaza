@@ -111,7 +111,7 @@ public class MainActivity extends Activity {
 
         if (saved != null) web.restoreState(saved);
         else web.loadUrl(startUrl(getIntent()));
-        web.postDelayed(() -> updater.check(true), 7000);   // after the opening animation
+        web.postDelayed(() -> updater.check(true), 2500);   // looks for updates soon after opening (in the background: nobody waits)
     }
 
     String startUrl(Intent i) {

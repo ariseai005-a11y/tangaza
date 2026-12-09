@@ -61,6 +61,7 @@ final class Updater {
     Updater(Activity a, WebView w) {
         act = a; web = w;
         prefs = a.getSharedPreferences("tangaza-update", Context.MODE_PRIVATE);
+        forgetOldPack();
         applyReadyPack();
     }
 
@@ -76,6 +77,27 @@ final class Updater {
             if (ready.renameTo(old)){ prefs.edit().putString("pack", id).remove("packReady").apply(); justUpdated = true; }
             deleteAll(trash);
         } catch (Exception e) { }
+    }
+
+    /** After a new app version is installed, its own files are newer than any update downloaded before: forget those. */
+    void forgetOldPack() {
+        try {
+            int mine = act.getPackageManager().getPackageInfo(act.getPackageName(), 0).versionCode;
+            if (prefs.getInt("apkCode", -1) != mine) {
+                deleteAll(packDir()); deleteAll(new File(act.getFilesDir(), "pack-ready"));
+                prefs.edit().remove("pack").remove("packReady").putInt("apkCode", mine).apply();
+            }
+        } catch (Exception e) { }
+    }
+
+    /** Switch the update on right now when the person is not in the middle of something (home page, not typing, not editing). */
+    void applyIfIdle() {
+        if (prefs.getString("packReady", null) == null || act.isFinishing()) return;
+        act.runOnUiThread(() -> web.evaluateJavascript("(function(){try{return !!(window.tzIdle&&window.tzIdle())}catch(e){return false}})()", v -> {
+            if (!"true".equals(v)) return;
+            applyReadyPack();
+            if (justUpdated) { justUpdated = false; web.reload(); Toast.makeText(act, "Tangaza was updated ✓ / Tangaza yavuguruwe ✓", Toast.LENGTH_SHORT).show(); }
+        }));
     }
 
     boolean onWifi() {
@@ -162,7 +184,7 @@ final class Updater {
     void check(boolean force) {
         long now = System.currentTimeMillis();
         if (justUpdated){ justUpdated = false; act.runOnUiThread(() -> Toast.makeText(act, "Tangaza was updated ✓ / Tangaza yavuguruwe ✓", Toast.LENGTH_SHORT).show()); }
-        if (busy || (!force && now - lastCheck < 30 * 60 * 1000)) return;
+        if (busy || (!force && now - lastCheck < 3 * 60 * 1000)) return;
         lastCheck = now;
         new Thread(() -> {
             try {
@@ -207,6 +229,7 @@ final class Updater {
                 }
                 if (new File(ready, "index.html").isFile()) prefs.edit().putString("packReady", packId).apply();
                 zip.delete();
+                busy = false; applyIfIdle();
             } catch (Exception e) { }
             busy = false;
         }).start();
@@ -376,7 +399,7 @@ final class Updater {
     /** Called when the person comes back to Tangaza (for example from the permission screen). */
     void resume() {
         if (pendingApk != null) install();
-        else check(false);
+        else { applyIfIdle(); check(false); }
     }
 
     // ---------------- helpers ----------------

@@ -3,9 +3,9 @@
  "name": "1.0.14",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "bb5c36499cde",
+ "pack": "9f7118088061",
  "packUrl": "app/pack.zip",
  "packMB": 1.46,
  "packMinCode": 6,
- "notes": "Tap a design: the editor opens. Next in the editor goes on to your product details."
+ "notes": "Updates now switch on by themselves, without closing the app."
 }
