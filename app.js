@@ -1297,6 +1297,9 @@ function isEmptyData(d){
 const SAVE_KEYS = ['business','phone','momo','momoType','location','qr'], STORE = 'tangaza.details';
 function saveDetails(){ try { localStorage.setItem(STORE, JSON.stringify(Object.fromEntries(SAVE_KEYS.map(k => [k, state[k]])))); } catch(e){} }
 function loadDetails(){
+  /* v61: details typed in the old 5 steps (often test text) are cleared once, so every template opens as the designer made it.
+     From now on shop details are only what the customer writes in 'Your shop details'. */
+  try { if (localStorage.getItem('tz-details-v') !== '61'){ localStorage.removeItem(STORE); localStorage.setItem('tz-details-v', '61'); } } catch(e){}
   try { const v = JSON.parse(localStorage.getItem(STORE) || 'null'); if (v) SAVE_KEYS.forEach(k => { if (typeof v[k] === 'string') state[k] = v[k]; }); } catch(e){}
 }
 function fillDetails(){

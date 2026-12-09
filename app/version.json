@@ -3,9 +3,9 @@
  "name": "1.0.18",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "38626cbc61d4",
+ "pack": "05b38b754ae7",
  "packUrl": "app/pack.zip",
  "packMB": 1.46,
  "packMinCode": 6,
- "notes": "Simpler poster steps on phones: work, design, share. Templates always open fresh."
+ "notes": "Every template opens as the designer made it."
 }
