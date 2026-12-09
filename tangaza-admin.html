@@ -11,7 +11,7 @@
 body{margin:0;font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:linear-gradient(90deg,var(--gd),var(--g));color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
 header h1{margin:0;font-size:19px}header .who{margin-left:auto;font-size:13px;opacity:.92;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.role{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:800;font-size:12px}.role.owner{background:var(--y);color:var(--ink)}.role.team{background:#fff;color:var(--g)}
+.role{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:800;font-size:12px}.role.owner{background:var(--y);color:var(--ink)}.role.team{background:#fff;color:var(--g)}.role.director{background:#1B1530;color:#FFD66B}
 main{max-width:1180px;margin:0 auto;padding:14px}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font:700 14px inherit;font-family:inherit;cursor:pointer;color:var(--ink)}
@@ -88,12 +88,12 @@ async function start(){
   if (!S.me){ $('login').hidden = false; $('app').hidden = true; $('noaccess').hidden = true; $('who').innerHTML = ''; return; }
   let plan = null; try { plan = await rpc('my_plan'); } catch(e){}
   if (!plan || plan.admin == null){ try { const r = await rpc('staff_role'); if (r) plan = Object.assign(plan || {}, {admin: r}); } catch(e){} }   // works before the money part of the setup is run
-  S.role = plan && plan.admin; $('login').hidden = true;
-  $('who').innerHTML = `${esc(S.me.email)} ${S.role ? `<span class="role ${S.role}">${S.role === 'owner' ? 'Own Administrator' : 'Arise Team'}</span>` : ''} <button class="btn" data-act="logout">Log out</button>`;
+  S.role = plan && plan.admin; S.own = S.own || S.role === 'director'; S.dir = S.role === 'director'; $('login').hidden = true;
+  $('who').innerHTML = `${esc(S.me.email)} ${S.role ? `<span class="role ${S.role}">${RN(S.role)}</span>` : ''} <button class="btn" data-act="logout">Log out</button>`;
   if (!S.role){ $('noaccess').hidden = false; $('app').hidden = true; return; }
   $('noaccess').hidden = true; $('app').hidden = false;
   try { (await sel('app_config')).forEach(r => S.cfg[r.key] = r.value); } catch(e){}
-  tabs(); go(S.tab || (S.role === 'owner' ? 'overview' : 'customers'));
+  tabs(); go(S.tab || (S.own ? 'overview' : 'customers'));
 }
 $('lGo').onclick = async () => { $('lMsg').innerHTML = ''; const {error} = await sb.auth.signInWithPassword({email:$('lEmail').value.trim(), password:$('lPass').value});
   if (error){ $('lMsg').innerHTML = `<div class="msg">${esc(/Invalid/i.test(error.message) ? 'Wrong email or password.' : error.message)}</div>`; return; } start(); };
@@ -104,8 +104,10 @@ $('lPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('lGo').cl
 document.addEventListener('click', async e => { if (e.target.closest('[data-act="logout"]')){ await sb.auth.signOut(); S.role = null; start(); } });
 
 /* ---------- tabs (what each role can see) ---------- */
+const RN = r => ({director:'Managing Director', owner:'Own Administrator', team:'Arise Team'})[r] || r;
 const TABS = {owner:[['overview','📊 Overview'],['payments','💰 Payments'],['codes','🎟️ Free codes'],['customers','👥 Customers'],['designs','🎨 Designs'],['settings','⚙️ Settings'],['admins','🛡️ Admins'],['log','📝 Activity']],
   team:[['customers','👥 Customers'],['designs','🎨 Designs'],['log','📝 My activity']]};
+TABS.director = TABS.owner;
 function tabs(extra){ $('tabs').innerHTML = TABS[S.role].map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${n}${extra && extra[k] ? `<span class="n">${extra[k]}</span>` : ''}</button>`).join(''); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
 async function go(t){ if (!TABS[S.role].some(x => x[0] === t)) t = TABS[S.role][0][0]; S.tab = t; tabs(S.badges); $('view').innerHTML = '<section class="card"><p class="muted">Loading…</p></section>';
@@ -234,7 +236,7 @@ document.addEventListener('click', async e => {
 
 /* ---------- 👥 customers (owners + team) ---------- */
 VIEWS.customers = async () => {
-  $('view').innerHTML = `<section class="card"><h2>👥 Customers</h2><p class="sub">${S.role === 'owner' ? 'Search, give or remove Pro, block or unblock (always write why).' : 'Search a customer to help them. You can unblock an account; giving Pro and blocking are for Own Administrators.'}</p>
+  $('view').innerHTML = `<section class="card"><h2>👥 Customers</h2><p class="sub">${S.own ? 'Search, give or remove Pro, block or unblock (always write why).' : 'Search a customer to help them. You can unblock an account; giving Pro and blocking are for Own Administrators.'}</p>
     <div class="row"><input id="qS" placeholder="Email, business or phone" style="flex:1;min-width:220px"><button class="btn g" id="qGo">Search</button></div><div id="qRes"></div></section>`;
   const run = async () => { const list = await rpc('admin_customers', {p_search:$('qS').value.trim(), p_limit:300}); const now = Date.now();
     $('qRes').innerHTML = `<div class="wrap"><table class="tbl"><tr><th>Customer</th><th>Joined · last log in</th><th>Plan</th><th>Account</th><th></th></tr>${list.map(c => {
@@ -242,7 +244,7 @@ VIEWS.customers = async () => {
       return `<tr><td><b>${esc(c.email)}</b><div class="muted small">${esc(c.business || '')} ${esc(c.phone || '')}</div></td><td class="small">${day(c.created_at)}<br><span class="muted">${day(c.last_sign_in_at)}</span></td>
       <td>${pro ? `<span class="pill pro">👑 Pro</span><div class="muted small">until ${day(c.pro_until)}<br>${esc(c.plan_source || '')}</div>` : '<span class="pill">Free</span>'}</td>
       <td>${c.blocked ? `<span class="pill bad">blocked</span><div class="muted small">${esc(c.block_reason || '')}</div>` : '<span class="pill ok">active</span>'}</td>
-      <td>${S.role === 'owner' ? `<button class="btn" data-pro="${c.id}">Give Pro</button> ${pro ? `<button class="btn r" data-unpro="${c.id}">Remove Pro</button> ` : ''}` : ''}${c.blocked ? `<button class="btn" data-unblock="${c.id}">Unblock</button>` : (S.role === 'owner' ? `<button class="btn r" data-block="${c.id}">Block</button>` : '')}</td></tr>`; }).join('') || '<tr><td colspan="5" class="muted">No customer found.</td></tr>'}</table></div>`; };
+      <td>${S.dir ? `<button class="btn" data-pro="${c.id}">Give Pro</button> ${pro ? `<button class="btn r" data-unpro="${c.id}">Remove Pro</button> ` : ''}` : ''}${c.blocked ? `<button class="btn" data-unblock="${c.id}">Unblock</button>` : (S.own ? `<button class="btn r" data-block="${c.id}">Block</button>` : '')}</td></tr>`; }).join('') || '<tr><td colspan="5" class="muted">No customer found.</td></tr>'}</table></div>`; };
   $('qGo').onclick = () => run().catch(err => toast(err.message)); $('qS').addEventListener('keydown', e => { if (e.key === 'Enter') $('qGo').click(); }); await run();
 };
 document.addEventListener('click', async e => {
@@ -259,7 +261,7 @@ document.addEventListener('click', async e => {
 /* ---------- 🎨 designs: hide / show (with a reason), Pro designs, team designs ---------- */
 VIEWS.designs = async () => {
   const cfg = {}; (await sel('app_config')).forEach(r => cfg[r.key] = r.value); S.cfg = cfg;
-  const hidS = cfg.hidden_styles || [], hidT = cfg.hidden_tpls || [], pro = (cfg.pro_styles || []).map(Number), owner = S.role === 'owner';
+  const hidS = cfg.hidden_styles || [], hidT = cfg.hidden_tpls || [], pro = (cfg.pro_styles || []).map(Number), owner = S.own, dirOK = S.dir;
   const team = await sel('team_templates', {cols:'id,name,tpl,fmt,thumb,pro,hidden,hidden_reason,created_by,created_at', order:'created_at'});
   const hs = i => hidS.find(h => +h.si === i), ht = k => hidT.find(h => h.tpl === k);
   $('view').innerHTML = `
@@ -268,9 +270,9 @@ VIEWS.designs = async () => {
       <div class="row" style="margin:0">${t.hidden ? `<button class="btn" data-tshow="${t.id}">Show</button>` : `<button class="btn" data-thide="${t.id}">Hide</button>`}${owner ? ` <button class="btn r" data-tdel="${t.id}">Delete</button>` : ''}</div></div>`).join('') || '<p class="muted">None yet.</p>'}</div></section>
   <section class="card"><h2>🗂️ Types of work</h2><p class="sub">A hidden type of work disappears for customers. Always write why — the reason is kept for the team.</p>
     <div class="design-grid">${TPLS.map(([k, n]) => { const h = ht(k); return `<div class="dg ${h ? 'hid' : ''}"><b>${esc(n)}</b>${h ? `<span class="muted small">Hidden: ${esc(h.reason || '')} (${esc(h.by || '')})</span><button class="btn" data-tplshow="${k}">Show</button>` : `<button class="btn" data-tplhide="${k}">Hide</button>`}</div>`; }).join('')}</div></section>
-  <section class="card"><h2>🖼️ Built-in designs</h2><p class="sub">${owner ? 'Hide a design (with a reason) or make it 👑 Pro.' : 'Hide a design (with a reason). Only Own Administrators choose which designs are Pro.'}</p>
+  <section class="card"><h2>🖼️ Built-in designs</h2><p class="sub">${dirOK ? 'Hide a design (with a reason) or make it 👑 Pro.' : 'Hide a design (with a reason). 🔒 Only the Managing Director chooses which designs are Pro (money).'}</p>
     <div class="design-grid">${STYLES.map((n, i) => { const h = hs(i), p = pro.includes(i); return `<div class="dg ${h ? 'hid' : ''}"><b>${esc(n)} ${p ? '<span class="pill pro">👑 Pro</span>' : ''}</b>${h ? `<span class="muted small">Hidden: ${esc(h.reason || '')} (${esc(h.by || '')})</span>` : ''}
-      <div class="row" style="margin:0">${h ? `<button class="btn" data-sshow="${i}">Show</button>` : `<button class="btn" data-shide="${i}">Hide</button>`}${owner ? ` <button class="btn ${p ? '' : 'y'}" data-spro="${i}">${p ? 'Make free' : 'Make Pro'}</button>` : ''}</div></div>`; }).join('')}</div></section>`;
+      <div class="row" style="margin:0">${h ? `<button class="btn" data-sshow="${i}">Show</button>` : `<button class="btn" data-shide="${i}">Hide</button>`}${dirOK ? ` <button class="btn ${p ? '' : 'y'}" data-spro="${i}">${p ? 'Make free' : 'Make Pro'}</button>` : ''}</div></div>`; }).join('')}</div></section>`;
 };
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-shide],[data-sshow],[data-spro],[data-tplhide],[data-tplshow],[data-thide],[data-tshow],[data-tdel]'); if (!b) return; const d = b.dataset, c = S.cfg;
@@ -311,6 +313,9 @@ VIEWS.settings = async () => {
     <label>Font of the app <select id="sFo">${FONTS.map(([k, n]) => `<option value="${k}" ${c.app_font === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
     <div class="row"><input id="sNo" placeholder="Message for all customers (empty = no message)" value="${esc(c.notice || '')}" style="flex:1;min-width:260px"></div>
     <button class="btn g" id="sSaveLook">Save look</button><p class="muted small">Customers who chose their own theme keep it.</p></section>`;
+  if (!S.dir) ['tSave', 'sSavePay'].forEach(id => { const b = $(id); if (!b) return; const sec = b.closest('section');
+    sec.querySelectorAll('input,select').forEach(x => x.disabled = true); b.hidden = true;
+    sec.insertAdjacentHTML('beforeend', '<p class="muted small">🔒 Only the Managing Director decides money (testing period, payments, price, MoMo). You can see it here; he changes it.</p>'); });
   const save = async pairs => { const why = ask('Why this change? (kept in the activity log)', ''); if (why === null) return;
     try { for (const [k, v] of pairs) if (JSON.stringify(c[k]) !== JSON.stringify(v)) await rpc('set_config', {p_key:k, p_value:v, p_reason:why || null}); toast('✓ Saved'); go('settings'); } catch(err){ toast(err.message); } };
   $('sSavePay').onclick = () => { const pp = +$('sPP').value, pu = $('sPU').value;
@@ -328,12 +333,12 @@ VIEWS.settings = async () => {
 /* ---------- 🛡️ admins (owners) ---------- */
 VIEWS.admins = async () => {
   const st = await sel('staff', {order:'added_at', asc:true});
-  $('view').innerHTML = `<section class="card"><h2>🛡️ Admins</h2><p class="sub"><b>Own Administrator</b>: everything. <b>Arise Team</b>: help customers, hide/show designs (with a reason), add designs — every change is written in the Activity log. The person must log in with this same email.</p>
-    <div class="wrap"><table class="tbl"><tr><th>Email</th><th>Role</th><th>Added</th><th></th></tr>${st.map(a => `<tr><td>${esc(a.email)}</td><td><span class="role ${a.role}">${a.role === 'owner' ? 'Own Administrator' : 'Arise Team'}</span></td><td class="small muted">${day(a.added_at)} · ${esc(a.added_by || '')}</td>
-      <td>${a.email !== S.me.email.toLowerCase() ? `<button class="btn r" data-unstaff="${esc(a.email)}">Remove</button>` : '<span class="muted small">you</span>'}</td></tr>`).join('')}</table></div>
-    <div class="row"><input id="aE" type="email" placeholder="Email of the new admin" style="flex:1;min-width:220px"><select id="aR"><option value="team">Arise Team</option><option value="owner">Own Administrator</option></select><button class="btn g" id="aAdd">Add</button></div></section>`;
+  $('view').innerHTML = `<section class="card"><h2>🛡️ Admins</h2><p class="sub"><b>Managing Director</b>: everything, and the only one who decides money, legal matters, people's data, the company name and company accounts. <b>Own Administrator</b>: everything else, and adds or removes Arise Team. <b>Arise Team</b>: help customers, hide/show designs (with a reason), add designs — every change is written in the Activity log. The person must log in with this same email.</p>
+    <div class="wrap"><table class="tbl"><tr><th>Email</th><th>Role</th><th>Added</th><th></th></tr>${st.map(a => `<tr><td>${esc(a.email)}</td><td><span class="role ${a.role}">${RN(a.role)}</span></td><td class="small muted">${day(a.added_at)} · ${esc(a.added_by || '')}</td>
+      <td>${a.email !== S.me.email.toLowerCase() && (S.dir || a.role === 'team') ? `<button class="btn r" data-unstaff="${esc(a.email)}">Remove</button>` : '<span class="muted small">you</span>'}</td></tr>`).join('')}</table></div>
+    <div class="row"><input id="aE" type="email" placeholder="Email of the new admin" style="flex:1;min-width:220px"><select id="aR"><option value="team">Arise Team</option>${S.dir ? '<option value="owner">Own Administrator</option><option value="director">Managing Director</option>' : ''}</select><button class="btn g" id="aAdd">Add</button></div></section>`;
   $('aAdd').onclick = async () => { const em = $('aE').value.trim().toLowerCase(); if (!/^\S+@\S+\.\S+$/.test(em)) return toast('Type a correct email.');
-    if ($('aR').value === 'owner' && !confirm('Give ALL rights to ' + em + '?')) return; try { await rpc('set_staff', {p_email:em, p_role:$('aR').value}); toast('✓ Added'); go('admins'); } catch(err){ toast(err.message); } };
+    if ($('aR').value !== 'team' && !confirm('Give ' + RN($('aR').value) + ' rights to ' + em + '?')) return; try { await rpc('set_staff', {p_email:em, p_role:$('aR').value}); toast('✓ Added'); go('admins'); } catch(err){ toast(err.message); } };
 };
 document.addEventListener('click', async e => { const b = e.target.closest('[data-unstaff]'); if (!b) return; if (!confirm('Remove ' + b.dataset.unstaff + ' from the admins?')) return;
   try { await rpc('set_staff', {p_email:b.dataset.unstaff, p_role:null}); toast('Removed'); go('admins'); } catch(err){ toast(err.message); } });
@@ -342,7 +347,7 @@ document.addEventListener('click', async e => { const b = e.target.closest('[dat
 VIEWS.log = async () => {
   const log = await sel('admin_log', {order:'at', limit:400}); const teamN = log.filter(l => l.role === 'team').length;
   const nice = l => { const d = l.details || {}; return esc(Object.entries(d).filter(([, v]) => v != null && v !== '').map(([k, v]) => k + ': ' + (typeof v === 'object' ? JSON.stringify(v).slice(0, 120) : v)).join(' · ')); };
-  $('view').innerHTML = `<section class="card"><h2>📝 ${S.role === 'owner' ? 'Everything the admins changed' : 'What you changed'}</h2>${S.role === 'owner' ? `<p class="sub">Changes made by <b>Arise Team</b> admins are marked in yellow (${teamN}).</p>` : ''}
+  $('view').innerHTML = `<section class="card"><h2>📝 ${S.own ? 'Everything the admins changed' : 'What you changed'}</h2>${S.own ? `<p class="sub">Changes made by <b>Arise Team</b> admins are marked in yellow (${teamN}).</p>` : ''}
     <div class="wrap"><table class="tbl"><tr><th>When</th><th>Who</th><th>What</th><th>Details</th></tr>${log.map(l => `<tr class="${l.role === 'team' ? 'team-mark' : ''}"><td class="small">${day(l.at)}</td><td>${esc(l.email)} <span class="role ${l.role}">${l.role === 'owner' ? 'Own' : 'Team'}</span></td><td><b>${esc(l.action.replace(/_/g, ' '))}</b></td><td class="small">${nice(l)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Nothing yet.</td></tr>'}</table></div></section>`;
 };
 
