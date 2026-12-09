@@ -1,11 +1,11 @@
 {
- "code": 6,
- "name": "1.0.6",
+ "code": 14,
+ "name": "1.0.14",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
  "pack": "1b63134fa80c",
  "packUrl": "app/pack.zip",
  "packMB": 1.46,
  "packMinCode": 6,
- "notes": "Tell Tangaza what you want: describe a photo change in your own words."
+ "notes": "No more waiting: updates download quietly by themselves and switch on next time you open Tangaza. Example photos are kept inside the app after the first time."
 }
