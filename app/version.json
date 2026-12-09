@@ -1,11 +1,11 @@
 {
- "code": 3,
- "name": "1.0.3",
+ "code": 6,
+ "name": "1.0.6",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "506cb61ad2fb",
+ "pack": "2e62478a6c0f",
  "packUrl": "app/pack.zip",
  "packMB": 1.45,
  "packMinCode": 6,
- "notes": ""
+ "notes": "Admin button for owners; small fixes."
 }

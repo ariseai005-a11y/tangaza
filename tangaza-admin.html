@@ -87,6 +87,7 @@ async function start(){
   const {data} = await sb.auth.getSession(); S.me = data.session ? data.session.user : null;
   if (!S.me){ $('login').hidden = false; $('app').hidden = true; $('noaccess').hidden = true; $('who').innerHTML = ''; return; }
   let plan = null; try { plan = await rpc('my_plan'); } catch(e){}
+  if (!plan || plan.admin == null){ try { const r = await rpc('staff_role'); if (r) plan = Object.assign(plan || {}, {admin: r}); } catch(e){} }   // works before the money part of the setup is run
   S.role = plan && plan.admin; $('login').hidden = true;
   $('who').innerHTML = `${esc(S.me.email)} ${S.role ? `<span class="role ${S.role}">${S.role === 'owner' ? 'Own Administrator' : 'Arise Team'}</span>` : ''} <button class="btn" data-act="logout">Log out</button>`;
   if (!S.role){ $('noaccess').hidden = false; $('app').hidden = true; return; }

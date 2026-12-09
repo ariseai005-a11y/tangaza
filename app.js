@@ -9591,7 +9591,8 @@ function tzProStyle(si){ if (typeof TZCFG === 'undefined' || !TZCFG) return fals
   try { const p = JSON.parse(localStorage.getItem('tangaza.plan') || 'null'); if (p && p.uid) Object.assign(PLAN, p); } catch(e){}
   async function loadPlan(){
     if (!CLOUD.user){ Object.assign(PLAN, {pro:false, pro_until:null, blocked:false, block_reason:null, admin:null, uid:null}); try { localStorage.removeItem('tangaza.plan'); } catch(e){} paintPlan(); return; }
-    try { const {data, error} = await CLOUD.sb.rpc('my_plan'); if (error) throw error;
+    try { let {data, error} = await CLOUD.sb.rpc('my_plan');
+      if (error){ const r = await CLOUD.sb.rpc('staff_role'); if (r.error) throw r.error; data = {admin: r.data || null}; }   // before the money part of the setup is run
       Object.assign(PLAN, data || {}, {uid:CLOUD.user.id}); try { localStorage.setItem('tangaza.plan', JSON.stringify(PLAN)); } catch(e){}
       if (PLAN.blocked && window.tzToast) tzToast('Your account is blocked: ' + (PLAN.block_reason || '') + '. Please contact Tangaza.');
     } catch(e){}
@@ -9604,7 +9605,7 @@ function tzProStyle(si){ if (typeof TZCFG === 'undefined' || !TZCFG) return fals
     if (!b){ b = document.createElement(PLAN.admin ? 'a' : 'button'); b.className = 'tzProBtn'; hb.insertBefore(b, hb.firstChild); }
     const admin = !!(CLOUD.user && PLAN.admin);
     if (admin && b.tagName !== 'A' || !admin && b.tagName !== 'BUTTON'){ const n = document.createElement(admin ? 'a' : 'button'); n.className = 'tzProBtn'; b.replaceWith(n); b = n; }
-    if (admin){ b.href = TSET.adminUrl || 'tangaza-admin.html'; b.target = '_blank'; b.rel = 'noopener'; b.innerHTML = `🛡️<span>${esc(T('Admin'))}</span>`; b.title = T('Open the admin page'); b.classList.add('adm'); b.removeAttribute('data-paywall'); return; }
+    if (admin){ b.href = window.TZ_APP ? 'https://ariseai005-a11y.github.io/tangaza/tangaza-admin.html' : (TSET.adminUrl || 'tangaza-admin.html'); b.target = '_blank'; b.rel = 'noopener'; b.innerHTML = `🛡️<span>${esc(T('Admin'))}</span>`; b.title = T('Open the admin page'); b.classList.add('adm'); b.removeAttribute('data-paywall'); return; }
     b.type = 'button'; b.setAttribute('data-paywall', '1'); b.classList.remove('adm');
     const on = !!CLOUD.user && tzIsPro();
     b.innerHTML = on ? `👑<span>${esc(T('Pro'))} ✓</span>` : `👑<span>${esc(T('Pro'))}</span>${tzTestOn() ? `<em>0 Frw</em>` : ''}`;
