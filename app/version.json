@@ -3,9 +3,9 @@
  "name": "1.0.6",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "ef8420eb7d6b",
+ "pack": "6dcc96d5f22e",
  "packUrl": "app/pack.zip",
  "packMB": 1.45,
  "packMinCode": 6,
- "notes": "Cleaner account button."
+ "notes": "Tap around a chosen item to let it go."
 }

@@ -7436,8 +7436,15 @@ cv.addEventListener('pointerdown', e => {
 }, true);
 cv.addEventListener('pointerup', e => { const t = cv.__eTap; if (!t) return; cv.__eTap = null; e.stopImmediatePropagation();
   if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 || Date.now() - t.t > 700) return;   // a slide or a long press: nothing changes
-  edit.sel = hitAt(t.p) || null; renderPanel(); render(); }, true);
+  edit.sel = tapPick(t.p); renderPanel(); render(); }, true);
 cv.addEventListener('pointercancel', () => { cv.__eTap = null; }, true);
+(function(){ const area = document.getElementById('stCanvas'); if (!area) return; let t0 = null;
+  area.addEventListener('pointerdown', e => { t0 = (e.target === cv || e.target.closest('button,input,textarea,select,a,label,[contenteditable],.st-zoom')) ? null : {x:e.clientX, y:e.clientY, t:Date.now()}; });
+  area.addEventListener('pointerup', e => { const t = t0; t0 = null; if (!t || !edit.on || !edit.sel) return;
+    if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 || Date.now() - t.t > 700) return;   // a slide is not a tap
+    edit.sel = null; edit.multi = []; renderPanel(); render(); });
+  area.addEventListener('pointercancel', () => { t0 = null; });
+})();
 /* v59: on a phone, a real tap (finger still, short) counts; a scroll or a long press does not. Two real taps open the editor */
 cv.addEventListener('pointerup', e => { const t = cv.__tap; cv.__tap = null; if (!t || (edit.on && studioOpen())) return;
   if (Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10 || Date.now() - t.t > 600) return;
@@ -7467,6 +7474,7 @@ cv.addEventListener('pointerdown', e => {
   const els = edit.scene.els; let hit = null;
   if (cur && !cur.hidden && inBB(cur._bb, toLocal(cur, p), 8*k)) hit = cur;   // keep the selected item when tapping on it again
   else for (let i = els.length-1; i >= 0; i--){ const el = els[i]; if (!el.hidden && !el.fx && !el.pass && inBB(el._bb, toLocal(el, p), 6*k)){ hit = el; break; } }
+  if (hit && hit !== cur && cur && isBackItem(hit)) hit = null;   // click around the chosen item = let it go
   edit.sel = hit;
   if (hit && !hit.locked){ edit.drag = {mode:'move', start:p, orig:cloneEl(hit), bb0:[...hit._bb], before:takeSnap(), moved:false}; cv.setPointerCapture(e.pointerId); }
   renderPanel(); render();
@@ -8769,6 +8777,9 @@ function qrNow(el){
 /* ---------- choose many, group, ungroup ---------- */
 edit.multi = []; edit.multiOn = false; let GDRAG = null;
 const groupOf = el => el && el.g ? edit.scene.els.filter(x => x.g === el.g) : (el ? [el] : []);
+function isBackItem(el){ const b = el && el._bb, sc = edit.scene; return !!(b && sc && sc.W && sc.H && b[2] * b[3] >= 0.85 * sc.W * sc.H); }
+/* tapping "around" the chosen item lets it go: a tap on the empty background (the big picture behind everything) first un-chooses; a second tap chooses the background */
+function tapPick(p){ let h = hitAt(p) || null; if (edit.sel && h && h !== edit.sel && isBackItem(h)) h = null; return h; }
 function hitAt(p){ const els = edit.scene.els, k = edit.px || 1;
   for (let i = els.length - 1; i >= 0; i--){ const el = els[i]; if (!el.hidden && !el.fx && !el.pass && inBB(el._bb, toLocal(el, p), 6*k)) return el; } return null; }
 function groupBar(){
