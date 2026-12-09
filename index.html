@@ -997,6 +997,15 @@ body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wi
 #projModal .proj-card.trashed b.proj-name{display:block;font-size:13px;padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #projModal .proj-card.trashed .proj-act button:first-child{background:var(--brand);color:#fff}
 [data-theme=dark] #projModal .del-all{color:#FCA5A5!important}
+
+/* phone header: account = no border, person icon with the name under it; admin/Pro badge stays small at the corner */
+@media(max-width:760px){
+  header .hdrBtns .acctChip{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:auto!important;min-width:40px;height:auto!important;flex:0 0 auto!important;padding:0 2px!important;border:0!important;outline:0;box-shadow:none!important;border-radius:8px!important;position:relative;font-size:0!important}
+  header .hdrBtns .acctChip .av{display:none!important}
+  header .hdrBtns .acctChip::before{width:22px!important;height:22px!important}
+  header .hdrBtns .acctChip span:not(.av){display:block!important;font-size:10px!important;line-height:1.15;font-weight:800;color:var(--hi)!important;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+  header .hdrBtns .acctChip.tzIsAdmin::after,header .hdrBtns .acctChip.tzIsPro::after{position:absolute;top:-3px;right:2px;font-size:10px!important;margin:0;line-height:1;color:#000!important;-webkit-text-fill-color:initial}
+}
 </style>
 <style id="pageSize"></style>
 </head>
