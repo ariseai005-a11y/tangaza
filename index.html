@@ -23,7 +23,7 @@
 [data-theme=dark] #tzInst li i{background:#0E1714}[data-theme=dark] #tzInst .ti-top span,[data-theme=dark] #tzInst li small{color:#A9BDB3}
 [data-theme=dark] #tzInst .ti-x,[data-theme=dark] #tzInst .ti-ok{background:#22332B;color:#E6EFE9}[data-theme=dark] #tzInst .ti-go{background:#16A877;color:#04140D}
 </style>
-<script>(function(){try{if(Math.min(screen.width||9999,screen.height||9999)>760||sessionStorage.getItem('tzSplash'))return;var v=1+Math.floor(Math.random()*5),l=+localStorage.getItem('tzSplashV');if(v===l)v=v%5+1;window.__tzV=v;var d=document.documentElement;d.className+=' tzBoot';d.setAttribute('data-sv',v);}catch(e){}})();</script>
+<script>(function(){try{if(Math.min(screen.width||9999,screen.height||9999)>760||sessionStorage.getItem('tzSplash'))return;var v=1+Math.floor(Math.random()*5),l=+localStorage.getItem('tzSplashV');if(v===l)v=v%5+1;window.__tzV=v;var d=document.documentElement;d.className+=' tzBoot';d.setAttribute('data-sv',v);var P={1:'cake fashion food juice phones shoes',2:'cake donuts dress fashion food juice phones shoes',3:'donuts dress juice shoes',4:'cake fashion food',5:'cake donuts dress fashion food juice phones shoes'}[v].split(' ');for(var k=0;k<P.length;k++){var im=new Image();im.decoding='async';im.src='splash/'+P[k]+'.webp';}}catch(e){}})();</script>
 <script>/* inside the Tangaza Android app: the app saves, shares and prints for the page */
 (function(){var A=window.TangazaAndroid;if(!A)return;window.TZ_APP=true;try{document.documentElement.classList.add('tzApp');}catch(e){}
 function b64(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(',')[1]||'');};r.onerror=no;r.readAsDataURL(blob);});}
@@ -1103,6 +1103,11 @@ body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wi
 @keyframes spFadeIn{from{opacity:0}to{opacity:1}}
 @keyframes spReveal{to{clip-path:circle(0% at 50% 50%)}}
 @media (prefers-reduced-motion:reduce){#tzSplash *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+
+/* the opening fades out by itself at its time, even when the phone is busy loading */
+#tzSplash{clip-path:none!important}
+#tzSplash.on{animation:spAutoOut .5s ease var(--sd,4s) forwards;will-change:opacity}
+@keyframes spAutoOut{0%{opacity:1}99%{opacity:0;visibility:visible}100%{opacity:0;visibility:hidden}}
 </style>
 <div class="sc s1"><span class="halo"></span><div class="ring">
 <div style="--a:0deg;animation-delay:.2s"><img data-s="fashion" alt=""></div><div style="--a:60deg;animation-delay:.3s"><img data-s="food" alt=""></div><div style="--a:120deg;animation-delay:.4s"><img data-s="shoes" alt=""></div><div style="--a:180deg;animation-delay:.5s"><img data-s="cake" alt=""></div><div style="--a:240deg;animation-delay:.6s"><img data-s="phones" alt=""></div><div style="--a:300deg;animation-delay:.7s"><img data-s="juice" alt=""></div></div></div>
@@ -1127,8 +1132,8 @@ if(window.innerWidth>760||(sessionStorage.getItem('tzSplash')&&!window.__tzV)){s
 var v=window.__tzV||(1+Math.floor(Math.random()*5));try{var l=+localStorage.getItem('tzSplashV');if(!window.__tzV&&v===l)v=v%5+1;localStorage.setItem('tzSplashV',v);}catch(e){}
 var sc=s.querySelector('.s'+v);[].forEach.call(sc.querySelectorAll('img[data-s]'),function(im){im.src='splash/'+im.getAttribute('data-s')+'.webp';});   /* only this opening's pictures load */
 [].forEach.call(s.querySelectorAll('.sc:not(.s'+v+')'),function(x){x.remove();});
-s.className='on v'+v;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,t=rm?900:[4000,4000,3400,2900,4300][v-1];   /* Orbit 3.5 s, Poster wall 4 s, Spiral 3.4 s, Fan 2.9 s (+0.7 s circle) */
-var de=document.documentElement;setTimeout(function(){de.classList.remove('tzBoot');s.classList.add('out');setTimeout(function(){s.remove();},750);},t);})();</script></div>
+s.className='on v'+v;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,t=rm?900:[4000,4000,3400,2900,4300][v-1];s.style.setProperty('--sd',t+'ms');   /* Orbit 3.5 s, Poster wall 4 s, Spiral 3.4 s, Fan 2.9 s (+0.7 s circle) */
+var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT=t;setTimeout(function(){s.remove();},t+520);})();</script></div>
 <header><svg class="logo" aria-hidden="true" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="#F2B705"/><path d="M11 21h5l14-8v22l-14-8h-5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z" fill="#0B6E4F"/><path d="M16 27l2 8h4l-1.6-6.5" fill="#0B6E4F"/><path class="lw1" d="M34 18c2.5 3 2.5 9 0 12" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="lw2" d="M37.5 15c4 5 4 13 0 18" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><h1>Tanga<i>za</i></h1><p>Make a clear poster in 30 seconds</p><div class="hdrBtns"><button type="button" class="projBtn" data-projshow="1">📁 My projects <span class="projState"></span></button><button type="button" class="acctChip" data-acshow="1">👤 <span>Log in</span></button></div></header>
 <div class="learnBar" id="learnBar"><span class="lb-ic">🎓</span><div><b>New to Tangaza? It's free to learn.</b><span>Short lessons show you every step — even if you never edited a picture before.</span></div>
   <button class="lb-go" data-learn="start">▶ Start the tour</button><button class="lb-all" data-learnmenu="1">All lessons</button></div>
@@ -1303,7 +1308,7 @@ var de=document.documentElement;setTimeout(function(){de.classList.remove('tzBoo
  "words": {}
 }
 </script>
-<script>
+<script type="text/x-tangaza" id="tzMain">
 var TSET = (() => { try { return Object.assign({words:{}}, JSON.parse(document.getElementById('tangazaSettings').textContent)); } catch(e){ return {words:{}}; } })();
 try { const th = localStorage.getItem('tangaza.theme') || TSET.theme; if (th && th !== 'green') document.documentElement.setAttribute('data-theme', th); } catch(e){}
 {
@@ -11375,5 +11380,7 @@ setLang(LANG);
 
 }
 </script>
+<script>(function(){function run(){var o=document.getElementById('tzMain'),x=document.createElement('script');x.text=o.textContent;o.parentNode.replaceChild(x,o);}
+if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
