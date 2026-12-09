@@ -1152,6 +1152,9 @@ const state = {
     blank:{}
   }
 };
+/* v61: a template picked on a phone always starts as the designer made it (old typing or edits never come back; old posters stay in My projects) */
+const TZ_DATA0 = JSON.parse(JSON.stringify(state.data));
+function tzFreshData(k){ if (TZ_DATA0[k]) state.data[k] = JSON.parse(JSON.stringify(TZ_DATA0[k])); }
 state.art = (() => { try { return localStorage.getItem('tangaza.art') === 'ai' ? 'ai' : 'photo'; } catch(e){ return 'photo'; } })();   // 'photo' = real photos, 'ai' = AI art
 const styleOn = i => STYLES[i] && (!STYLES[i].ai || state.art === 'ai') && (!STYLES[i].tpls || STYLES[i].tpls.includes(state.tpl));   // event designs only show for events
 const styleOf = tpl => { const v = state.style[tpl] ?? DEFAULT_STYLE[tpl] ?? 0; return styleOn(v) ? v : (DEFAULT_STYLE[tpl] ?? 0); };
@@ -7945,7 +7948,7 @@ document.addEventListener('click', e => {
   const fv = e.target.closest('[data-psfav]'); if (fv){ e.preventDefault(); favToggle(fv.dataset.psfav); if (PS_UI.group === 'fav'){ if ($('psGallery') && !$('psGallery').hidden) psOpenGallery(); if (edit.on && edit.drawer === 'designs' && studioOpen()) renderDrawer(); } return; }
   const b = e.target.closest('button');
   if (!b){ const row = e.target.closest('[data-layer]'); if (row && edit.on){ edit.sel = edit.scene.els[+row.dataset.layer] || null; renderDrawer(); renderToolbar(); render(); } return; }
-  if (b.dataset.tpl){ if (edit.on){ exitEdit(); PROJ.cur = null; } state.tpl = b.dataset.tpl; renderChips(); renderForm(); renderDesigns(); if (state.tpl === 'blank') enterEdit(); else render(); }
+  if (b.dataset.tpl){ if (edit.on){ exitEdit(); PROJ.cur = null; } if (document.body.classList.contains('tzWiz')) tzFreshData(b.dataset.tpl); state.tpl = b.dataset.tpl; renderChips(); renderForm(); renderDesigns(); if (state.tpl === 'blank') enterEdit(); else render(); }
   else if (b.dataset.coach){ coachClick(b.dataset.coach); }
   else if (b.dataset.psopen){ psOpenGallery(); }
   else if (b.dataset.psai){ psOpenGallery(); const w = document.querySelector('#psGallery .aic-wrap'); if (w){ w.open = true; const t = w.querySelector('.aic-prompt'); if (t) t.focus(); } }
@@ -10182,16 +10185,22 @@ setLang(LANG);
 
 
 /* ==== v59: on phones the poster maker shows one step per screen ==== */
-{ const mq = matchMedia('(max-width:760px)'), N = 5;
-  const NAMES = ['Your work', 'Design', 'Photo, name, price', 'Your shop details', 'Size and share'];
+{ const mq = matchMedia('(max-width:760px)'), N = 3;
+  /* v61: only 3 steps, like the Photo Studio: work → design (opens the editor, where words, photos and colours change) → share.
+     'Your product' is done in the editor; shop details are a small optional fold in step 1, saved on the phone. */
+  const NAMES = ['Your work', 'Design', 'Size and share'];
   const secs = () => { const m = document.querySelector('main'); if (!m) return []; const g = id => { const e = document.getElementById(id); return e ? (e.id === 'designSec' ? e : e.closest('section')) : null; };
-    return [g('tplChips'), g('designSec'), g('tplForm'), g('commonForm'), m.querySelector('.previewCol')]; };
+    return [g('tplChips'), g('designSec'), m.querySelector('.previewCol')]; };
   let step = 0, bar = null, top = null;
   const T = s => { try { return trText(s); } catch(e){ return s; } };
   function paint(scroll){
     const st = document.getElementById('studio'), on = mq.matches && !(st && !st.hidden); document.body.classList.toggle('tzWiz', on);
-    const S = secs(); S.forEach((x, i) => x && x.classList.toggle('wizOn', i === step));
+    const S = secs(); S.forEach((x, i) => { if (!x) return; x.classList.toggle('wizOn', i === step);
+      const n = x.querySelector('h2 span'); if (n){ if (n.dataset.n == null) n.dataset.n = n.textContent; n.textContent = on ? String(i + 1) : n.dataset.n; } });
     const ps = document.querySelector('main .postsec'); if (ps) ps.classList.toggle('wizOn', step === N - 1);
+    const cf = document.getElementById('commonForm'), cs = cf && cf.closest('section');
+    if (cs){ cs.classList.toggle('wizOn', step === 0); cs.classList.toggle('tzFold', on);
+      if (!cs.__fold){ cs.__fold = 1; const h = cs.querySelector('h2'); if (h) h.addEventListener('click', () => { if (cs.classList.contains('tzFold')) cs.classList.toggle('open'); }); } }
     if (!bar){ bar = document.createElement('div'); bar.id = 'tzWizBar'; document.body.appendChild(bar);
       bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
         if (b.dataset.w === 'back' && step > 0){ step--; paint(true); }
@@ -10201,7 +10210,7 @@ setLang(LANG);
     /* the buttons go at the end of this step's card, the progress at its top */
     if (!top){ top = document.createElement('div'); top.id = 'tzWizTop'; }
     top.innerHTML = `<span>${T('Step')} ${step + 1} ${T('of')} ${N}</span><span class="wb-dots">${Array.from({length:N}, (_, i) => `<i class="${i === step ? 'on' : i < step ? 'done' : ''}"></i>`).join('')}</span>`;
-    bar.hidden = step < 2;   // steps 1–2 move on by tapping a choice; Back / Next start at 'Your product'
+    bar.hidden = true;   // v61: no Back / Next: a tap on a work or a design moves on, the editor's Next goes to sharing, the phone's Back goes back
     const host = S[step];
     if (host){ if (bar.parentNode !== host || host.lastElementChild !== bar) host.appendChild(bar);
       const h = host.querySelector('h2'); if (h && h.parentNode){ if (top.nextElementSibling !== h) h.parentNode.insertBefore(top, h); } else if (top.parentNode !== host) host.prepend(top); }
@@ -10285,7 +10294,8 @@ setLang(LANG);
       if (e.target.closest('#tzPrev .pv-next')){ tzPrevClose(); tzSideClose(); try { track('wizard_next', 'design'); } catch(err){} window.tzWizGo(2, true); return; }
       if (e.target.closest('#tzPrev .pv-use')){ tzPrevClose(); tzSideClose(); try { track('wizard_edit', 'design'); } catch(err){} enterEdit(); return; }   // straight into the editor, like Photo Studio
       const d = e.target.closest('#designs .design'); if (!d || !wiz()) return;
-      if (edit.on) exitEdit();   // a new design starts fresh, so the tap below can choose it
+      if (edit.on){ exitEdit(); PROJ.cur = null; }   // a new design starts fresh (the last poster stays in My projects)
+      tzFreshData(state.tpl);
       tzPrevClose(); tzSideClose();
       setTimeout(() => { try { track('wizard_edit', 'design'); } catch(err){} window.__tzEditFrom = window.__tzWizStep; enterEdit(); }, 120);
     }, true);

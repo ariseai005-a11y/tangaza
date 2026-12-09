@@ -162,7 +162,7 @@ label.check input{width:18px;height:18px}
 #editBar .eb-go{border:0;background:var(--brand);color:#fff}#editBar .eb-new{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
 @media(max-width:360px){#editBar .eb-ic{display:none}#editBar button{padding:10px 11px}}
 
-body.editing:not(.tzStOpen) #editBar{display:flex}
+#editBar{display:none!important}
 body.editing #fmtChips{opacity:.45;pointer-events:none}#exitEdit{display:none!important}
 body.editing canvas#poster{cursor:pointer}body:not(.tzStOpen) canvas#poster{touch-action:pan-x pan-y pinch-zoom}   /* outside the editor a finger on the poster scrolls the page */
 .tzTapOnce{outline:3px solid #FFB703!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(255,183,3,.25)!important}
@@ -837,6 +837,14 @@ body.tzWiz{padding-bottom:0}
 /* v60: Back / Next sit at the end of the step card (not stuck to the screen), and the step title is big and clear */
 body.tzWiz .wizOn h2{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.2px;margin:0 0 16px;color:var(--ink)}
 body.tzWiz .wizOn h2 span{width:38px;height:38px;font-size:18px;font-weight:800;margin-right:12px}
+body.tzWiz section.tzFold{padding-top:14px;padding-bottom:14px}
+body.tzWiz section.tzFold.wizOn h2{font-size:16px!important;line-height:1.2!important;margin:0!important;cursor:pointer;display:flex;align-items:center;gap:10px;white-space:nowrap}
+body.tzWiz section.tzFold h2 span{width:30px!important;height:30px!important;font-size:15px!important;margin:0!important}
+body.tzWiz section.tzFold h2 span{font-size:0!important}body.tzWiz section.tzFold h2 span::before{content:'🏪';font-size:16px}
+body.tzWiz section.tzFold.wizOn h2::after{content:'Optional  ▾';margin-left:auto;font-size:12px;font-weight:600;color:var(--muted)}
+body.tzWiz section.tzFold.wizOn.open h2::after{content:'▴'}body.tzWiz .postsec h2 span{display:none}
+body.tzWiz section.tzFold:not(.open) #commonForm{display:none}
+body.tzWiz section.tzFold.open h2{margin-bottom:14px!important}
 #tzWizTop{display:none}
 body.tzWiz #tzWizTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;font:700 14px Inter,system-ui,sans-serif;color:var(--muted)}
 #tzWizTop .wb-dots{display:flex;gap:6px}#tzWizTop .wb-dots i{width:9px;height:9px;border-radius:50%;background:#d9dce1}#tzWizTop .wb-dots i.on{background:var(--brand);width:24px;border-radius:5px}#tzWizTop .wb-dots i.done{background:var(--brandLight,var(--brand));opacity:.55}
@@ -1267,7 +1275,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
       <div id="tplForm"></div>
     </section>
     <section>
-      <h2><span>4</span>Your details</h2>
+      <h2><span>4</span>Your shop details</h2>
       <div id="commonForm">
         <label class="f">Business name or your name</label>
         <input type="text" data-k="business" placeholder="e.g. Claudine Boutique">
@@ -1388,6 +1396,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=b10d47c808';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=b10d47c808&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=9d2d89e9f3';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=9d2d89e9f3&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
