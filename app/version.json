@@ -3,9 +3,9 @@
  "name": "1.0.6",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "80fb64616ece",
+ "pack": "1b63134fa80c",
  "packUrl": "app/pack.zip",
- "packMB": 1.45,
+ "packMB": 1.46,
  "packMinCode": 6,
- "notes": "Settings on the right side on computers; clearer sliders."
+ "notes": "Tell Tangaza what you want: describe a photo change in your own words."
 }

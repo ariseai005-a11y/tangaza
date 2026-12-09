@@ -4691,6 +4691,47 @@ function sideSplit(dr, el){
   side.hidden = false; fitCanvas();
 }
 window.addEventListener('resize', () => { if (typeof edit !== 'undefined' && edit.on && edit.drawer) { clearTimeout(window.__sideT); window.__sideT = setTimeout(renderDrawer, 250); } });
+/* "Tell Tangaza what you want": understands simple words (English, Kinyarwanda, French) and changes the photo — works offline, free */
+function picAsk(text){
+  const el = edit.sel; if (!el || el.type !== 'image') return 'First tap a photo on the poster.';
+  const t = ' ' + String(text || '').toLowerCase().replace(/[’']/g, "'") + ' ', has = (...w) => w.some(x => t.includes(x));
+  const num = (t.match(/(\d{1,3})\s*%/) || t.match(/\b(\d{1,3})\b/) || [])[1];
+  const lvl = num ? Math.max(5, Math.min(100, +num)) : has('little', 'slight', 'bit', 'gake', 'bike', 'buhoro', 'peu', 'léger', 'leger', 'soft', 'gentle') ? 30 : has('strong', 'lot', 'very', 'much', 'cyane', 'beaucoup', 'fort', 'big', 'more', 'heavy') ? 80 : 50;
+  const step = lvl >= 80 ? 30 : lvl <= 30 ? 10 : 20, done = [], clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  snapshot();
+  if (has(' reset', 'original', 'start again', 'subiza', 'siba byose', 'annuler', 'réinitialiser', 'reinitialiser', 'normal ')){
+    ['look', 'br', 'ct', 'sat', 'warm', 'vig', 'grain', 'fade', 'mask', 'maskS'].forEach(k => delete el[k]); render(); return '✓ Back to the original photo.'; }
+  // fade mask
+  const dirs = [['b', ['bottom', 'below', 'down', 'hasi', 'munsi', 'bas ', 'en bas']], ['t', ['top', 'above', ' up', 'hejuru', 'haut']], ['l', ['left', 'ibumoso', 'gauche']], ['r', ['right', 'iburyo', 'droite']], ['rad', ['round', 'circle', 'oval', 'around', 'all sides', 'edges', 'impande', 'uruziga', 'rond', 'cercle', 'bords']]];
+  const fadeWord = has('fade', 'melt', 'soft edge', 'blend', 'mask', 'gusibangana', 'fondu', 'disparai', 'edge');
+  if (has('no fade', 'remove fade', 'without fade', 'nta ', 'sans fondu', 'remove the fade')){ delete el.mask; done.push('fade removed'); }
+  else { const d = dirs.find(([, w]) => w.some(x => t.includes(x))); if (d && (fadeWord || !has('bright', 'dark', 'warm', 'cold'))){ el.mask = d[0]; el.maskS = lvl; done.push(`${d[0] === 'rad' ? 'round' : {b:'bottom', t:'top', l:'left', r:'right'}[d[0]]} fade ${lvl}%`); }
+    else if (fadeWord && !has('matte')){ el.mask = 'b'; el.maskS = lvl; done.push(`bottom fade ${lvl}%`); } }
+  // looks
+  const LW = [['teal', ['cinema', 'movie', 'blockbuster', 'film look', 'filime']], ['bw', ['black and white', 'black & white', 'b&w', 'noir et blanc', "umukara n'umweru", 'grey', 'gray']], ['vintage', ['vintage', 'old', 'retro', 'kera']], ['noir', ['noir']],
+    ['golden', ['golden', 'sunset', 'gold', 'izahabu']], ['moody', ['moody', 'sad']], ['neon', ['neon', 'night', 'party']], ['romance', ['romance', 'love', 'pink', 'urukundo']], ['dream', ['dream']], ['food', ['food', 'ibiryo', 'appetite']],
+    ['cold', ['cold look', 'icy']], ['desert', ['desert']], ['clean', ['clean', 'sharp look']], ['bright', ['bright product', 'product']], ['duo', ['duotone']], ['horror', ['horror', 'scary']]];
+  const L = LW.find(([, w]) => w.some(x => t.includes(x))); if (L){ el.look = L[0]; done.push((LOOKS[L[0]] || {}).n + ' look'); }
+  // light and colour
+  if (has('bright', 'light', 'umucyo', 'clair', 'lumineux')){ el.br = clamp((el.br ?? 100) + step, 50, 150); done.push('brighter'); }
+  if (has('dark', 'umwijima', 'sombre') && !has('dark corner')){ el.br = clamp((el.br ?? 100) - step, 50, 150); done.push('darker'); }
+  if (has('more contrast', 'punch', 'strong colours', 'contraste')){ el.ct = clamp((el.ct ?? 100) + step, 50, 150); done.push('more contrast'); }
+  if (has('less contrast', 'flat')){ el.ct = clamp((el.ct ?? 100) - step, 50, 150); done.push('less contrast'); }
+  if (has('colorful', 'colourful', 'vivid', 'more colour', 'more color', 'amabara', 'couleurs vives')){ el.sat = clamp((el.sat ?? 100) + step*2, 0, 200); done.push('more colour'); }
+  if (has('less colour', 'less color', 'pale')){ el.sat = clamp((el.sat ?? 100) - step*2, 0, 200); done.push('less colour'); }
+  if (has('warm', 'orange', 'chaud', 'gishyushye')){ el.warm = clamp((el.warm || 0) + step*1.5, -100, 100); done.push('warmer'); }
+  if (has('cold', 'cool', 'blue', 'froid', 'bleu', 'gikonje') && !(L && L[0] === 'cold')){ el.warm = clamp((el.warm || 0) - step*1.5, -100, 100); done.push('colder'); }
+  if (has('dark corner', 'vignette', 'corners', 'inguni')){ el.vig = lvl; done.push(`dark corners ${lvl}%`); }
+  if (has('grain', 'film grain', 'grainy')){ el.grain = lvl; done.push(`film grain ${lvl}%`); }
+  if (has('matte', 'faded', 'washed')){ el.fade = lvl; done.push(`matte ${lvl}%`); }
+  if (has('sharp', 'clear', 'crisp', 'net ', 'neat')) { setTimeout(() => { try { picSharpenClick(); } catch(e){} }, 50); done.push('sharpen'); }
+  if (!done.length){ edit.hist.pop && edit.hist.pop(); return 'I did not understand. Try: “soft fade at the bottom”, “brighter”, “warmer”, “vintage”, “dark corners” or “reset”.'; }
+  renderDrawer(); render(); return '✓ Done: ' + done.join(' · ') + '. Not right? Tap ↶ Undo.';
+}
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-picask],[data-picchip]'); if (!b) return;
+  const inp = document.getElementById('picAsk'), txt = b.dataset.picchip || (inp && inp.value) || ''; if (!txt.trim()) { if (inp) inp.focus(); return; }
+  const msg = picAsk(txt); const out = document.getElementById('picSaid'); if (out) out.textContent = msg; });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'picAsk'){ e.preventDefault(); const msg = picAsk(e.target.value); const out = document.getElementById('picSaid'); if (out) out.textContent = msg; } });
 function paintLayerThumbs(){
   const sc = edit.scene; if (!sc) return;
   document.querySelectorAll('[data-lthumb]').forEach(c => { const x = c.getContext('2d'), W = c.width, H = c.height, key = c.dataset.lthumb;
@@ -7423,6 +7464,8 @@ function looksDrawer(head){
   if (!ok) return h + `<div class="pic-empty">👆 First tap a <b>photo</b> on the poster.<br><button class="st-add" data-picpick="1" style="margin-top:10px;text-align:center">Choose the main photo for me</button></div>`;
   const range = (p, label, min, max, val) => `<label class="st-range"><span>${label}<b>${val}</b></span><input type="range" min="${min}" max="${max}" value="${val}" data-p="${p}"></label>`;
   return h + `<div class="st-grid3" id="psLooks">${Object.entries(LOOKS).map(([k, L]) => `<button class="st-tile" data-look="${k}" aria-pressed="${(el.look || 'none') === k}"><canvas width="90" height="90"></canvas>${L.n}</button>`).join('')}</div>
+    <h4>✨ Tell Tangaza what you want</h4><div class="st-btnrow ai-ask"><input class="ai-in" id="picAsk" placeholder="e.g. soft fade at the bottom, brighter, vintage" enterkeyhint="go"><button class="ai-go" data-picask="1">✨ Do it</button></div>
+    <div class="ai-chips">${['Soft fade at the bottom', 'Strong round fade', 'Brighter and warmer', 'Cinematic look', 'Black and white', 'Dark corners', 'Reset'].map(t => `<button data-picchip="${t}">${t}</button>`).join('')}</div><p class="ai-said" id="picSaid"></p>
     <h4>Light & colour</h4>${range('br', 'Brightness', 50, 150, el.br ?? 100)}${range('ct', 'Contrast', 50, 150, el.ct ?? 100)}${range('sat', 'Saturation', 0, 200, el.sat ?? 100)}${range('warm', 'Warmth (blue ↔ orange)', -100, 100, el.warm || 0)}
     <h4>Film effects</h4>${range('vig', 'Vignette (dark corners)', 0, 100, el.vig || 0)}${range('grain', 'Film grain', 0, 100, el.grain || 0)}${range('fade', 'Fade (matte)', 0, 100, el.fade || 0)}
     <button class="st-add" data-pssharpen="1">🔍 Sharpen photo</button>
