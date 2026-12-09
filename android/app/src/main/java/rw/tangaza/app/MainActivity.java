@@ -31,6 +31,12 @@ import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 import androidx.browser.customtabs.CustomTabsIntent;
+import androidx.webkit.WebViewAssetLoader;
+import android.app.AlertDialog;
+import android.webkit.WebResourceResponse;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import androidx.core.content.FileProvider;
 
 import java.io.File;
@@ -45,12 +51,16 @@ import java.util.ArrayList;
  */
 public class MainActivity extends Activity {
 
-    static final String HOST = "ariseai005-a11y.github.io";
-    static final String HOME = "https://" + HOST + "/tangaza/";
+    /* The whole app (pages, cut-out pictures, lessons, openings) is inside the APK: nothing is downloaded from the website.
+       It is served at this private address so the page works like a normal https page. */
+    static final String LOCAL = "appassets.androidplatform.net";
+    static final String HOME = "https://" + LOCAL + "/assets/www/index.html";
+    static final String SITE = "https://ariseai005-a11y.github.io/tangaza/";
     static final String SUPABASE = "mjncniodslawenxgkbrh.supabase.co";
     static final int PICK = 41;
 
     WebView web;
+    WebViewAssetLoader assets;
     ValueCallback<Uri[]> pickCallback;
     Uri cameraUri;
     boolean showingOffline = false;
@@ -58,6 +68,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        assets = new WebViewAssetLoader.Builder().setDomain(LOCAL).addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#14101F"));
         setContentView(web);
@@ -98,6 +109,7 @@ public class MainActivity extends Activity {
 
         if (saved != null) web.restoreState(saved);
         else web.loadUrl(startUrl(getIntent()));
+        checkUpdate();
     }
 
     String startUrl(Intent i) {
@@ -108,6 +120,26 @@ public class MainActivity extends Activity {
             return HOME + (q != null ? "?" + q : "") + (f != null ? "#" + f : "");
         }
         return HOME + "?source=android";
+    }
+
+    /** Once a day: is there a newer Tangaza app? (only asks; the person decides) */
+    void checkUpdate() {
+        new Thread(() -> {
+            try {
+                HttpURLConnection c = (HttpURLConnection) new URL(SITE + "app/version.json?t=" + System.currentTimeMillis()).openConnection();
+                c.setConnectTimeout(6000); c.setReadTimeout(6000);
+                InputStream in = c.getInputStream(); byte[] b = new byte[2048]; int n = in.read(b); in.close();
+                String j = new String(b, 0, Math.max(n, 0));
+                int k = j.indexOf("\"code\""), c1 = j.indexOf(':', k), c2 = c1; while (c2 + 1 < j.length() && " 0123456789".indexOf(j.charAt(c2 + 1)) >= 0) c2++;
+                int code = Integer.parseInt(j.substring(c1 + 1, c2 + 1).trim());
+                int mine = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+                if (code > mine) runOnUiThread(() -> new AlertDialog.Builder(this)
+                        .setTitle("New Tangaza version")
+                        .setMessage("A newer Tangaza app is ready. Download it now?\nVersion nshya ya Tangaza irahari. Uyikure ubu?")
+                        .setPositiveButton("Download", (d, w) -> openOutside(SITE + "app/Tangaza.apk"))
+                        .setNegativeButton("Later", null).show());
+            } catch (Exception e) { }
+        }).start();
     }
 
     @Override
@@ -137,7 +169,7 @@ public class MainActivity extends Activity {
         String scheme = u.getScheme() == null ? "" : u.getScheme();
         String host = u.getHost() == null ? "" : u.getHost();
         if (scheme.equals("http") || scheme.equals("https")) {
-            if (host.equals(HOST) && u.getPath() != null && u.getPath().startsWith("/tangaza")) return false;   // our own pages stay inside
+            if (host.equals(LOCAL)) return false;   // the app's own pages stay inside
             if (host.equals(SUPABASE) && u.getPath() != null && u.getPath().startsWith("/auth/v1/authorize")) {
                 // Google does not allow signing in inside apps' web views: open the sign-in page, it comes back with tangaza://auth
                 try { new CustomTabsIntent.Builder().setShowTitle(true).build().launchUrl(this, u); }
@@ -169,6 +201,9 @@ public class MainActivity extends Activity {
 
     class Client extends WebViewClient {
         @Override
+        public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return assets.shouldInterceptRequest(r.getUrl()); }
+
+        @Override
         public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return handle(r.getUrl()); }
 
         @Override
@@ -178,7 +213,7 @@ public class MainActivity extends Activity {
 
         @Override
         public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
-            if (r.isForMainFrame()) {
+            if (r.isForMainFrame() && !LOCAL.equals(r.getUrl().getHost())) {
                 showingOffline = true;
                 v.loadUrl("file:///android_asset/offline.html");
             }
