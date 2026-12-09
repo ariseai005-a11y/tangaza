@@ -992,7 +992,7 @@ body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wi
 [data-theme=dark] #projModal .proj-act button:first-child{background:#16A877;color:#04140D}
 
 /* My projects: Trash and Delete all */
-#projModal .del-all{color:#B42318!important}
+#projModal .del-all{color:#B42318!important}#projModal .proj-tools .wide{grid-column:1/-1}
 #projModal .proj-card.trashed{opacity:.92}#projModal .proj-card.trashed .proj-th{filter:grayscale(.6)}
 #projModal .proj-card.trashed b.proj-name{display:block;font-size:13px;padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #projModal .proj-card.trashed .proj-act button:first-child{background:var(--brand);color:#fff}
@@ -1006,6 +1006,38 @@ body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wi
   header .hdrBtns .acctChip span:not(.av){display:block!important;font-size:10px!important;line-height:1.15;font-weight:800;color:var(--hi)!important;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)}
   header .hdrBtns .acctChip.tzIsAdmin::after,header .hdrBtns .acctChip.tzIsPro::after{position:absolute;top:-3px;right:2px;font-size:10px!important;margin:0;line-height:1;color:#000!important;-webkit-text-fill-color:initial}
 }
+
+/* Layers list like Photoshop: dark box under the chosen item, front layer at the top */
+.ps-layers{margin-top:12px;background:#1E1E1E;border:1px solid #111;border-radius:10px;overflow:hidden;color:#E8E8E8;font-size:13px;box-shadow:inset 0 1px 0 #2b2b2b}
+.ps-lh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#2B2B2B;border-bottom:1px solid #111;font-weight:800;letter-spacing:.2px}
+.ps-lh small{background:#3A3A3A;border-radius:999px;padding:1px 8px;font-weight:700;color:#BDBDBD}
+.ps-row{display:flex;align-items:center;gap:6px;padding:5px 8px;border-bottom:1px solid #2A2A2A;background:#232323}
+.ps-row.on{background:#2D5DA8}.ps-row.off .ps-pick{opacity:.45}
+.ps-row button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.ps-eye,.ps-lock{width:30px;height:30px;display:grid;place-items:center;flex:0 0 30px;font-size:15px;border-radius:6px}
+.ps-eye i,.ps-lock i{font-style:normal;opacity:.35}
+.ps-pick{flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left}
+.ps-pick canvas{width:40px;height:40px;flex:0 0 40px;border:1px solid #000;border-radius:3px;background:#fff}
+.ps-nm{min-width:0;display:flex;flex-direction:column;line-height:1.2}.ps-nm b{font-size:13px;color:#fff}.ps-nm em{font-style:normal;font-size:11.5px;color:#BDBDBD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-row.on .ps-nm em{color:#DCE7FB}
+.ps-bg{background:#1A1A1A}.ps-bg .ps-nm b{font-style:italic}
+
+#projModal .proj-selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;padding:10px;border-radius:12px;background:#EEF6F1;border:1px solid #CFE6D8}
+#projModal .proj-selbar b{flex:1 1 100%;font-size:14px}#projModal .proj-selbar .btn{flex:1;justify-content:center;min-height:40px}
+#projModal .proj-card{position:relative}
+#projModal .proj-check{position:absolute;top:12px;left:12px;z-index:2;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);color:#fff;font-weight:900;font-size:17px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+#projModal .proj-card.picked{outline:3px solid var(--brand);outline-offset:-1px}#projModal .proj-card.picked .proj-check{background:var(--brand)}
+#projModal .selecting .proj-act{display:none}
+[data-theme=dark] #projModal .proj-selbar{background:#1C2A24;border-color:#2C4038}
+
+.ps-op{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#262626;border-bottom:1px solid #111;font-size:12.5px;color:#CFCFCF}
+.ps-op input{flex:1;accent-color:#4C8BF5}.ps-op b{min-width:38px;text-align:right;color:#fff}
+.ps-grip{width:22px;flex:0 0 22px;text-align:center;color:#8A8A8A;font-size:18px;cursor:grab;touch-action:none;user-select:none}
+.ps-row{transition:transform .14s ease;position:relative}.ps-row.drag{transition:none;z-index:2;background:#3A3A3A;box-shadow:0 6px 16px rgba(0,0,0,.55)}
+.ps-foot{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#2B2B2B;border-top:1px solid #111}
+.ps-foot span{flex:1;font-size:11.5px;color:#9A9A9A}
+.ps-foot button{background:#3A3A3A;border:1px solid #111;color:#fff;border-radius:7px;padding:7px 10px;font:inherit;font-size:14px;cursor:pointer}
+.ps-foot button small{font-size:11.5px}.ps-foot button:disabled{opacity:.35}
 </style>
 <style id="pageSize"></style>
 </head>
@@ -1324,6 +1356,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=517929d762';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=517929d762&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=90275f9943';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=90275f9943&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
