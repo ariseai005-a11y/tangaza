@@ -19,3 +19,12 @@ dependencies {
     implementation 'androidx.browser:browser:1.8.0'
     implementation 'androidx.webkit:webkit:1.11.0'
 }
+
+// Put the whole Tangaza pack (pages, cut-outs, openings, lessons, icons) inside the app before every build,
+// so the project works straight from GitHub or Android Studio with no manual copying.
+def tangazaRoot = rootProject.file('..')
+tasks.register('copyTangaza', Copy) {
+    from(tangazaRoot) { include 'index.html', 'app.js', 'manifest.webmanifest', 'cut/**', 'splash/**', 'lessons/**', 'icons/**' }
+    into file('src/main/assets/www')
+}
+preBuild.dependsOn 'copyTangaza'
