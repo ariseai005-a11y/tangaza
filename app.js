@@ -4354,7 +4354,7 @@ const EMOJIS = ['🔥','⭐','🎉','❤️','👍','✅','📞','📍','🚚','
 function renderDrawer(){
   document.querySelectorAll('#stRail [data-drawer]').forEach(b => b.setAttribute('aria-pressed', b.dataset.drawer === edit.drawer));
   const dr = $('stDrawer'), k = edit.drawer, el = edit.sel, s = edit.scene ? edit.scene.s : 1;
-  if (!k){ dr.hidden = true; fitCanvas(); return; }
+  if (!k){ dr.hidden = true; const sd = $('stSide'); if (sd){ sd.hidden = true; sd.innerHTML = ''; } fitCanvas(); return; }
   dr.hidden = false;
   const head = (title, sub) => `<div class="st-dh"><h3>${title}</h3><button class="st-close" data-drawer="close" aria-label="Close">×</button></div>${sub ? `<p class="st-sub">${sub}</p>` : ''}`;
   const sw = (attr, cur) => `<div class="st-sw">${SW().map(c => `<button data-${attr}="${c}" style="background:${c}"${c === cur ? ' class="on"' : ''} aria-label="${c}"></button>`).join('')}</div>`;
@@ -4501,6 +4501,7 @@ function renderDrawer(){
   if (k === 'draw') drawPreviews();
   if (k === 'designs' && edit.mode === 'photo') psRefreshThumbs();
   if (k === 'layers') paintLayerThumbs();
+  sideSplit(dr, el);
   if (k === 'bg') document.querySelectorAll('[data-patprev]').forEach(c => { const x = c.getContext('2d'); x.fillStyle = '#f4f4f6'; x.fillRect(0, 0, 90, 60); drawPattern(x, c.dataset.patprev, 90, 60, '#333333', 0.5); });
   if (k === 'adjust' && el && el.img) document.querySelectorAll('#stFilters canvas').forEach(c => { const x = c.getContext('2d'), f = c.parentNode.dataset.filter;
     x.filter = FILTERS[f] || 'none'; cover(x, el.img, 0, 0, 90, 90, 8); });
@@ -4670,6 +4671,26 @@ document.addEventListener('pointerdown', e => {
     edit.scene.els = keep.concat(order.slice().reverse()); edit.sel = moved; renderDrawer(); renderToolbar(); render(); };
   g.addEventListener('pointermove', move); g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
 }, true);
+/* computers: choices stay on the left, and their settings (sliders, colours, blend…) open in a panel on the right of the poster */
+function sideSplit(dr, el){
+  let side = $('stSide');
+  if (!side){ side = document.createElement('aside'); side.id = 'stSide'; side.className = 'st-side'; side.hidden = true; const body = dr.parentNode; body.appendChild(side); }
+  side.innerHTML = ''; side.hidden = true;
+  if (window.innerWidth < 1100 || !edit.drawer || dr.hidden){ fitCanvas(); return; }
+  const kids = [...dr.children]; let cut = -1;
+  for (let i = 0; i < kids.length; i++){
+    if (kids[i].tagName !== 'H4') continue;
+    let j = i + 1, has = false; while (j < kids.length && kids[j].tagName !== 'H4'){ if (kids[j].matches('.st-range,select,.st-sw,.st-btnrow') || kids[j].querySelector('.st-range,input[type=range],select')) has = true; j++; }
+    if (has && kids.slice(0, i).some(x => x.matches('.st-grid3,.st-grid2,#stDesigns,#psLooks') || x.querySelector('.st-grid3'))){ cut = i; break; }
+  }
+  if (cut < 0){ fitCanvas(); return; }
+  const title = (dr.querySelector('.st-dh h3') || {}).textContent || 'Settings';
+  side.insertAdjacentHTML('beforeend', `<div class="st-dh"><h3>⚙️ ${title}</h3></div><p class="st-sub">${el ? elName(el) + ' · ' : ''}Fine-tune here while you watch the poster.</p>`);
+  kids.slice(cut).forEach(x => side.appendChild(x));
+  dr.querySelectorAll('.st-sub').forEach(x => { x.textContent = x.textContent.replace(/below\.?$/, 'on the right →'); });
+  side.hidden = false; fitCanvas();
+}
+window.addEventListener('resize', () => { if (typeof edit !== 'undefined' && edit.on && edit.drawer) { clearTimeout(window.__sideT); window.__sideT = setTimeout(renderDrawer, 250); } });
 function paintLayerThumbs(){
   const sc = edit.scene; if (!sc) return;
   document.querySelectorAll('[data-lthumb]').forEach(c => { const x = c.getContext('2d'), W = c.width, H = c.height, key = c.dataset.lthumb;

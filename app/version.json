@@ -3,9 +3,9 @@
  "name": "1.0.6",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "374042c0c177",
+ "pack": "80fb64616ece",
  "packUrl": "app/pack.zip",
  "packMB": 1.45,
  "packMinCode": 6,
- "notes": "Layers like Photoshop, Select all in My projects, sharper project pictures."
+ "notes": "Settings on the right side on computers; clearer sliders."
 }
