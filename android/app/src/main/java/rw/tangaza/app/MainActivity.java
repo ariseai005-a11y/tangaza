@@ -183,7 +183,10 @@ public class MainActivity extends Activity {
 
     class Client extends WebViewClient {
         @Override
-        public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return assets.shouldInterceptRequest(r.getUrl()); }
+        public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+            if (Updater.isPhotoHost(r.getUrl().getHost())) return updater.photo(r);   // example photos: kept in the app after the first time
+            return assets.shouldInterceptRequest(r.getUrl());
+        }
 
         @Override
         public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return handle(r.getUrl()); }

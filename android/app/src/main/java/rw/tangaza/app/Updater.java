@@ -5,6 +5,11 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.ConnectivityManager;
+import android.webkit.WebResourceRequest;
+import java.security.MessageDigest;
+import java.util.HashMap;
+import java.util.Map;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -56,6 +61,55 @@ final class Updater {
     Updater(Activity a, WebView w) {
         act = a; web = w;
         prefs = a.getSharedPreferences("tangaza-update", Context.MODE_PRIVATE);
+        applyReadyPack();
+    }
+
+    /** A small update downloaded quietly last time is switched on now, before the page opens: nobody waits. */
+    boolean justUpdated = false;
+    void applyReadyPack() {
+        try {
+            String id = prefs.getString("packReady", null);
+            File ready = new File(act.getFilesDir(), "pack-ready");
+            if (id == null || !new File(ready, "index.html").isFile()) return;
+            File old = packDir(), trash = new File(act.getFilesDir(), "pack-old");
+            deleteAll(trash); if (old.exists()) old.renameTo(trash);
+            if (ready.renameTo(old)){ prefs.edit().putString("pack", id).remove("packReady").apply(); justUpdated = true; }
+            deleteAll(trash);
+        } catch (Exception e) { }
+    }
+
+    boolean onWifi() {
+        try { ConnectivityManager cm = (ConnectivityManager) act.getSystemService(Context.CONNECTIVITY_SERVICE); return cm != null && !cm.isActiveNetworkMetered(); }
+        catch (Exception e) { return false; }
+    }
+
+    /** Example photos (Pixabay, Pexels, AI pictures): downloaded once, then kept inside the app for ever — the next time there is no waiting, even offline. */
+    static boolean isPhotoHost(String h) { return h != null && (h.equals("cdn.pixabay.com") || h.equals("images.pexels.com") || h.equals("image.pollinations.ai")); }
+    WebResourceResponse photo(WebResourceRequest r) {
+        try {
+            if (!"GET".equalsIgnoreCase(r.getMethod())) return null;
+            String url = r.getUrl().toString();
+            MessageDigest md = MessageDigest.getInstance("MD5"); StringBuilder hx = new StringBuilder();
+            for (byte b : md.digest(url.getBytes("UTF-8"))) hx.append(String.format("%02x", b));
+            File dir = new File(act.getFilesDir(), "photos"); dir.mkdirs();
+            File f = new File(dir, hx + ".img"), m = new File(dir, hx + ".mime");
+            if (!f.isFile()) {
+                HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                c.setConnectTimeout(10000); c.setReadTimeout(30000); c.setInstanceFollowRedirects(true);
+                if (c.getResponseCode() != 200) return null;
+                String mime = c.getContentType(); if (mime == null) mime = "image/jpeg"; if (mime.contains(";")) mime = mime.substring(0, mime.indexOf(';'));
+                File tmp = new File(dir, hx + ".part");
+                try (InputStream in = c.getInputStream(); OutputStream o = new FileOutputStream(tmp)) { copy(in, o, null, 0); }
+                if (tmp.length() < 200) { tmp.delete(); return null; }
+                tmp.renameTo(f);
+                try (OutputStream o = new FileOutputStream(m)) { o.write(mime.getBytes("UTF-8")); }
+            }
+            String mime = m.isFile() ? readAll(new FileInputStream(m)).trim() : "image/jpeg";
+            Map<String, String> h = new HashMap<>();
+            h.put("Access-Control-Allow-Origin", "*");
+            h.put("Cache-Control", "max-age=31536000");
+            return new WebResourceResponse(mime, null, 200, "OK", h, new FileInputStream(f));
+        } catch (Exception e) { return null; }
     }
 
     // ---------------- where the app's pages come from ----------------
@@ -107,6 +161,7 @@ final class Updater {
     // ---------------- checking ----------------
     void check(boolean force) {
         long now = System.currentTimeMillis();
+        if (justUpdated){ justUpdated = false; act.runOnUiThread(() -> Toast.makeText(act, "Tangaza was updated ✓ / Tangaza yavuguruwe ✓", Toast.LENGTH_SHORT).show()); }
         if (busy || (!force && now - lastCheck < 30 * 60 * 1000)) return;
         lastCheck = now;
         new Thread(() -> {
@@ -114,25 +169,63 @@ final class Updater {
                 JSONObject v = new JSONObject(get(SITE + "app/version.json?t=" + now));
                 int code = v.optInt("code", 0);
                 int mine = act.getPackageManager().getPackageInfo(act.getPackageName(), 0).versionCode;
-                String notes = v.optString("notes", "");
                 if (code > mine) {
-                    double mb = v.optDouble("apkMB", 34);
-                    act.runOnUiThread(() -> ask("New Tangaza version",
-                            "A new version of the Tangaza app is ready (" + Math.round(mb) + " MB)." + (notes.isEmpty() ? "" : "\n\n" + notes)
-                                    + "\n\nVersion nshya ya Tangaza irahari.",
-                            () -> downloadApk(SITE + v.optString("apk", "app/Tangaza.apk"))));
+                    File apk = new File(new File(act.getCacheDir(), "updates"), "Tangaza-" + code + ".apk");
+                    if (apk.isFile()) { readyToInstall(apk); return; }
+                    String url = SITE + v.optString("apk", "app/Tangaza.apk");
+                    if (onWifi()) { quietApk(url, apk); return; }   // Wi-Fi: download by itself, nobody waits
+                    if (prefs.getInt("askedData", 0) == code) return;   // on mobile data ask only once per version
+                    prefs.edit().putInt("askedData", code).apply();
+                    double mb = v.optDouble("apkMB", 33);
+                    act.runOnUiThread(() -> { if (act.isFinishing()) return; new AlertDialog.Builder(act).setTitle("New Tangaza version")
+                            .setMessage("A new version is ready (" + Math.round(mb) + " MB). It will download by itself on Wi-Fi. Download it now on mobile data?\n\nVersion nshya irahari. Izimanura ubwayo kuri Wi-Fi. Uyimanure ubu ukoresheje data?")
+                            .setPositiveButton("Download now", (d, w) -> quietApk(url, apk)).setNegativeButton("Wait for Wi-Fi", null).show(); });
                     return;
                 }
                 String pack = v.optString("pack", "");
-                if (!pack.isEmpty() && !pack.equals(currentPack()) && mine >= v.optInt("packMinCode", 0)) {
-                    double mb = v.optDouble("packMB", 1);
-                    act.runOnUiThread(() -> ask("Tangaza update",
-                            "New designs and fixes are ready (" + (mb < 1 ? "less than 1" : String.valueOf(Math.round(mb))) + " MB)." + (notes.isEmpty() ? "" : "\n\n" + notes)
-                                    + "\n\nIbishya kuri Tangaza birahari.",
-                            () -> downloadPack(SITE + v.optString("packUrl", "app/pack.zip"), pack)));
-                }
+                if (!pack.isEmpty() && !pack.equals(currentPack()) && !pack.equals(prefs.getString("packReady", "")) && mine >= v.optInt("packMinCode", 0))
+                    quietPack(SITE + v.optString("packUrl", "app/pack.zip"), pack);
             } catch (Exception e) { }
         }).start();
+    }
+
+    /** Small update: downloaded quietly while the person works; it is switched on the next time Tangaza opens. */
+    void quietPack(String url, String packId) {
+        if (busy) return; busy = true;
+        new Thread(() -> {
+            File zip = new File(act.getCacheDir(), "pack.zip");
+            try {
+                download(url, zip, null, "");
+                File ready = new File(act.getFilesDir(), "pack-ready"); deleteAll(ready); ready.mkdirs();
+                try (ZipInputStream z = new ZipInputStream(new FileInputStream(zip))) {
+                    ZipEntry e;
+                    while ((e = z.getNextEntry()) != null) {
+                        if (e.isDirectory() || e.getName().contains("..")) continue;
+                        File out = new File(ready, e.getName()); out.getParentFile().mkdirs();
+                        try (OutputStream o = new FileOutputStream(out)) { copy(z, o, null, 0); }
+                    }
+                }
+                if (new File(ready, "index.html").isFile()) prefs.edit().putString("packReady", packId).apply();
+                zip.delete();
+            } catch (Exception e) { }
+            busy = false;
+        }).start();
+    }
+
+    /** New app version: downloaded quietly, then one "Install" button. */
+    void quietApk(String url, File apk) {
+        if (busy) return; busy = true;
+        new Thread(() -> {
+            try { apk.getParentFile().mkdirs(); download(url, apk, null, ""); busy = false; readyToInstall(apk); }
+            catch (Exception e) { busy = false; }
+        }).start();
+    }
+
+    void readyToInstall(File apk) {
+        act.runOnUiThread(() -> { if (act.isFinishing()) return;
+            new AlertDialog.Builder(act).setTitle("New Tangaza is ready")
+                .setMessage("The new version is downloaded. Tap Install — your designs stay.\n\nVersion nshya yamaze kuza. Kanda Install — ibishushanyo byawe biguma.")
+                .setPositiveButton("Install", (d, w) -> { pendingApk = apk; install(); }).setNegativeButton("Later", null).show(); });
     }
 
     void ask(String title, String msg, Runnable yes) {
@@ -294,7 +387,7 @@ final class Updater {
         long total = c.getContentLengthLong();
         File tmp = new File(to.getPath() + ".part");
         try (InputStream in = c.getInputStream(); OutputStream o = new FileOutputStream(tmp)) {
-            copy(in, o, (d) -> show(p, d, total, word), total);
+            copy(in, o, p == null ? null : (d) -> show(p, d, total, word), total);
         }
         if (to.exists()) to.delete();
         if (!tmp.renameTo(to)) throw new IOException("rename");
