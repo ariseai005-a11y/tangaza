@@ -61,6 +61,7 @@ public class MainActivity extends Activity {
 
     WebView web;
     WebViewAssetLoader assets;
+    Updater updater;
     ValueCallback<Uri[]> pickCallback;
     Uri cameraUri;
     boolean showingOffline = false;
@@ -68,8 +69,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        assets = new WebViewAssetLoader.Builder().setDomain(LOCAL).addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
         web = new WebView(this);
+        updater = new Updater(this, web);
+        assets = new WebViewAssetLoader.Builder().setDomain(LOCAL).addPathHandler("/assets/www/", updater.handler()).build();
         web.setBackgroundColor(Color.parseColor("#14101F"));
         setContentView(web);
 
@@ -109,7 +111,7 @@ public class MainActivity extends Activity {
 
         if (saved != null) web.restoreState(saved);
         else web.loadUrl(startUrl(getIntent()));
-        checkUpdate();
+        web.postDelayed(() -> updater.check(true), 7000);   // after the opening animation
     }
 
     String startUrl(Intent i) {
@@ -120,26 +122,6 @@ public class MainActivity extends Activity {
             return HOME + (q != null ? "?" + q : "") + (f != null ? "#" + f : "");
         }
         return HOME + "?source=android";
-    }
-
-    /** Once a day: is there a newer Tangaza app? (only asks; the person decides) */
-    void checkUpdate() {
-        new Thread(() -> {
-            try {
-                HttpURLConnection c = (HttpURLConnection) new URL(SITE + "app/version.json?t=" + System.currentTimeMillis()).openConnection();
-                c.setConnectTimeout(6000); c.setReadTimeout(6000);
-                InputStream in = c.getInputStream(); byte[] b = new byte[2048]; int n = in.read(b); in.close();
-                String j = new String(b, 0, Math.max(n, 0));
-                int k = j.indexOf("\"code\""), c1 = j.indexOf(':', k), c2 = c1; while (c2 + 1 < j.length() && " 0123456789".indexOf(j.charAt(c2 + 1)) >= 0) c2++;
-                int code = Integer.parseInt(j.substring(c1 + 1, c2 + 1).trim());
-                int mine = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
-                if (code > mine) runOnUiThread(() -> new AlertDialog.Builder(this)
-                        .setTitle("New Tangaza version")
-                        .setMessage("A newer Tangaza app is ready. Download it now?\nVersion nshya ya Tangaza irahari. Uyikure ubu?")
-                        .setPositiveButton("Download", (d, w) -> openOutside(SITE + "app/Tangaza.apk"))
-                        .setNegativeButton("Later", null).show());
-            } catch (Exception e) { }
-        }).start();
     }
 
     @Override
@@ -159,7 +141,7 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onResume() { super.onResume(); web.onResume(); }
+    protected void onResume() { super.onResume(); web.onResume(); if (updater != null) updater.resume(); }
 
     @Override
     protected void onPause() { web.onPause(); CookieManager.getInstance().flush(); super.onPause(); }
