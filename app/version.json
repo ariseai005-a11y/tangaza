@@ -3,9 +3,9 @@
  "name": "1.0.14",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "aca78016c540",
+ "pack": "fe564e3c138d",
  "packUrl": "app/pack.zip",
- "packMB": 1.49,
+ "packMB": 1.46,
  "packMinCode": 6,
- "notes": "Smoother opening, clear letters on every phone, Back and Next inside each step."
+ "notes": "Back and Next from 'Your product' to the end; the phone's own font again."
 }
