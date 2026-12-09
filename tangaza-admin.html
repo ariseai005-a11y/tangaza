@@ -158,7 +158,7 @@ VIEWS.overview = async () => {
   const since = new Date(Date.now() - S.range*864e5).toISOString(), since0 = new Date(Date.now() - 2*S.range*864e5).toISOString();
   let ev = [], page = 0; for (;;){ const {data, error} = await sb.from('events').select('*').gte('at', since0).order('at', {ascending:false}).range(page*1000, page*1000 + 999); if (error) throw error; ev = ev.concat(data || []); if (!data || data.length < 1000 || page > 30) break; page++; }
   const all = ev.filter(x => x.src !== 'test'), prev = all.filter(x => x.at < since), real = all.filter(x => x.at >= since), test = ev.filter(x => x.at >= since).length - real.length;
-  const [cust, pays, codes] = await Promise.all([rpc('admin_customers', {p_search:'', p_limit:1000}), sel('payments', {order:'at'}), sel('free_codes', {order:'created_at'})]);
+  const [cust, pays, codes] = await Promise.all([rpc('admin_customers', {p_search:'', p_limit:1000}).catch(() => []), sel('payments', {order:'at'}).catch(() => []), sel('free_codes', {order:'created_at'}).catch(() => [])]);   // these lists come with the money part of the setup
   const now = Date.now(), cnt = k => real.filter(x => x.kind === k).length, uniq = new Set(real.filter(x => x.kind === 'visit').map(x => x.visitor)).size;
   const pro = cust.filter(c => c.pro_until && Date.parse(c.pro_until) > now).length, newAcc = cust.filter(c => Date.parse(c.created_at) > Date.parse(since)).length;
   const paid = pays.filter(p => p.status === 'confirmed' && Date.parse(p.at) > Date.parse(since)), pend = pays.filter(p => p.status === 'pending');
