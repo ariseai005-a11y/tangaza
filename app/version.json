@@ -3,9 +3,9 @@
  "name": "1.0.18",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "4f89c1f34889",
+ "pack": "ad8b65e0b6bc",
  "packUrl": "app/pack.zip",
  "packMB": 1.46,
  "packMinCode": 6,
- "notes": "Poster bar on every step; the form works while a poster is open."
+ "notes": "Typing your details keeps the design's photos; the poster scrolls on phones."
 }

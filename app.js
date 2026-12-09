@@ -1592,6 +1592,13 @@ const BIGWORD = {clothes:['MEGA PROMO','NEW IN','HOT DEAL','NEW STYLE','TRENDING
   general:['MEGA PROMO','HOT DEAL','TOP PICK','BEST PRICE','NEW IN'], harvest:['FRESH HARVEST','FARM FRESH','JUST HARVESTED']};
 const bigWord = (k, si) => { const L = BIGWORD[k] || ['MEGA PROMO','HOT DEAL','TOP PICK','NEW IN']; return L[(si || 0) % L.length]; };
 const GOLD = '#D4AF37';
+function tzKeepPhotos(d, X){
+  if (!d || !X) return d; const o = {...d};
+  ['hero','before','after'].forEach(k => { if (!o[k] && X[k]) o[k] = X[k]; });
+  if (Array.isArray(d.items) && Array.isArray(X.items) && X.items.length)
+    o.items = d.items.map((it, i) => { const x = X.items[i % X.items.length]; return it && !it.img && !it.photo && x && (x.photo || x.img) ? {...it, photo:x.photo, img:x.img} : it; });
+  return o;
+}
 function buildScene(fk, styleIdx, sample){
   const F0 = FORMATS[fk], W = F0.w, H = F0.h, t0 = TEMPLATES[state.tpl];
   const example = sample || (t0.sample && isEmptyData(state.data[state.tpl]));
@@ -1599,7 +1606,8 @@ function buildScene(fk, styleIdx, sample){
   const t = STYLE_PAL[si] ? {...t0, ...STYLE_PAL[si], priceColor:undefined} : t0;
   const BK = STYLE_BTN[si] || ['pill','pill'];
   const VX = example ? exampleOf(t, si) : null;   // each design has its own example (real photo or AI art)
-  const d = example ? (VX ? VX.data : t.sample) : state.data[state.tpl];
+  /* the customer's own details, but every photo spot they did not fill keeps the design's own photo (typing a name must not remove the pictures) */
+  const d = example ? (VX ? VX.data : t.sample) : tzKeepPhotos(state.data[state.tpl], t0.sample ? ((VX && VX.data) || (exampleOf(t, si) || {}).data || t.sample) : null);
   const own = !sample;   // the seller's own details win when they exist
   const biz = (own && state.business) || (example ? (VX ? VX.biz : t.sampleBiz) : '') || 'Your business';
   const BIZ = biz.toUpperCase();
@@ -1621,8 +1629,8 @@ function buildScene(fk, styleIdx, sample){
   const P = (text,cx,cy,maxW,size,bg,fg,kind,sh) => { if (text){ const e = {type:'pill',text,cx,cy,maxW,size,bg,fg}; if (kind && kind !== 'pill') e.kind = kind; if (sh) e.sh = sh; if (kind === 'hard') e.rot = -2; els.push(e); } return size*1.55; };
   const I = (img,x,y,w,h,r,label,shape) => {
     if (w <= 2 || h <= 2) return;
-    if (typeof img === 'string') img = samplePhoto(img);
-    if (!img && example) return els.push({type:'image',img:null,x,y,w,h,r,label,shape,soft:true,c1:mix(t.accent,'#ffffff',0.6),c2:mix(t.color,'#ffffff',0.6)});
+    const url = typeof img === 'string'; if (url) img = samplePhoto(img);
+    if (!img && (example || url)) return els.push({type:'image',img:null,x,y,w,h,r,label,shape,soft:true,c1:mix(t.accent,'#ffffff',0.6),c2:mix(t.color,'#ffffff',0.6)});
     els.push({type:'image',img:img || null,x,y,w,h,r,label,shape});
   };
   const textW = (str, size, weight, fam, ls=0) => { mctx.font = font(size, weight, fam); return mctx.measureText(str).width + ls*str.length; };

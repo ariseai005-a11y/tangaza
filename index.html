@@ -164,7 +164,7 @@ label.check input{width:18px;height:18px}
 
 body.editing:not(.tzStOpen) #editBar{display:flex}
 body.editing #fmtChips{opacity:.45;pointer-events:none}#exitEdit{display:none!important}
-body.editing canvas#poster{touch-action:none;cursor:pointer}
+body.editing canvas#poster{cursor:pointer}body:not(.tzStOpen) canvas#poster{touch-action:pan-x pan-y pinch-zoom}   /* outside the editor a finger on the poster scrolls the page */
 .tzTapOnce{outline:3px solid #FFB703!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(255,183,3,.25)!important}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 24px}
 #printArea{display:none}
@@ -1388,6 +1388,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=c9e63688ad';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=c9e63688ad&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=b10d47c808';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=b10d47c808&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
