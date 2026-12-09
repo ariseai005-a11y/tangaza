@@ -990,6 +990,13 @@ body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wi
 [data-theme=dark] #projModal .proj-card{background:#18241F;border-color:#2C4038}[data-theme=dark] #projModal .proj-name{background:transparent;color:#E6EFE9}
 [data-theme=dark] #projModal .proj-act button{background:#22332B;color:#E6EFE9}[data-theme=dark] #projModal .proj-act .del{color:#FCA5A5}
 [data-theme=dark] #projModal .proj-act button:first-child{background:#16A877;color:#04140D}
+
+/* My projects: Trash and Delete all */
+#projModal .del-all{color:#B42318!important}
+#projModal .proj-card.trashed{opacity:.92}#projModal .proj-card.trashed .proj-th{filter:grayscale(.6)}
+#projModal .proj-card.trashed b.proj-name{display:block;font-size:13px;padding:3px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#projModal .proj-card.trashed .proj-act button:first-child{background:var(--brand);color:#fff}
+[data-theme=dark] #projModal .del-all{color:#FCA5A5!important}
 </style>
 <style id="pageSize"></style>
 </head>
@@ -1308,6 +1315,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=376889369c';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=376889369c&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=a79e35a8dd';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=a79e35a8dd&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>

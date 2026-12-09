@@ -3,9 +3,9 @@
  "name": "1.0.6",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "2e62478a6c0f",
+ "pack": "8c47f589dc4f",
  "packUrl": "app/pack.zip",
  "packMB": 1.45,
  "packMinCode": 6,
- "notes": "Admin button for owners; small fixes."
+ "notes": "Trash in My projects (15 days) and Delete all."
 }
