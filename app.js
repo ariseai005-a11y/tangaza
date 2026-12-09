@@ -1255,7 +1255,7 @@ const hex = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#000000';
 /* ---------- Example photos (free Pexels photos, loaded from the internet) ---------- */
 const photoCache = {};
 let refreshTimer = null;
-function scheduleRefresh(){ clearTimeout(refreshTimer); refreshTimer = setTimeout(() => { if (!edit.on){ renderDesigns(); render(); } }, 260); }
+function scheduleRefresh(){ clearTimeout(refreshTimer); refreshTimer = setTimeout(() => { if (!edit.on){ renderDesigns(); render(); } else if (!studioOpen()){ try { tzSyncForm(); } catch(e){} render(); } }, 260); }
 function badAI(img, url){   // when the free AI is busy it sends a 'please wait' picture of another size: do not use it
   if (!/pollinations\.ai/.test(url)) return false;
   const w = +(url.match(/[?&]width=(\d+)/) || [])[1], h = +(url.match(/[?&]height=(\d+)/) || [])[1];
@@ -4223,6 +4223,8 @@ function fitCanvas(){
 }
 function setZoom(z){ edit.zoom = Math.max(0.5, Math.min(4, z)); fitCanvas(); render(); }
 function openStudio(){
+  document.documentElement.classList.toggle('tzWizEdit', document.body.classList.contains('tzWiz') && isPhone() && edit.mode !== 'photo');
+  try { tzSyncForm(); } catch(e){}
   const c = $('poster');
   if (!canvasHome) canvasHome = {parent:c.parentNode, next:c.nextSibling};
   $('stCanvas').appendChild(c); $('studio').hidden = false; document.documentElement.style.overflow = 'hidden';
@@ -4235,15 +4237,35 @@ function openStudio(){
   if (!learned && !edit.hinted){ edit.hinted = true; setTimeout(() => flash(isPhone() ? 'Tap anything on the poster to change it. Two fingers: zoom. 🎓 = lessons.' : 'New here? Tap 🎓 Learn — short lessons show you how to change everything, even inside the pictures.'), 600); }
 }
 function closeStudio(){
+  document.documentElement.classList.remove('tzWizEdit');
   const c = $('poster'); edit.sel = null; edit.tool = null; coachEnd();
   canvasHome.parent.insertBefore(c, canvasHome.next); c.style.width = ''; c.style.height = '';
   $('studio').hidden = true; document.documentElement.style.overflow = '';
   $('editBtn').textContent = '✏️ Continue editing'; render();
 }
 window.addEventListener('resize', fitCanvas);
+const TZ_BASE = new WeakMap();
+function tzBaseKeep(){ if (!edit.scene) return; edit.baseN = edit.scene.els.length; edit.baseTpl = state.tpl; edit.scene.els.forEach((e, i) => TZ_BASE.set(e, {i, text:e.text, img:e.img, items:JSON.stringify(e.items || null)})); }
+function tzSyncNote(on){ const f = document.getElementById('tplForm'); if (!f) return; let n = document.getElementById('tzSyncNote');
+  if (!on){ if (n) n.remove(); return; } if (n) return;
+  n = document.createElement('div'); n.id = 'tzSyncNote'; n.className = 'hint'; n.style.cssText = 'background:#FFF4D6;border-radius:12px;padding:10px 12px;margin:0 0 12px;color:#5A4500';
+  n.textContent = (typeof trText === 'function' ? trText : x => x)('You changed your poster in the editor, so it keeps your changes. To change its words, tap the words on the poster in the editor.');
+  f.prepend(n); }
+function tzSyncForm(){
+  if (!edit.on || !edit.scene || edit.mode === 'photo' || edit.baseTpl !== state.tpl) return;
+  let fresh; try { fresh = buildScene(state.format); } catch(e){ return; }
+  if (!(edit.hist && edit.hist.length)){ edit.scene = fresh; edit.sel = null; tzBaseKeep(); tzSyncNote(false); return; }   // nothing changed in the editor yet: the poster simply follows the form
+  if (fresh.els.length !== edit.baseN){ tzSyncNote(true); return; }   // the parts changed too much to match them safely: keep the customer's own edits
+  for (const e of edit.scene.els){ const b = TZ_BASE.get(e); if (!b) continue; const f = fresh.els[b.i]; if (!f || f.type !== e.type) continue;
+    if (e.text === b.text && f.text !== undefined && f.text !== b.text){ e.text = f.text; b.text = f.text; }
+    if (e.img === b.img && f.img !== b.img && f.img){ e.img = f.img; b.img = f.img; }
+    if (f.items && JSON.stringify(e.items || null) === b.items){ e.items = f.items; b.items = JSON.stringify(f.items); } }
+}
+window.tzEditScene = () => edit.scene; window.tzState = () => state;
 function enterEdit(){
   if (!edit.on){
     edit.scene = buildScene(state.format); edit.on = true; edit.sel = null; edit.tool = null; edit.hist = []; edit.redo = []; edit.zoom = 1;
+    tzBaseKeep();
     markStart(); $('tapHint').hidden = true; $('exitEdit').hidden = false; document.body.classList.add('editing'); $('msg').textContent = '';
   }
   openStudio();
@@ -7974,6 +7996,7 @@ document.addEventListener('click', e => {
   else if (b.id === 'stBack') closeStudio();
   else if (b.id === 'stDownload') $('dlBtn').click();
   else if (b.id === 'stShare') $('shareBtn').click();
+  else if (b.id === 'stNext'){ const f = window.__tzEditFrom; closeStudio(); tzSyncForm(); if (window.tzWizGo) window.tzWizGo(f == null || f < 2 ? 2 : f, true); }
   else if (b.dataset.tool) toolClick(b.dataset.tool);
   else if (b.dataset.act) actClick(b.dataset.act);
   else if (b.dataset.swatch && edit.sel){ snapshot(); edit.sel[b.dataset.target] = b.dataset.swatch; renderPanel(); render(); }
@@ -10154,7 +10177,7 @@ setLang(LANG);
     if (!bar){ bar = document.createElement('div'); bar.id = 'tzWizBar'; document.body.appendChild(bar);
       bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
         if (b.dataset.w === 'back' && step > 0){ step--; paint(true); }
-        else if (b.dataset.w === 'next'){ if (step < N - 1){ step++; paint(true); } else { try { track('wizard_edit'); } catch(err){} enterEdit(); } } }); }
+        else if (b.dataset.w === 'next'){ if (step < N - 1){ step++; paint(true); } else { try { track('wizard_edit'); } catch(err){} window.__tzEditFrom = step; enterEdit(); } } }); }
     bar.innerHTML = `<button type="button" class="wb-back" data-w="back" ${step ? '' : 'disabled'}>← ${T('Back')}</button>
       <button type="button" class="wb-next" data-w="next">${step < N - 1 ? T('Next') + ' →' : '✏️ ' + T('Edit my poster')}</button>`;
     /* the buttons go at the end of this step's card, the progress at its top */
@@ -10244,13 +10267,9 @@ setLang(LANG);
       if (e.target.closest('#tzPrev .pv-next')){ tzPrevClose(); tzSideClose(); try { track('wizard_next', 'design'); } catch(err){} window.tzWizGo(2, true); return; }
       if (e.target.closest('#tzPrev .pv-use')){ tzPrevClose(); tzSideClose(); try { track('wizard_edit', 'design'); } catch(err){} enterEdit(); return; }   // straight into the editor, like Photo Studio
       const d = e.target.closest('#designs .design'); if (!d || !wiz()) return;
-      setTimeout(() => {   // show the chosen design big, so the customer sees what they picked
-        const src = document.getElementById('poster'); if (!src) return; tzPrevClose();
-        const name = (d.textContent || '').replace(/PRO|NEW/g, '').trim();
-        document.body.insertAdjacentHTML('beforeend', `<div id="tzPrev"><div class="pv-n">${name}</div><canvas></canvas><div class="pv-b"><button type="button" class="pv-other">${T('Choose another')}</button><button type="button" class="pv-use pv-next">${T('Next')} →</button></div></div>`);
-        const draw = () => { const c = document.querySelector('#tzPrev canvas'); if (!c) return; const k = Math.min(1, 900/Math.max(src.width, src.height)); c.width = Math.round(src.width*k); c.height = Math.round(src.height*k); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); };
-        draw(); setTimeout(draw, 700); setTimeout(draw, 1800);   // again when its photos arrive
-      }, 120);
+      if (edit.on) exitEdit();   // a new design starts fresh, so the tap below can choose it
+      tzPrevClose(); tzSideClose();
+      setTimeout(() => { try { track('wizard_edit', 'design'); } catch(err){} window.__tzEditFrom = window.__tzWizStep; enterEdit(); }, 120);
     }, true);
   } }
 

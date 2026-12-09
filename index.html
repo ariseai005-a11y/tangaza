@@ -822,7 +822,8 @@ body{background:transparent!important}html{background:var(--bg)}
 }
 
 /* v59 phone: the poster maker is a short wizard — one step per screen, with Back / Next at the bottom */
-#tzWizBar{display:none}
+#tzWizBar{display:none}#stNext{display:none}
+@media(max-width:760px){html.tzWizEdit #stNext{display:inline-flex;align-items:center;font-weight:800;padding-left:16px;padding-right:16px}html.tzWizEdit #stShare{display:none}}
 @media(max-width:760px){
 body.tzWiz main>div:not(.previewCol)>section:not(.wizOn),body.tzWiz main>.previewCol:not(.wizOn),body.tzWiz main .postsec:not(.wizOn){display:none!important}
 body.tzWiz #seePoster{display:none!important}
@@ -1329,6 +1330,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
     <button class="st-btn light acctChip st-hide-m" data-acshow="1">👤 <span>Log in</span></button>
     <button class="st-btn learnBtn" data-drawer="learn" title="Short lessons: how to change everything">🎓<span>Learn</span></button>
     <button class="st-btn light" id="stDownload" title="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12 M7 10l5 5 5-5 M5 21h14"/></svg><span class="st-hide-m">Download</span></button>
+    <button class="st-btn green" id="stNext" type="button">Next →</button>
     <button class="st-btn green" id="stShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7 M16 6l-4-4-4 4 M12 2v13"/></svg><span>Share</span></button>
   </div>
   <div class="st-body">
@@ -1380,6 +1382,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=3210109dba';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=3210109dba&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=91fb94f5e6';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=91fb94f5e6&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
