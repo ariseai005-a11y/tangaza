@@ -23,6 +23,11 @@
 [data-theme=dark] #tzInst li i{background:#0E1714}[data-theme=dark] #tzInst .ti-top span,[data-theme=dark] #tzInst li small{color:#A9BDB3}
 [data-theme=dark] #tzInst .ti-x,[data-theme=dark] #tzInst .ti-ok{background:#22332B;color:#E6EFE9}[data-theme=dark] #tzInst .ti-go{background:#16A877;color:#04140D}
 </style>
+<script>/* v65: commemoration of the Genocide against the Tutsi (Kwibuka). Every year: 7–13 April (week of mourning) the app is calm and grey;
+   7 April – 4 July no celebration (no opening animation, no festive effects). No extra text. Test: ?calm=week, ?calm=period, ?calm=off */
+(function(){try{var d=new Date(),m=d.getMonth()+1,n=d.getDate(),q=(location.search.match(/[?&]calm=(\w+)/)||[])[1];
+var period=q?q!=='off':((m===4&&n>=7)||m===5||m===6||(m===7&&n<=4)),week=q?q==='week':(m===4&&n>=7&&n<=13);
+if(period){var h=document.documentElement;h.classList.add('tzCalm');if(week)h.classList.add('tzCalmWeek');try{sessionStorage.setItem('tzSplash','1')}catch(e){}}}catch(e){}})();</script>
 <script>(function(){try{if(Math.min(screen.width||9999,screen.height||9999)>760||sessionStorage.getItem('tzSplash'))return;var v=1+Math.floor(Math.random()*5),l=+localStorage.getItem('tzSplashV');if(v===l)v=v%5+1;window.__tzV=v;var d=document.documentElement;d.className+=' tzBoot';d.setAttribute('data-sv',v);var P={1:'cake fashion food juice phones shoes',2:'cake donuts dress fashion food juice phones shoes',3:'donuts dress juice shoes',4:'cake fashion food',5:'cake donuts dress fashion food juice phones shoes'}[v].split(' ');for(var k=0;k<P.length;k++){var im=new Image();im.decoding='async';im.src='splash/'+P[k]+'.webp';}}catch(e){}})();</script>
 <script>/* inside the Tangaza Android app: the app saves, shares and prints for the page */
 (function(){var A=window.TangazaAndroid;if(!A)return;window.TZ_APP=true;try{document.documentElement.classList.add('tzApp');}catch(e){}
@@ -1079,10 +1084,10 @@ body.tzWiz main>div>section.wizOn,body.tzWiz main>.previewCol.wizOn{animation:wi
 <style>
 /* v63: the app dresses up for the holidays (no boxes) */
 .tzLogoWrap{position:relative;display:inline-flex;flex:0 0 auto}
-.tzHat{position:absolute;left:-9px;top:-17px;width:34px;transform:rotate(-18deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));animation:tzHatW 3.2s ease-in-out infinite;transform-origin:70% 90%}
-.tzHol-newyear .tzHat{left:-4px;top:-22px;width:24px;transform:rotate(-14deg)}
+.tzHat{position:absolute;right:-13px;top:-15px;width:32px;transform:rotate(16deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));animation:tzHatW 3.2s ease-in-out infinite;transform-origin:30% 90%}
+.tzHol-newyear .tzHat{right:-6px;top:-20px;width:22px;transform:rotate(14deg)}
 .tzHat svg{display:block;width:100%;height:auto}
-@keyframes tzHatW{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(-10deg)}}
+@keyframes tzHatW{0%,100%{transform:rotate(16deg)}50%{transform:rotate(9deg)}}
 header h1{position:relative}
 .tzGreet{position:absolute;left:1px;top:100%;margin-top:-2px;font:italic 700 12px/1 Georgia,serif;letter-spacing:.2px;color:#FFD400;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35);pointer-events:none}
 .tzLights{position:absolute;left:0;right:0;bottom:-9px;height:16px;display:flex;justify-content:space-around;align-items:flex-start;pointer-events:none;z-index:2;
@@ -1091,17 +1096,62 @@ header h1{position:relative}
 .tzLights i:nth-child(even){margin-top:6px}
 @keyframes tzTw{from{opacity:1}to{opacity:.35}}
 .st-top{position:relative}.st-top .tzLights{bottom:-10px;z-index:3}
-.tzWalker{position:absolute;left:0;bottom:2px;width:30px;height:35px;pointer-events:none;z-index:3;animation:tzWalk 46s linear infinite;animation-delay:6s;transform:translateX(-60px)}
-.tzWalker svg{width:100%;height:100%;overflow:visible}
-.tzWalker .l1,.tzWalker .l2,.tzWalker .a1,.tzWalker .a2{transform-box:view-box;transform-origin:18px 31px;animation:tzLeg .5s ease-in-out infinite alternate}
-.tzWalker .l2{animation-direction:alternate-reverse}.tzWalker .a1,.tzWalker .a2{transform-origin:18px 21px;animation-duration:.5s}.tzWalker .a2{animation-direction:alternate-reverse}
+body.tzHolOn header{padding-bottom:46px!important}
+.tzMeet{position:absolute;left:0;right:0;bottom:7px;height:36px;pointer-events:none;z-index:3;opacity:0;transition:opacity .4s}
+.tzMeet.on{opacity:1}
+.tzMan{position:absolute;left:0;bottom:0;width:30px;height:35px;will-change:transform}
+.tzMan.k{width:22px;height:26px}
+.tzMan svg{width:100%;height:100%;overflow:visible;transition:transform .3s}
+.tzMan .l1,.tzMan .l2,.tzMan .a1,.tzMan .a2{transform-box:view-box;transform-origin:18px 31px}
+.tzMan .a1,.tzMan .a2{transform-origin:18px 21px}
+.tzMan.walk .l1,.tzMan.walk .a2{animation:tzLeg .5s ease-in-out infinite alternate}
+.tzMan.walk .l2,.tzMan.walk .a1{animation:tzLeg .5s ease-in-out infinite alternate-reverse}
+.tzMan.wave .a1{animation:tzWave .45s ease-in-out infinite alternate}
 @keyframes tzLeg{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
-@keyframes tzWalk{0%{transform:translateX(-60px)}30%{transform:translateX(calc(100vw + 20px))}100%{transform:translateX(calc(100vw + 20px))}}
-@media(prefers-reduced-motion:reduce){.tzHat,.tzLights i,.tzWalker,.tzWalker *{animation:none!important}.tzWalker{display:none}}
+@keyframes tzWave{from{transform:rotate(-70deg)}to{transform:rotate(-120deg)}}
+.tzPop{position:absolute;bottom:30px;left:50%;font-size:18px;opacity:0;transform:translateY(8px) scale(.5);transition:opacity .4s,transform .5s cubic-bezier(.2,1.6,.4,1)}
+.tzPop.show{opacity:1;transform:translateY(0) scale(1)}
+.tzPop.h{bottom:40px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.tzHat,.tzLights i{animation:none!important}.tzMeet{display:none}}
 .tzFall{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
 .tzFall i{position:absolute;top:-8vh;font-style:normal;will-change:transform,opacity;animation:tzFallK linear both}
 @keyframes tzFallK{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translate3d(var(--dx),116vh,0) rotate(var(--r));opacity:0}}
 @media(prefers-reduced-motion:reduce){.tzFall{display:none}}
+</style>
+<style>
+/* v65: Kwibuka — calm, no celebration */
+html.tzCalm header .logo{animation:none!important}
+html.tzCalm .tzFall,html.tzCalm .tzMeet,html.tzCalm .tzLights,html.tzCalm .tzHat,html.tzCalm .tzGreet{display:none!important}
+html.tzCalmWeek header{background:#33363C!important;--brand:#33363C}
+html.tzCalmWeek .tzHero,html.tzCalmWeek .psBar{filter:grayscale(1) brightness(.92)}
+html.tzCalmWeek .tzHero *,html.tzCalmWeek .psBar *,html.tzCalmWeek #tplChips *{animation:none!important}
+html.tzCalmWeek{--brand2:#9AA0A8}
+</style>
+<style>
+body.tzStOpen header{z-index:0!important}
+/* v65: File menu */
+#tzFile{position:fixed;inset:0;z-index:2147482000}#tzFile[hidden]{display:none}
+#tzFile .tf-dim{position:absolute;inset:0;background:rgba(10,14,12,.5)}
+#tzFile .tf-card{position:absolute;right:16px;top:64px;width:min(420px,calc(100% - 24px));max-height:calc(100% - 84px);overflow:auto;background:var(--card,#fff);color:var(--ink,#17211C);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.3);padding:14px 16px 18px}
+@media(max-width:760px){#tzFile .tf-card{left:0;right:0;top:auto;bottom:0;width:auto;border-radius:20px 20px 0 0;max-height:88%;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+#tzFile .tf-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#tzFile .tf-head b{font-size:18px}
+#tzFile .tf-x{width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.06);color:inherit;font-size:15px;cursor:pointer}
+#tzFile h4{margin:16px 0 6px;font-size:16px}
+#tzFile .tf-lbl{display:block;font-size:12px;font-weight:700;color:var(--muted,#667);margin:10px 0 6px}
+#tzFile .tf-name{width:100%;box-sizing:border-box;border:1.5px solid var(--line,#dde);border-radius:12px;padding:10px 12px;font:inherit;background:transparent;color:inherit}
+#tzFile .tf-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}#tzFile .tf-row.two{grid-template-columns:1fr 1fr}
+#tzFile .tf-row button{display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid var(--line,#dde);background:transparent;color:inherit;border-radius:12px;padding:9px 4px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+#tzFile .tf-row.two button{flex-direction:row;justify-content:center;font-size:14px;padding:11px}
+#tzFile .tf-chips{display:grid;gap:7px}#tzFile .tf-chips.c4{grid-template-columns:repeat(4,1fr)}#tzFile .tf-chips.c3{grid-template-columns:repeat(3,1fr)}#tzFile .tf-chips button{min-width:0}#tzFile .tf-chips small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tzFile .tf-chips button{text-align:left;border:1.5px solid var(--line,#dde);background:transparent;color:inherit;border-radius:12px;padding:9px 10px;font:inherit;cursor:pointer}
+#tzFile .tf-chips button.on{border-color:var(--brand,#0B6E4F);box-shadow:0 0 0 2px var(--brand,#0B6E4F) inset}
+#tzFile .tf-chips b{display:block;font-size:14px}#tzFile .tf-chips small{display:block;font-size:11px;color:var(--muted,#667);margin-top:2px}
+#tzFile .tf-pro{font-style:normal;font-size:10px;background:#FFD400;color:#3A2E00;border-radius:6px;padding:1px 5px;margin-left:2px}
+#tzFile .tf-free{font-style:normal;font-size:10px;background:#D9F5E6;color:#0B5A3C;border-radius:6px;padding:1px 5px;margin-left:2px}
+#tzFile .tf-note{font-size:12px;color:var(--muted,#667);margin:8px 0 0}
+#tzFile .tf-go{width:100%;margin-top:14px;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:16px;background:var(--brand,#0B6E4F);color:#fff;cursor:pointer}
+#tzFile .tf-go:disabled{opacity:.6}
+@media(max-width:760px){#stDownload{display:none}}
 </style>
 </head>
 <body>
@@ -1369,6 +1419,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
     <button class="st-ic" data-tool="undo" id="stUndo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5 M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
     <button class="st-ic" data-tool="redo" id="stRedo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5 M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
     <button class="st-btn aiTopBtn" data-drawer="aimake" title="Write what you want — the free AI makes it">✨<span class="lgT">AI creator</span><span class="smT">AI</span></button>
+    <button class="st-btn light" id="stFile" type="button" title="File: save, copy, download in any format">📄<span>File</span></button>
     <button class="st-btn light projTop" data-projshow="1" title="My projects — saved by themselves">📁<span class="st-hide-m">Projects</span><span class="projState st-hide-m"></span></button>
     <button class="st-btn light acctChip st-hide-m" data-acshow="1">👤 <span>Log in</span></button>
     <button class="st-btn learnBtn" data-drawer="learn" title="Short lessons: how to change everything">🎓<span>Learn</span></button>
@@ -1425,6 +1476,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=c1dafd73d9';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=c1dafd73d9&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=0efcea140b';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=0efcea140b&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
