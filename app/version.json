@@ -3,9 +3,9 @@
  "name": "1.0.18",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "6540503be6f9",
+ "pack": "52c677d7f310",
  "packUrl": "app/pack.zip",
- "packMB": 1.46,
+ "packMB": 1.47,
  "packMinCode": 6,
- "notes": "The app dresses up for Christmas and New Year."
+ "notes": "Size buttons work on an open poster."
 }
