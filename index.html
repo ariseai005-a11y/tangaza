@@ -845,6 +845,21 @@ body.tzWiz section.tzFold.wizOn h2::after{content:'Optional  ▾';margin-left:au
 body.tzWiz section.tzFold.wizOn.open h2::after{content:'▴'}body.tzWiz .postsec h2 span{display:none}
 body.tzWiz section.tzFold:not(.open) #commonForm{display:none}
 body.tzWiz section.tzFold.open h2{margin-bottom:14px!important}
+
+/* v62: holiday greeting and falling decorations */
+.tzHol{position:relative;display:flex;align-items:center;gap:12px;margin:12px auto 0;max-width:1100px;width:calc(100% - 24px);padding:14px 44px 14px 14px;border-radius:18px;color:#fff;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.tzHol.xmas{background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.18) 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(135deg,#B0101C,#7A0A12 60%,#0B4F37)}
+.tzHol.newyear{background:radial-gradient(circle at 30% 30%,rgba(255,215,0,.35) 0 1.5px,transparent 2.5px) 0 0/28px 28px,linear-gradient(135deg,#14143A,#2B1B5A 55%,#6B4A00)}
+.tzHol .th-art{display:flex;flex:0 0 auto;font-size:30px;line-height:1}.tzHol .th-art span{display:inline-block;animation:thBob 2.4s ease-in-out infinite}.tzHol .th-art span:nth-child(2){animation-delay:.3s;margin:0 -4px}.tzHol .th-art span:nth-child(3){animation-delay:.6s}
+@keyframes thBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-6deg)}}
+.tzHol .th-txt{flex:1;min-width:0}.tzHol .th-txt b{display:block;font-size:19px;font-weight:800;letter-spacing:.2px}.tzHol .th-txt span{display:block;font-size:13px;opacity:.92;margin-top:2px;line-height:1.35}
+.tzHol .th-go{flex:0 0 auto;border:0;border-radius:14px;padding:12px 16px;font:inherit;font-weight:800;font-size:14px;background:#FFD400;color:#1B1200;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tzHol .th-x{position:absolute;top:8px;right:8px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:14px;cursor:pointer}
+@media(max-width:620px){.tzHol{flex-wrap:wrap}.tzHol .th-art{font-size:26px}.tzHol .th-txt{flex:1 1 60%}.tzHol .th-go{flex:1 1 100%}}
+.tzFall{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.tzFall i{position:absolute;top:-8vh;font-style:normal;will-change:transform,opacity;animation:tzFallK linear both}
+@keyframes tzFallK{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translate3d(var(--dx),116vh,0) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){.tzHol .th-art span{animation:none}.tzFall{display:none}}
 #tzWizTop{display:none}
 body.tzWiz #tzWizTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;font:700 14px Inter,system-ui,sans-serif;color:var(--muted)}
 #tzWizTop .wb-dots{display:flex;gap:6px}#tzWizTop .wb-dots i{width:9px;height:9px;border-radius:50%;background:#d9dce1}#tzWizTop .wb-dots i.on{background:var(--brand);width:24px;border-radius:5px}#tzWizTop .wb-dots i.done{background:var(--brandLight,var(--brand));opacity:.55}
@@ -1396,6 +1411,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=9fee7c1a62';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=9fee7c1a62&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=4dfb56d741';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=4dfb56d741&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
