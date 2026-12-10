@@ -3,10 +3,10 @@
  "name": "1.0.18",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "623e899dff67",
+ "pack": "b5fca236ed06",
  "packUrl": "app/pack.zip",
  "packMB": 1.47,
  "packMinCode": 6,
- "build": "tangaza-2026-12-10h",
- "notes": "Fix: the editor showed an empty page. Computers keep their old layout."
+ "build": "tangaza-2026-12-10i",
+ "notes": "Tangaza logo in every room; tap it to go home."
 }

@@ -1166,6 +1166,24 @@ body:not(.tzWiz) #tzWizTop,body:not(.tzWiz) #tzWizBar{display:none!important}
   #stDownload{display:inline-flex}
 }
 </style>
+<style>
+/* v68: the same logo everywhere; tap = home */
+.tzHomeBtn{cursor:pointer}
+.st-logo{position:relative;background:transparent!important;width:32px!important;height:32px!important;overflow:visible}
+.st-logo .stLogoSvg{width:32px;height:32px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
+.st-logo .tzHat{right:-11px;top:-12px;width:26px}
+.tzGreet2{font:italic 700 13px/1 Georgia,serif;color:#FFD400;margin-left:4px}
+html.tzCalm .tzGreet2{display:none}
+@media(max-width:760px){ .st-title{display:flex!important;flex:0 0 auto;gap:0} .st-title > span:not(.st-logo){display:none}
+  .st-top{gap:3px!important;padding-left:6px!important;padding-right:6px!important} .st-top .st-ic{width:34px!important;min-width:34px!important;padding:0!important} .st-top > .st-btn{min-width:36px!important;padding-left:8px!important;padding-right:8px!important} .st-top #stNext{padding-left:11px!important;padding-right:11px!important} .st-logo,.st-logo .stLogoSvg{width:30px!important;height:30px!important} }
+.tzBurst{position:fixed;z-index:2147482500;pointer-events:none;font-style:normal;font-size:20px;transform:translate(-50%,-50%);animation:tzBurstK 1.2s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes tzBurstK{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.1) rotate(200deg)}}
+.tzLights i{filter:hue-rotate(var(--tzLightHue,0deg));transition:filter .6s}
+.tzHat.bounce{animation:tzHatB .7s cubic-bezier(.2,1.6,.4,1)!important}
+@keyframes tzHatB{0%{transform:rotate(16deg) translateY(0)}40%{transform:rotate(-8deg) translateY(-10px)}100%{transform:rotate(16deg) translateY(0)}}
+.tzMeetPop{bottom:20px!important}.tzMeetPop.h{bottom:30px!important}
+@media(prefers-reduced-motion:reduce){.tzBurst{display:none}}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1491,6 +1509,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=5df1a07d64';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=5df1a07d64&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=d51ddb1c63';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=d51ddb1c63&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>

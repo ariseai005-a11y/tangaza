@@ -9485,7 +9485,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-10h';
+const TZ_BUILD = 'tangaza-2026-12-10i';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -10420,6 +10420,9 @@ setLang(LANG);
       }
       const g = document.querySelector('header .tzGreet'), gt = X ? T('Merry Christmas!') : T('Happy New Year') + ' ' + tzNewYear() + '!'; if (g && g.textContent !== gt) g.textContent = gt;
       document.querySelectorAll('header .tzLights, .st-top .tzLights').forEach(L => { const n = Math.max(8, Math.round(L.offsetWidth / 34)); if (L.childElementCount !== n) L.innerHTML = lights(n); });
+      const sl = document.querySelector('.st-title .st-logo'); if (sl && !sl.querySelector('.tzHat')){ const h2 = document.createElement('span'); h2.className = 'tzHat'; h2.innerHTML = HAT; sl.appendChild(h2); }
+      const stt = document.querySelector('.st-title'); if (stt && !stt.querySelector('.tzGreet2')){ const g2 = document.createElement('span'); g2.className = 'tzGreet2 st-hide-m'; const ref = stt.querySelector('#stSize'); ref ? stt.insertBefore(g2, ref) : stt.appendChild(g2); }
+      const g2 = document.querySelector('.st-title .tzGreet2'); if (g2 && g2.textContent !== gt) g2.textContent = gt;
       const st = document.querySelector('.st-top'); if (st && !st.querySelector('.tzLights')){ const L = document.createElement('div'); L.className = 'tzLights'; L.setAttribute('aria-hidden', 'true'); st.appendChild(L); L.innerHTML = lights(Math.max(8, Math.round((st.offsetWidth || 360) / 34))); }
     };
     dress(); addEventListener('resize', () => dress()); new MutationObserver(dress).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
@@ -10437,6 +10440,39 @@ setLang(LANG);
       box.innerHTML = h; document.body.appendChild(box); setTimeout(() => box.remove(), 9000);
     });
   }
+}
+
+/* ==== v68: one Tangaza logo in every room (home and editor, every screen). Tapping it goes home, with a small celebration
+   that also changes the decoration (lights change colour, the hat bounces). Calm during the commemoration. ==== */
+{ const calm = () => document.documentElement.classList.contains('tzCalm');
+  const put = () => { const src = document.querySelector('header .logo'), t = document.querySelector('.st-title .st-logo');
+    if (src && t && !t.querySelector('.stLogoSvg')){ [...t.childNodes].forEach(n => { if (!(n.classList && n.classList.contains('tzHat'))) n.remove(); }); const c = src.cloneNode(true); c.classList.remove('logo'); c.classList.add('stLogoSvg'); t.prepend(c); t.setAttribute('role', 'button'); t.setAttribute('aria-label', 'Tangaza home'); }
+    const ti = document.querySelector('.st-title'); if (ti) ti.classList.add('tzHomeBtn');
+    document.querySelectorAll('header .logo, header h1, header .tzLogoWrap').forEach(x => x.classList.add('tzHomeBtn')); };
+  put(); setTimeout(put, 1500);
+  let hue = 0;
+  const fx = from => {
+    if (calm()) return;
+    const se = (typeof tzSeason === 'function' && tzSeason()) || '', set = se === 'xmas' ? ['❄️','⭐','🎁','🎄','🔔'] : se === 'newyear' ? ['🎆','✨','🎉','🎊','🥂'] : ['✨','📣','🎨','⭐','💛'];
+    const r = from ? from.getBoundingClientRect() : {left:30, top:20, width:40, height:40}, cx = r.left + r.width/2, cy = r.top + r.height/2;
+    for (let i = 0; i < 12; i++){ const e = document.createElement('i'); e.className = 'tzBurst'; e.textContent = set[i % set.length];
+      const a = (i / 12) * Math.PI * 2 + Math.random()*.4, d = 70 + Math.random()*60;
+      e.style.left = cx + 'px'; e.style.top = cy + 'px'; e.style.setProperty('--x', Math.cos(a)*d + 'px'); e.style.setProperty('--y', Math.sin(a)*d + 40 + 'px');
+      document.body.appendChild(e); setTimeout(() => e.remove(), 1300); }
+    hue = (hue + 72) % 360; document.documentElement.style.setProperty('--tzLightHue', hue + 'deg');   // the lights change colour
+    document.querySelectorAll('.tzHat').forEach(h => { h.classList.remove('bounce'); void h.offsetWidth; h.classList.add('bounce'); });
+    document.querySelectorAll('.tzMan').forEach(m => { m.classList.add('wave'); setTimeout(() => m.classList.remove('wave'), 1600); });
+  };
+  window.tzGoHome = from => {
+    try { if (studioOpen()) closeStudio(); } catch(e){}
+    ['projModal', 'tzFile', 'psGallery'].forEach(id => { const m = document.getElementById(id); if (m && !m.hidden) m.hidden = true; });
+    try { tzPrevClose(); tzSideClose(); } catch(e){}
+    try { if (window.tzWizGo && matchMedia('(max-width:760px)').matches) window.tzWizGo(0); } catch(e){}
+    window.scrollTo({top:0, behavior:'smooth'}); fx(from);
+  };
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.tzHomeBtn'); if (!b) return;
+    if (b.classList.contains('st-title') && !e.target.closest('.st-logo, span')) return;
+    e.preventDefault(); e.stopPropagation(); window.tzGoHome(b.querySelector('svg') || b); }, true);
 }
 
 /* ==== v59: on phones the poster maker shows one step per screen ==== */
