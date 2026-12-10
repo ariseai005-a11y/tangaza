@@ -10216,21 +10216,31 @@ setLang(LANG);
 { const se = tzSeason();
   if (se){
     const T = x => { try { return trText(x); } catch(e){ return x; } }, X = se === 'xmas';
-    const card = document.createElement('div'); card.id = 'tzHoliday'; card.className = 'tzHol ' + se;
-    const paintCard = () => { card.innerHTML = `<div class="th-art" aria-hidden="true">${X ? '<span>🎄</span><span>🎅</span><span>🎁</span>' : '<span>🎆</span><span>🥂</span><span>🎉</span>'}</div>
-      <div class="th-txt"><b>${X ? T('Merry Christmas!') : T('Happy New Year') + ' ' + tzNewYear() + '!'}</b><span>${X ? 'Noheli nziza! · ' + T('Thank you for choosing Tangaza. Make a Christmas poster for your customers.') : 'Umwaka mushya muhire! · ' + T('Thank you for choosing Tangaza. Make a New Year poster for your customers.')}</span></div>
-      <button type="button" class="th-go">${X ? '🎁 ' + T('Make a Christmas poster') : '🎆 ' + T('Make a New Year poster')}</button>
-      <button type="button" class="th-x" aria-label="${T('Close')}">✕</button>`; };
-    paintCard();
-    let hidden = false; try { hidden = localStorage.getItem('tz-hol-x') === se + new Date().toDateString(); } catch(e){}
-    if (!hidden){ const h = document.querySelector('header'); if (h) h.after(card); }
-    new MutationObserver(paintCard).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
-    card.addEventListener('click', e => {
-      if (e.target.closest('.th-x')){ card.remove(); try { localStorage.setItem('tz-hol-x', se + new Date().toDateString()); } catch(err){} return; }
-      if (e.target.closest('.th-go')){ window.__tzSeasonAdd = X ? 'xmas' : 'ny'; try { track('holiday_go', se); } catch(err){}
-        const c = document.getElementById('tplChips'); if (c){ const sec = c.closest('section') || c; window.scrollTo({top:sec.getBoundingClientRect().top + scrollY - 10, behavior:'smooth'}); }
-        try { flash(T(X ? 'Pick your work and a design: a Christmas sticker is added for you 🎄' : 'Pick your work and a design: a New Year sticker is added for you 🎆')); } catch(err){} }
-    });
+    /* v63: no boxes: the app itself dresses up. A hat on the logo, lights on the top bars, one short greeting,
+       and a little stick-man who walks across now and then (Santa hat and a gift at Christmas, a balloon at New Year). */
+    document.body.classList.add('tzHolOn', 'tzHol-' + se);
+    const HAT = X ? '<svg viewBox="0 0 64 52" aria-hidden="true"><path d="M7 41C12 19 29 3 46 7c9 2 13 11 11 24h-5c-1-8-6-12-12-10-6 3-10 12-11 20z" fill="#D62828"/><path d="M46 7c9 2 13 11 11 24h-3c0-10-3-17-8-24z" fill="#A4161A"/><rect x="2" y="37" width="38" height="13" rx="6.5" fill="#fff"/><circle cx="55" cy="34" r="7" fill="#fff"/></svg>'
+                  : '<svg viewBox="0 0 50 58" aria-hidden="true"><path d="M25 6 45 52H5z" fill="#7B2CBF"/><path d="M19.8 18h10.4l2.6 6H17.2zM14.6 30h20.8l2.6 6H12zM9.4 42h31.2l2.6 6H6.8z" fill="#FFD400"/><rect x="2" y="49" width="46" height="8" rx="4" fill="#FFD400"/><circle cx="25" cy="6" r="6" fill="#FF4D6D"/></svg>';
+    const MAN = X
+      ? '<svg viewBox="0 0 40 46" aria-hidden="true"><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"><line x1="18" y1="17" x2="18" y2="31"/><line class="a1" x1="18" y1="21" x2="27" y2="26"/><line class="a2" x1="18" y1="21" x2="10" y2="27"/><line class="l1" x1="18" y1="31" x2="13" y2="43"/><line class="l2" x1="18" y1="31" x2="23" y2="43"/></g><circle cx="18" cy="11" r="6" fill="#fff"/><path d="M11 8c2-6 9-8 14-4 3 2 4 6 3 9h-2c0-3-2-5-4-5-3 0-5 2-6 4z" fill="#D62828"/><rect x="10" y="6.5" width="12" height="4" rx="2" fill="#fff"/><circle cx="28.5" cy="13" r="2.4" fill="#fff"/><g transform="translate(25 21)"><rect width="11" height="10" rx="1.5" fill="#2DC653"/><rect x="4.5" width="2" height="10" fill="#FFD400"/><rect y="4" width="11" height="2" fill="#FFD400"/></g></svg>'
+      : '<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M27 21C28 12 30 6 31 2" stroke="#fff" stroke-width="1" fill="none"/><ellipse cx="31" cy="-2" rx="5" ry="6" fill="#FF4D6D" transform="translate(0 4)"/><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"><line x1="18" y1="17" x2="18" y2="31"/><line class="a1" x1="18" y1="21" x2="27" y2="22"/><line class="a2" x1="18" y1="21" x2="10" y2="27"/><line class="l1" x1="18" y1="31" x2="13" y2="43"/><line class="l2" x1="18" y1="31" x2="23" y2="43"/></g><circle cx="18" cy="11" r="6" fill="#fff"/><path d="M18 -1 23 9H13z" fill="#7B2CBF" transform="translate(0 1)"/><circle cx="18" cy="0" r="1.8" fill="#FFD400"/></svg>';
+    const lights = n => { let h = ''; const C = X ? ['#FF3B3B','#FFD400','#2DC653','#3FA9F5','#FF8C00'] : ['#FFD400','#FFFFFF','#FFC300','#FF4D6D','#B388FF'];
+      for (let i = 0; i < n; i++) h += `<i style="--c:${C[i % C.length]};animation-delay:${(i % 5) * .35}s"></i>`; return h; };
+    const dress = () => {
+      const hd = document.querySelector('header'), lg = hd && hd.querySelector('.logo');
+      if (hd && lg && !hd.querySelector('.tzHat')){
+        const w = document.createElement('span'); w.className = 'tzLogoWrap'; lg.before(w); w.appendChild(lg);
+        const hat = document.createElement('span'); hat.className = 'tzHat'; hat.innerHTML = HAT; w.appendChild(hat);
+        const h1 = hd.querySelector('h1'); if (h1){ const g = document.createElement('span'); g.className = 'tzGreet'; h1.appendChild(g); }
+        const L = document.createElement('div'); L.className = 'tzLights'; L.setAttribute('aria-hidden', 'true'); hd.appendChild(L);
+        const m = document.createElement('div'); m.className = 'tzWalker'; m.setAttribute('aria-hidden', 'true'); m.innerHTML = MAN; hd.appendChild(m);
+      }
+      const g = document.querySelector('header .tzGreet'), gt = X ? T('Merry Christmas!') : T('Happy New Year') + ' ' + tzNewYear() + '!'; if (g && g.textContent !== gt) g.textContent = gt;
+      document.querySelectorAll('header .tzLights, .st-top .tzLights').forEach(L => { const n = Math.max(8, Math.round(L.offsetWidth / 34)); if (L.childElementCount !== n) L.innerHTML = lights(n); });
+      const st = document.querySelector('.st-top'); if (st && !st.querySelector('.tzLights')){ const L = document.createElement('div'); L.className = 'tzLights'; L.setAttribute('aria-hidden', 'true'); st.appendChild(L); L.innerHTML = lights(Math.max(8, Math.round((st.offsetWidth || 360) / 34))); }
+    };
+    dress(); addEventListener('resize', () => dress()); new MutationObserver(dress).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    { const st = document.getElementById('studio'); if (st) new MutationObserver(() => setTimeout(dress, 50)).observe(st, {attributes:true, attributeFilter:['hidden']}); }
     /* falling decorations once a day, after the opening animation; light (only moves, no drawing), never in the way */
     let shown = false; try { shown = localStorage.getItem('tz-hol-fall') === new Date().toDateString(); } catch(e){}
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
