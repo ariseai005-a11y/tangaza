@@ -9485,7 +9485,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-10i';
+const TZ_BUILD = 'tangaza-2026-12-10j';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -10419,11 +10419,11 @@ setLang(LANG);
         const m = document.createElement('div'); m.className = 'tzMeet'; m.setAttribute('aria-hidden', 'true'); hd.appendChild(m); tzMeetStart(m, X, MAN);
       }
       const g = document.querySelector('header .tzGreet'), gt = X ? T('Merry Christmas!') : T('Happy New Year') + ' ' + tzNewYear() + '!'; if (g && g.textContent !== gt) g.textContent = gt;
-      document.querySelectorAll('header .tzLights, .st-top .tzLights').forEach(L => { const n = Math.max(8, Math.round(L.offsetWidth / 34)); if (L.childElementCount !== n) L.innerHTML = lights(n); });
+      document.querySelectorAll('header .tzLights, .st-top .tzLights').forEach(L => { const n = Math.max(8, Math.round((L.parentElement ? L.parentElement.clientWidth : 360) / 34)); if (L.childElementCount !== n) L.innerHTML = lights(n); });
       const sl = document.querySelector('.st-title .st-logo'); if (sl && !sl.querySelector('.tzHat')){ const h2 = document.createElement('span'); h2.className = 'tzHat'; h2.innerHTML = HAT; sl.appendChild(h2); }
       const stt = document.querySelector('.st-title'); if (stt && !stt.querySelector('.tzGreet2')){ const g2 = document.createElement('span'); g2.className = 'tzGreet2 st-hide-m'; const ref = stt.querySelector('#stSize'); ref ? stt.insertBefore(g2, ref) : stt.appendChild(g2); }
       const g2 = document.querySelector('.st-title .tzGreet2'); if (g2 && g2.textContent !== gt) g2.textContent = gt;
-      const st = document.querySelector('.st-top'); if (st && !st.querySelector('.tzLights')){ const L = document.createElement('div'); L.className = 'tzLights'; L.setAttribute('aria-hidden', 'true'); st.appendChild(L); L.innerHTML = lights(Math.max(8, Math.round((st.offsetWidth || 360) / 34))); }
+      const st = document.querySelector('.st-top'); if (st && !st.querySelector('.tzLights')){ const L = document.createElement('div'); L.className = 'tzLights'; L.setAttribute('aria-hidden', 'true'); st.appendChild(L); L.innerHTML = lights(Math.max(8, Math.round((st.clientWidth || 360) / 34))); }
     };
     dress(); addEventListener('resize', () => dress()); new MutationObserver(dress).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
     { const st = document.getElementById('studio'); if (st) new MutationObserver(() => setTimeout(dress, 50)).observe(st, {attributes:true, attributeFilter:['hidden']}); }
@@ -10474,6 +10474,12 @@ setLang(LANG);
     if (b.classList.contains('st-title') && !e.target.closest('.st-logo, span')) return;
     e.preventDefault(); e.stopPropagation(); window.tzGoHome(b.querySelector('svg') || b); }, true);
 }
+
+/* v69: if a phone zoomed the page anyway (older phones), put it back when the box closes */
+{ const vp = document.querySelector('meta[name=viewport]');
+  if (vp && matchMedia('(max-width:760px)').matches){ const base = vp.getAttribute('content');
+    document.addEventListener('focusout', e => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (window.visualViewport && visualViewport.scale > 1.01){ vp.setAttribute('content', base + ', maximum-scale=1'); setTimeout(() => vp.setAttribute('content', base), 300); } }, true); } }
 
 /* ==== v59: on phones the poster maker shows one step per screen ==== */
 { const mq = matchMedia('(max-width:760px)'), N = 3;

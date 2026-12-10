@@ -3,10 +3,10 @@
  "name": "1.0.18",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "b5fca236ed06",
+ "pack": "f7b4bb76fb2b",
  "packUrl": "app/pack.zip",
  "packMB": 1.47,
  "packMinCode": 6,
- "build": "tangaza-2026-12-10i",
- "notes": "Tangaza logo in every room; tap it to go home."
+ "build": "tangaza-2026-12-10j",
+ "notes": "Fix: the poster no longer moves or zooms when you start editing on a phone."
 }

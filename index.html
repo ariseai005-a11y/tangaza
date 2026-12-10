@@ -1184,6 +1184,17 @@ html.tzCalm .tzGreet2{display:none}
 .tzMeetPop{bottom:20px!important}.tzMeetPop.h{bottom:30px!important}
 @media(prefers-reduced-motion:reduce){.tzBurst{display:none}}
 </style>
+<style>
+/* v69: phones zoom the whole page when a text box with letters under 16 px gets focus — every box is 16 px on phones */
+@media(max-width:760px){ input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]),textarea,select{font-size:16px!important} }
+</style>
+<style>
+/* v69: decorations can never make a page wider than the phone (that pushed the poster to the side) */
+.tzLights,.tzMeet{overflow:hidden;max-width:100%}
+.st-top{overflow-x:clip}
+#studio{max-width:100vw;overflow-x:hidden}
+@media(max-width:760px){html,body{overflow-x:hidden}}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1509,6 +1520,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=d51ddb1c63';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=d51ddb1c63&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=740f50706d';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=740f50706d&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
