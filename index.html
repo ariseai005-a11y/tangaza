@@ -829,7 +829,7 @@ body{background:transparent!important}html{background:var(--bg)}
 
 /* v59 phone: the poster maker is a short wizard — one step per screen, with Back / Next at the bottom */
 #tzWizBar{display:none}#stNext{display:none}
-@media(max-width:760px){html.tzWizEdit #stNext{display:inline-flex;align-items:center;font-weight:800;padding-left:16px;padding-right:16px}html.tzWizEdit #stShare{display:none}}
+html.tzWizEdit #stNext,html.tzPsNext #stNext{display:inline-flex;align-items:center;font-weight:800;padding-left:16px;padding-right:16px}@media(max-width:760px){html.tzWizEdit #stShare,html.tzPsNext #stShare{display:none}}
 @media(max-width:760px){
 body.tzWiz main>div:not(.previewCol)>section:not(.wizOn),body.tzWiz main>.previewCol:not(.wizOn),body.tzWiz main .postsec:not(.wizOn){display:none!important}
 body.tzWiz #seePoster{display:none!important}
@@ -1425,6 +1425,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=16522f8923';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=16522f8923&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=3a37abd898';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=3a37abd898&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>

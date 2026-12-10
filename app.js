@@ -4249,6 +4249,7 @@ function setZoom(z){ edit.zoom = Math.max(0.5, Math.min(4, z)); fitCanvas(); ren
 function openStudio(){
   document.body.classList.add('tzStOpen');
   document.documentElement.classList.toggle('tzWizEdit', document.body.classList.contains('tzWiz') && isPhone() && edit.mode !== 'photo');
+  document.documentElement.classList.toggle('tzPsNext', edit.mode === 'photo');   // v64: Photo Studio also has Next → (share, download, print, write the post)
   try { tzSyncForm(); } catch(e){}
   const c = $('poster');
   if (!canvasHome) canvasHome = {parent:c.parentNode, next:c.nextSibling};
@@ -4259,11 +4260,12 @@ function openStudio(){
   if (!edit.drawer && !isPhone()) edit.drawer = 'designs';
   renderDrawer(); renderToolbar(); fitCanvas(); render();
   let learned = false; try { learned = !!localStorage.getItem('tangaza.learned'); } catch(e){}
-  if (!learned && !edit.hinted){ edit.hinted = true; setTimeout(() => flash(isPhone() ? 'Tap anything on the poster to change it. Two fingers: zoom. 🎓 = lessons.' : 'New here? Tap 🎓 Learn — short lessons show you how to change everything, even inside the pictures.'), 600); }
+  if (!learned && !edit.hinted){ edit.hinted = true; setTimeout(() => studioOpen() && flash(isPhone() ? 'Tap anything on the poster to change it. Two fingers: zoom. 🎓 = lessons.' : 'New here? Tap 🎓 Learn — short lessons show you how to change everything, even inside the pictures.'), 600); }
 }
 function closeStudio(){
+  { const f = document.getElementById('stFlash'); if (f && /Tap anything|New here/.test(f.textContent)) f.classList.remove('on'); }
   document.body.classList.remove('tzStOpen');
-  document.documentElement.classList.remove('tzWizEdit');
+  document.documentElement.classList.remove('tzWizEdit', 'tzPsNext');
   const c = $('poster'); edit.sel = null; edit.tool = null; coachEnd();
   canvasHome.parent.insertBefore(c, canvasHome.next); c.style.width = ''; c.style.height = '';
   $('studio').hidden = true; document.documentElement.style.overflow = '';
@@ -8075,7 +8077,9 @@ document.addEventListener('click', e => {
   else if (b.id === 'stBack') closeStudio();
   else if (b.id === 'stDownload') $('dlBtn').click();
   else if (b.id === 'stShare') $('shareBtn').click();
-  else if (b.id === 'stNext'){ const f = window.__tzEditFrom; closeStudio(); tzSyncForm(); if (window.tzWizGo) window.tzWizGo(f == null || f < 2 ? 2 : f, true); }
+  else if (b.id === 'stNext'){ const f = window.__tzEditFrom; closeStudio(); tzSyncForm(); render();
+    if (matchMedia('(max-width:760px)').matches && window.tzWizGo) setTimeout(() => window.tzWizGo(f == null || f < 2 ? 2 : f, true), 30);
+    else { const pc = document.querySelector('main .previewCol'); if (pc) setTimeout(() => window.scrollTo({top:pc.getBoundingClientRect().top + scrollY - 12, behavior:'smooth'}), 60); } }
   else if (b.dataset.tool) toolClick(b.dataset.tool);
   else if (b.dataset.act) actClick(b.dataset.act);
   else if (b.dataset.swatch && edit.sel){ snapshot(); edit.sel[b.dataset.target] = b.dataset.swatch; renderPanel(); render(); }

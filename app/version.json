@@ -3,9 +3,9 @@
  "name": "1.0.18",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "52c677d7f310",
+ "pack": "7c27f7a92f3b",
  "packUrl": "app/pack.zip",
  "packMB": 1.47,
  "packMinCode": 6,
- "notes": "Size buttons work on an open poster."
+ "notes": "Photo Studio: Next \u2192 share, download, print and write your post."
 }
