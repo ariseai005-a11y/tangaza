@@ -1109,9 +1109,9 @@ body.tzHolOn header{padding-bottom:46px!important}
 .tzMan.wave .a1{animation:tzWave .45s ease-in-out infinite alternate}
 @keyframes tzLeg{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
 @keyframes tzWave{from{transform:rotate(-70deg)}to{transform:rotate(-120deg)}}
-.tzPop{position:absolute;bottom:30px;left:50%;font-size:18px;opacity:0;transform:translateY(8px) scale(.5);transition:opacity .4s,transform .5s cubic-bezier(.2,1.6,.4,1)}
-.tzPop.show{opacity:1;transform:translateY(0) scale(1)}
-.tzPop.h{bottom:40px;font-size:14px}
+.tzMeetPop{position:absolute;bottom:30px;left:50%;font-size:18px;opacity:0;transform:translateY(8px) scale(.5);transition:opacity .4s,transform .5s cubic-bezier(.2,1.6,.4,1)}
+.tzMeetPop.show{opacity:1;transform:translateY(0) scale(1)}
+.tzMeetPop.h{bottom:40px;font-size:14px}
 @media(prefers-reduced-motion:reduce){.tzHat,.tzLights i{animation:none!important}.tzMeet{display:none}}
 .tzFall{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
 .tzFall i{position:absolute;top:-8vh;font-style:normal;will-change:transform,opacity;animation:tzFallK linear both}
@@ -1152,6 +1152,19 @@ body.tzStOpen header{z-index:0!important}
 #tzFile .tf-go{width:100%;margin-top:14px;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:16px;background:var(--brand,#0B6E4F);color:#fff;cursor:pointer}
 #tzFile .tf-go:disabled{opacity:.6}
 @media(max-width:760px){#stDownload{display:none}}
+</style>
+<style>
+/* v67: computers keep their old layout (the steps are for phones only) */
+body:not(.tzWiz) #tzWizTop,body:not(.tzWiz) #tzWizBar{display:none!important}
+#editBarPc{display:none;flex-wrap:wrap;gap:8px;align-items:center;background:#FFF7D6;border:2px solid var(--brand2);border-radius:14px;padding:12px;margin:0 0 14px;font-size:14px;color:#2A2200}
+#editBarPc span{flex:1 1 100%}#editBarPc .btn{flex:1 1 140px;margin:0;padding:10px}
+@media(min-width:761px){
+  body.editing #editBarPc{display:flex}
+  body.editing #tplChips,body.editing #designs,body.editing #fmtChips,body.editing #tplForm,body.editing #commonForm{opacity:.45;pointer-events:none}
+  #exitEdit{display:revert!important}
+  html.tzPsNext #stNext{display:none!important}
+  #stDownload{display:inline-flex}
+}
 </style>
 </head>
 <body>
@@ -1311,6 +1324,8 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
     <button type="button" class="eb-go" data-eb="go">✏️ Continue</button><button type="button" class="eb-new" data-eb="new" aria-label="Start a new poster">＋ New</button></div>
   <div>
     <section>
+      <div id="editBarPc"><span>✏️ <b>You are editing a design.</b> The form is paused so your changes are safe.</span>
+        <button type="button" class="btn primary" data-eb="go">Continue editing</button><button type="button" class="btn" data-eb="new">Make a new poster</button></div>
       <h2><span>1</span>Choose your work</h2>
       <div class="tplGrid" id="tplChips">
         <button class="chip" data-tpl="clothes" aria-pressed="true"><b>👗</b>Clothes</button>
@@ -1354,7 +1369,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
       <div id="tplForm"></div>
     </section>
     <section>
-      <h2><span>4</span>Your shop details</h2>
+      <h2><span>4</span>Your details</h2>
       <div id="commonForm">
         <label class="f">Business name or your name</label>
         <input type="text" data-k="business" placeholder="e.g. Claudine Boutique">
@@ -1476,6 +1491,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=26c4f9b489';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=26c4f9b489&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=5df1a07d64';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=5df1a07d64&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>

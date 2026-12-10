@@ -1172,8 +1172,8 @@ function tzMeetStart(box, X, MAN){
     if (flip) d.querySelector('svg').style.transform = 'scaleX(-1)'; box.appendChild(d); return d; };
   const A = mk('a', false), K = mk('k', false, X ? '#2DC653' : '#FFD400'), B = mk('b', true, X ? '#1E6FD9' : '#FF4D6D');
   [A, K, B].forEach(d => { const g = d.querySelector('g[transform^="translate(25"]'); if (g && d !== A) g.remove(); });   // only A carries the gift
-  const pop = document.createElement('div'); pop.className = 'tzPop'; pop.textContent = X ? '🎁' : '🥂'; box.appendChild(pop);
-  const heart = document.createElement('div'); heart.className = 'tzPop h'; heart.textContent = X ? '🎄' : '🎉'; box.appendChild(heart);
+  const pop = document.createElement('div'); pop.className = 'tzMeetPop'; pop.textContent = X ? '🎁' : '🥂'; box.appendChild(pop);
+  const heart = document.createElement('div'); heart.className = 'tzMeetPop h'; heart.textContent = X ? '🎄' : '🎉'; box.appendChild(heart);
   const go = (el, x, s, walk) => { el.style.transition = `transform ${s}s linear`; el.style.transform = `translateX(${x}px)`; el.classList.toggle('walk', !!walk); };
   const stand = (...els) => els.forEach(e => e.classList.remove('walk'));
   const run = () => {
@@ -1181,7 +1181,7 @@ function tzMeetStart(box, X, MAN){
     const W = box.offsetWidth || 360, mid = Math.round(W * 0.5);
     [A, K, B].forEach(e => { e.style.transition = 'none'; e.classList.remove('wave', 'walk'); });
     A.style.transform = 'translateX(-70px)'; K.style.transform = 'translateX(-110px)'; B.style.transform = `translateX(${W + 40}px)`;
-    pop.className = 'tzPop'; heart.className = 'tzPop h';
+    pop.className = 'tzMeetPop'; heart.className = 'tzMeetPop h';
     void box.offsetWidth;
     box.classList.add('on');
     go(A, mid - 40, 5, 1); go(K, mid - 70, 5, 1); go(B, mid + 6, 5, 1);                       // walk in (5 s)
@@ -8197,7 +8197,8 @@ document.addEventListener('click', e => {
     edit.sel[k] = b.dataset[k]; if (k === 'bc' && !edit.sel.bw) edit.sel.bw = 8; renderDrawer(); render(); }
   else if (b.dataset.tb) tbClick(b.dataset.tb);
   else if (b.id === 'stBack') closeStudio();
-  else if (b.id === 'stDownload' || b.id === 'stFile') tzFileOpen(b.id === 'stDownload');
+  else if (b.id === 'stDownload') $('dlBtn').click();   // computers: the download button works as before
+  else if (b.id === 'stFile') tzFileOpen(false);
   else if (b.id === 'stShare') $('shareBtn').click();
   else if (b.id === 'stNext'){ const f = window.__tzEditFrom; closeStudio(); tzSyncForm(); render();
     if (matchMedia('(max-width:760px)').matches && window.tzWizGo) setTimeout(() => window.tzWizGo(f == null || f < 2 ? 2 : f, true), 30);
@@ -9484,7 +9485,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-10g';
+const TZ_BUILD = 'tangaza-2026-12-10h';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }

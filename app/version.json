@@ -3,10 +3,10 @@
  "name": "1.0.18",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "329c4d880b32",
+ "pack": "623e899dff67",
  "packUrl": "app/pack.zip",
  "packMB": 1.47,
  "packMinCode": 6,
- "build": "tangaza-2026-12-10g",
- "notes": "Visits are counted without emails. Each visit shows which version is running."
+ "build": "tangaza-2026-12-10h",
+ "notes": "Fix: the editor showed an empty page. Computers keep their old layout."
 }
