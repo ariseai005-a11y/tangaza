@@ -9483,13 +9483,18 @@ cv.addEventListener('dblclick', () => { if (edit.on && edit.sel && edit.sel.type
 const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
+/* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
+const TZ_BUILD = 'tangaza-2026-12-10g';
+function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
+  let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
+  return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
 function track(kind, detail){
   try {
     STAT.q.push({visitor:STAT_VISITOR, session:STAT_SESSION, kind:String(kind).slice(0, 30), detail:detail == null ? null : String(detail).slice(0, 80),
       tpl:state.tpl || null, fmt:state.format || null, lang:(() => { try { return localStorage.getItem('tangaza.lang') || 'en'; } catch(e){ return 'en'; } })(),
-      device:/Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'phone' : 'computer', src:location.protocol === 'file:' ? 'test' : 'web',
+      device:/Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'phone' : 'computer', src:location.protocol === 'file:' ? 'test' : tzVerTag(),
       ref:(document.referrer ? (() => { try { return new URL(document.referrer).hostname; } catch(e){ return null; } })() : null),
-      ...((() => { try { return (!STAT.noEmail && typeof CLOUD !== 'undefined' && CLOUD.user && CLOUD.user.email) ? {email:String(CLOUD.user.email).toLowerCase().slice(0, 120)} : {}; } catch(e){ return {}; } })())});
+      /* v66: no email, no name (Managing Director's decision, 10 Dec): we count what people do, not who they are */});
     clearTimeout(STAT.t); STAT.t = setTimeout(statSend, 8000);
   } catch(e){}
 }

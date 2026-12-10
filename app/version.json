@@ -3,9 +3,10 @@
  "name": "1.0.18",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "7d99b377c91e",
+ "pack": "329c4d880b32",
  "packUrl": "app/pack.zip",
  "packMB": 1.47,
  "packMinCode": 6,
- "notes": "File menu with downloads in any format, holiday friends, calm commemoration theme, settings follow your account."
+ "build": "tangaza-2026-12-10g",
+ "notes": "Visits are counted without emails. Each visit shows which version is running."
 }

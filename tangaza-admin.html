@@ -119,6 +119,19 @@ const VIEWS = {};
 const MADE = ['download', 'share', 'print', 'status'];
 function nums(real){ const byV = {}; real.forEach(x => { const v = byV[x.visitor] = byV[x.visitor] || {days:new Set(), made:0, shared:0, printed:0}; v.days.add(x.at.slice(0, 10)); if (MADE.includes(x.kind)) v.made++; if (x.kind === 'share' || x.kind === 'status') v.shared++; if (x.kind === 'print') v.printed++; });
   const V = Object.values(byV); return {people:V.length, visits:new Set(real.map(x => x.session).filter(Boolean)).size, tried:V.filter(v => v.made).length, back:V.filter(v => v.days.size >= 2).length, backMade:V.filter(v => v.made && v.days.size >= 2).length, shared:V.filter(v => v.shared).length, printed:V.filter(v => v.printed).length, posters:real.filter(x => MADE.includes(x.kind)).length}; }
+/* v66: which versions phones are running (no names): an old one is marked, so it can never hide again */
+let TZV = null; fetch('app/version.json?t=' + Date.now()).then(r => r.json()).then(v => { TZV = v; }).catch(() => {});
+function tzVersions(real){
+  const cut = Date.now() - 7*86400000, by = {};
+  real.filter(x => x.src && Date.parse(x.at) > cut).forEach(x => { const v = by[x.src] = by[x.src] || {n:new Set(), last:x.at}; v.n.add(x.visitor); if (x.at > v.last) v.last = x.at; });
+  const b = TZV && TZV.build ? (TZV.build.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') : '', appNow = TZV ? 'a' + TZV.code + '-' + b : '';
+  const ok = t => t === 'w-' + b || t === appNow, old = t => b && /^(a|w)/.test(t) && !ok(t);
+  const rows = Object.entries(by).sort((x, y) => y[1].last.localeCompare(x[1].last));
+  if (!rows.length) return '';
+  return `<h2 style="margin-top:14px">📱 Versions in use (last 7 days)</h2>
+    <p class="muted small">a = Android app, w = website. The newest is ${b ? `<b>w-${esc(b)}</b> and <b>${esc(appNow)}</b>` : '…'}. A phone on an old version is marked ⚠ — ask that person to open Tangaza on Wi-Fi so it updates.</p>
+    <div style="overflow-x:auto"><table class="tbl"><tr><th>Version</th><th>Phones / computers</th><th>Last seen</th><th></th></tr>${rows.map(([t, v]) => `<tr><td><code>${esc(t)}</code></td><td>${v.n.size}</td><td>${day(v.last)}</td><td>${ok(t) ? '✅ newest' : old(t) ? '⚠ old' : ''}</td></tr>`).join('')}</table></div>`;
+}
 function report(real, cust, since, prev){
   const N = nums(real), P = nums(prev || []), range = S.range;
   const byV = {}; real.forEach(x => { const v = byV[x.visitor] = byV[x.visitor] || {days:new Set(), made:0, shared:0, printed:0, email:null, first:x.at, last:x.at, dev:x.device};
@@ -133,20 +146,19 @@ function report(real, cust, since, prev){
   const accounts = cust.filter(c => Date.parse(c.created_at) > Date.parse(since)).length;
   window.__report = {since, rows:[['Measure', 'Number'], ['People who visited', V.length], ['Visits (sessions)', sess], ['People who made at least 1 poster', tried], ['People who came back on 2 or more days', back],
     ['People who made posters on 2 or more days', backMade], ['People who shared a poster', shared], ['People who printed', printed], ['Posters saved, shared or printed', posters], ['New accounts', accounts]],
-    people:[['Email', 'First seen', 'Last seen', 'Days active', 'Posters made', 'Shared', 'Device']].concat(people.map(p => [p.email, p.first.slice(0, 16).replace('T', ' '), p.last.slice(0, 16).replace('T', ' '), p.days.size, p.made, p.shared, p.dev || '']))};
+    people:[]};   // v66: no emails in the report (Managing Director's decision, 10 Dec)
   const ch = key => { const a = N[key], b = P[key]; if (!prev || (!a && !b)) return ''; const d = a - b, pct = b ? Math.round(d/b*100) : null;
     return `<em class="chg ${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${d > 0 ? '▲' : d < 0 ? '▼' : '='} ${d > 0 ? '+' : ''}${d}${pct != null ? ` (${pct > 0 ? '+' : ''}${pct}%)` : ''}</em>`; };
   const per = range === 1 ? 'yesterday' : `the ${range} days before`;
   const k = (n, t, key) => `<div class="kpi"><b>${n}</b><span>${t}</span>${key ? ch(key) : ''}</div>`;
   window.__wa = `*Tangaza — report* (${range === 1 ? 'today' : 'last ' + range + ' days'}, compared with ${per})\n` +
     [['people visited','people'],['visits','visits'],['made at least 1 poster','tried'],['came back on 2+ days','back'],['shared a poster','shared'],['printed','printed'],['posters saved / shared / printed','posters']]
-    .map(([t, key]) => `• ${t}: *${N[key]}* (before: ${P[key]})`).join('\n') + `\n• new accounts: *${accounts}*\n• logged-in people: *${people.length}*`;
+    .map(([t, key]) => `• ${t}: *${N[key]}* (before: ${P[key]})`).join('\n') + `\n• new accounts: *${accounts}*`;
   return `<section class="card"><div class="row" style="justify-content:space-between"><h2>📋 Report — the numbers from the mission brief</h2><span><button class="btn" data-act="wa">📋 Copy for WhatsApp</button> <button class="btn" data-act="csv">⬇ Download report (Excel / CSV)</button></span></div>
-    <p class="muted small">Counted from ${day(since)} until now. Each phone or computer counts as one person. Emails show only for people who were logged in.</p>
+    <p class="muted small">Counted from ${day(since)} until now. Each phone or computer counts as one person. No names or emails are kept with visits.</p>
     <p class="muted small">▲▼ = change compared with ${per}.</p>
     <div class="kpis">${k(V.length, 'people visited', 'people')}${k(sess, 'visits', 'visits')}${k(tried, 'made at least 1 poster', 'tried')}${k(back, 'came back on 2+ days', 'back')}${k(backMade, 'made posters on 2+ days', 'backMade')}${k(shared, 'shared a poster', 'shared')}${k(printed, 'printed', 'printed')}${k(posters, 'posters saved / shared / printed', 'posters')}</div>
-    <h2 style="margin-top:14px">👤 People who were logged in (${people.length})</h2>
-    ${people.length ? `<div style="overflow-x:auto"><table class="tbl"><tr><th>Email</th><th>First seen</th><th>Last seen</th><th>Days</th><th>Posters</th><th>Shared</th><th>Device</th></tr>${people.map(p => `<tr><td>${esc(p.email)}</td><td>${day(p.first)}</td><td>${day(p.last)}</td><td>${p.days.size}</td><td>${p.made}</td><td>${p.shared}</td><td>${esc(p.dev || '')}</td></tr>`).join('')}</table></div>` : '<p class="muted">Nobody logged in yet in this period.</p>'}
+    ${tzVersions(real)}
   </section>`;
 }
 document.addEventListener('click', async e => { const b = e.target.closest('[data-act="wa"]'); if (!b || !window.__wa) return;
