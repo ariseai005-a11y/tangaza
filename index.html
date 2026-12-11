@@ -1195,6 +1195,75 @@ html.tzCalm .tzGreet2{display:none}
 #studio{max-width:100vw;overflow-x:hidden}
 @media(max-width:760px){html,body{overflow-x:hidden}}
 </style>
+<style>
+/* v70: Get the app page */
+#tzGet{position:fixed;inset:0;z-index:2147482300;background:#F6F8F4;color:#17211C;display:flex;flex-direction:column;font-size:15px}
+html.tgOpen,html.tgOpen body{overflow:hidden}
+#tzGet .tg-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;font-weight:700;background:#073D2C}
+#tzGet .tg-x{width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:16px;cursor:pointer}
+#tzGet .tg-scroll{flex:1;overflow:auto;padding:0 16px 110px;-webkit-overflow-scrolling:touch}
+#tzGet section{max-width:560px;margin:0 auto 14px;background:none;box-shadow:none;border:0;padding:0;border-radius:0}
+#tzGet .tg-facts,#tzGet .tg-how,#tzGet .tg-card{padding:14px}
+#tzGet .tg-hero{text-align:center;color:#fff;padding:6px 16px 34px!important;margin:0 -16px -20px!important;max-width:none!important;background:linear-gradient(180deg,#073D2C,#0B6E4F)!important}
+#tzGet .tg-facts{position:relative}
+#tzGet .tg-icon{width:92px;height:92px;margin:4px auto 10px;border-radius:24px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35));animation:tgFloat 3.4s ease-in-out infinite}
+#tzGet .tg-icon svg{width:100%;height:100%}
+@keyframes tgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+#tzGet .tg-hero h2{margin:0 0 6px!important;font-size:24px;font-weight:800;text-align:center!important;color:#fff;display:block!important;justify-content:center}
+#tzGet .tg-hero p{margin:0 0 10px;opacity:.92;line-height:1.45;font-size:14px}
+#tzGet .tg-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#tzGet .tg-badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:700}
+#tzGet .tg-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+#tzGet .tg-facts div{background:#F3F6F2;border-radius:12px;padding:8px 10px}
+#tzGet .tg-facts small{display:block;font-size:11px;color:#5D6B63;font-weight:700}#tzGet .tg-facts b{font-size:14px}
+#tzGet h3{margin:6px 0 10px;font-size:17px}
+#tzGet .tg-how{background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+#tzGet .tg-demo{display:flex;justify-content:center;margin:4px 0 12px}
+#tzGet .tg-phone{width:150px;height:250px;border-radius:24px;background:#17211C;padding:9px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+#tzGet .tg-screen{position:relative;width:100%;height:100%;border-radius:16px;background:#EEF2ED;overflow:hidden}
+#tzGet .sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s;font-size:11px;text-align:center}
+#tzGet .sc.on{opacity:1;transform:none}
+#tzGet .tg-file{font-weight:800;font-size:12px}
+#tzGet .tg-prog{width:100%;height:8px;border-radius:6px;background:#D6DED7;overflow:hidden}#tzGet .sc.on .tg-prog i{display:block;height:100%;background:#0B6E4F;animation:tgProg 2.2s ease-out forwards}
+@keyframes tgProg{from{width:0}to{width:100%}}
+#tzGet .tg-note{align-self:stretch;margin-top:-90px;background:#fff;border-radius:10px;padding:8px;box-shadow:0 4px 10px rgba(0,0,0,.15);font-weight:700}
+#tzGet .tg-set{align-self:stretch;background:#fff;border-radius:10px;padding:9px;text-align:left}#tzGet .tg-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:10px}
+#tzGet .tg-sw{width:30px;height:16px;border-radius:9px;background:#C5CCC6;position:relative}#tzGet .tg-sw i{position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+#tzGet .sc.on .tg-sw{animation:tgSwBg .3s .9s forwards}#tzGet .sc.on .tg-sw i{animation:tgSw .3s .9s forwards}
+@keyframes tgSw{to{left:16px}}@keyframes tgSwBg{to{background:#0B6E4F}}
+#tzGet .tg-inst svg,#tzGet .tg-cicon svg{width:46px;height:46px}#tzGet .tg-inst{display:flex;flex-direction:column;align-items:center;gap:6px}
+#tzGet .tg-btn{background:#0B6E4F;color:#fff;border-radius:8px;padding:5px 16px;font-weight:800}#tzGet .sc.on .tg-btn{animation:tgPress .4s 1.3s}
+@keyframes tgPress{50%{transform:scale(.88)}}
+#tzGet .tg-home{display:grid;grid-template-columns:1fr 1fr;gap:12px}#tzGet .tg-home span{width:40px;height:40px;border-radius:10px;background:#D6DED7}
+#tzGet .tg-home .me{background:none;display:flex;flex-direction:column;align-items:center;font-size:9px;font-weight:700}#tzGet .tg-home .me svg{width:40px;height:40px}
+#tzGet .sc.on .tg-home .me{animation:tgPop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes tgPop{from{transform:scale(.3)}}
+#tzGet .tg-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#tzGet .tg-steps li{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;border:1.5px solid #E2E8E3;transition:background .3s,border-color .3s}
+#tzGet .tg-steps li.on{background:#EAF6EF;border-color:#0B6E4F}
+#tzGet .tg-steps i{font-style:normal;font-size:20px}#tzGet .tg-steps b{display:block;font-size:14.5px}#tzGet .tg-steps small{display:block;color:#5D6B63;font-size:12.5px;line-height:1.4;margin-top:2px}
+#tzGet .tg-card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.06);line-height:1.45}
+#tzGet .tg-card p{margin:0;font-size:14px;color:#33413A}
+#tzGet .tg-list{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+#tzGet .tg-no{margin-top:10px!important;background:#F3F6F2;border-radius:10px;padding:8px 10px}
+#tzGet .tg-fp{margin-top:10px;font-size:12.5px}#tzGet .tg-fp code{display:block;word-break:break-all;background:#F3F6F2;border-radius:8px;padding:8px;margin:8px 0 4px;font-size:11px}
+#tzGet .tg-alt{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:4px 2px}
+#tzGet .tg-alt span{font-size:13.5px;color:#4B5A52}
+#tzGet .tg-web{border:1.5px solid #0B6E4F;background:transparent;color:#0B6E4F;border-radius:12px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer}
+#tzGet .tg-cta{position:absolute;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,248,244,0),#F6F8F4 30%)}
+#tzGet .tg-go{display:block;width:100%;max-width:560px;margin:0 auto;border:0;border-radius:16px;padding:15px;font:inherit;font-weight:800;font-size:17px;background:#F2B705;color:#2A2000;box-shadow:0 4px 0 #B88A00;cursor:pointer}
+#tzGet .tg-go small{font-weight:700;opacity:.7;margin-left:4px}
+#tzGet .tg-confirm{position:absolute;inset:0;background:rgba(7,20,14,.55);display:flex;align-items:flex-end;justify-content:center}
+#tzGet .tg-confirm[hidden]{display:none}
+#tzGet .tg-cbox{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));text-align:center;animation:tgUp .3s ease-out}
+@media(min-width:620px){#tzGet .tg-confirm{align-items:center}#tzGet .tg-cbox{border-radius:22px}}
+@keyframes tgUp{from{transform:translateY(40px);opacity:0}}
+#tzGet .tg-cicon{display:flex;justify-content:center;margin-bottom:6px}
+#tzGet .tg-cbox b{font-size:18px}#tzGet .tg-cbox p{margin:8px 0;font-size:14px;color:#33413A}#tzGet .tg-data{background:#FFF7D6;border-radius:10px;padding:8px}
+#tzGet .tg-cbtns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:12px}
+#tzGet .tg-no2{border:1.5px solid #D6DED7;background:#fff;border-radius:14px;padding:13px;font:inherit;font-weight:700;cursor:pointer}
+#tzGet .tg-yes{display:flex;align-items:center;justify-content:center;background:#0B6E4F;color:#fff;border-radius:14px;padding:13px;font-weight:800;text-decoration:none}
+@media(prefers-reduced-motion:reduce){#tzGet *{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1520,6 +1589,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=740f50706d';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=740f50706d&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=5acc36cb84';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=5acc36cb84&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
