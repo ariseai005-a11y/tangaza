@@ -3,11 +3,11 @@
  "name": "1.0.18",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "a5bb188c658f",
+ "pack": "a577c11903fa",
  "packUrl": "app/pack.zip",
  "packMB": 1.48,
  "packMinCode": 6,
- "build": "tangaza-2026-12-11c",
+ "build": "tangaza-2026-12-11d",
  "apkDate": "2026-12-09",
- "notes": "New link preview, media studio words, themed editing room"
+ "notes": "Welcome card"
 }
