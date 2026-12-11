@@ -1,7 +1,7 @@
 {
-  "name": "Tangaza — posters for your business",
+  "name": "Tangaza — media studio for your business",
   "short_name": "Tangaza",
-  "description": "Make a poster for WhatsApp, Instagram and Facebook in 30 seconds. Free.",
+  "description": "Posters, product photos, covers and social media designs for your business, in seconds. Free.",
   "id": "./",
   "start_url": "./?source=app",
   "scope": "./",

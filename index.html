@@ -38,17 +38,20 @@ try{navigator.canShare=function(d){return !!(d&&(d.files&&d.files.length||d.text
 navigator.share=function(d){d=d||{};var t=[d.text,d.url].filter(Boolean).join(' ');if(d.files&&d.files.length){var f=d.files[0];return b64(f).then(function(x){A.shareFile(x,f.name||'tangaza-poster.png',f.type||'image/png',t);});}A.shareText(t);return Promise.resolve();};}catch(e){}
 window.print=function(){A.print(window.__tzPrintSize||'a4');};
 })();</script>
-<meta name="description" content="Make a poster for WhatsApp, Instagram and Facebook in 30 seconds. Free, in Kinyarwanda, English, French and Kiswahili.">
+<meta name="description" content="Tangaza is a media studio for your business: posters, product photos, covers and social media designs for WhatsApp, Instagram, Facebook, TikTok and YouTube, in seconds. Free, in Kinyarwanda, English, French and Kiswahili.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tangaza">
-<meta property="og:title" content="Tangaza — your shop, on every phone">
-<meta property="og:description" content="Make a poster for WhatsApp, Instagram and Facebook in 30 seconds. Free.">
+<meta property="og:title" content="Tangaza — your business, looking its best">
+<meta property="og:description" content="Posters, product photos, covers and social media designs that make people stop and look. Ready in seconds on your phone. Free for now.">
 <meta property="og:url" content="https://ariseai005-a11y.github.io/tangaza/">
-<meta property="og:image" content="https://ariseai005-a11y.github.io/tangaza/icons/icon-512.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
+<meta property="og:image" content="https://ariseai005-a11y.github.io/tangaza/share/tangaza-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tangaza: posters, product photos and social media designs for your business">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ariseai005-a11y.github.io/tangaza/share/tangaza-preview.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tangaza — make a poster in 30 seconds</title>
+<title>Tangaza — posters, photos and media for your business</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0B6E4F">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1264,6 +1267,28 @@ html.tgOpen,html.tgOpen body{overflow:hidden}
 #tzGet .tg-yes{display:flex;align-items:center;justify-content:center;background:#0B6E4F;color:#fff;border-radius:14px;padding:13px;font-weight:800;text-decoration:none}
 @media(prefers-reduced-motion:reduce){#tzGet *{animation:none!important;transition:none!important}}
 </style>
+<style>/* v71: themed editing room */
+#studio .st-main{position:relative;isolation:isolate;background:
+ radial-gradient(60% 55% at 50% 52%,color-mix(in srgb,var(--brandLight) 38%,transparent) 0%,transparent 70%),
+ linear-gradient(160deg,var(--brandDark) 0%,var(--brandDeep) 55%,color-mix(in srgb,var(--brandDeep) 80%,#000) 100%)}
+#studio .st-main::before{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none;opacity:.55;
+ background:radial-gradient(30% 26% at 22% 30%,color-mix(in srgb,var(--brand2) 55%,transparent) 0%,transparent 70%),
+ radial-gradient(34% 30% at 78% 72%,color-mix(in srgb,var(--brandLight) 70%,transparent) 0%,transparent 70%);
+ filter:blur(24px);animation:tzStDrift 26s ease-in-out infinite alternate;will-change:transform}
+#studio .st-main::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.3px);background-size:22px 22px;
+ -webkit-mask:radial-gradient(75% 70% at 50% 50%,transparent 35%,#000 100%);mask:radial-gradient(75% 70% at 50% 50%,transparent 35%,#000 100%)}
+@keyframes tzStDrift{0%{transform:translate3d(-4%,-3%,0) rotate(0deg)}100%{transform:translate3d(5%,4%,0) rotate(8deg)}}
+#studio .st-canvas{background:none!important}
+#studio canvas#poster{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 50px rgba(0,0,0,.45),0 0 90px color-mix(in srgb,var(--brand2) 22%,transparent)!important}
+#studio .st-hint{color:rgba(255,255,255,.72)}
+#studio .st-zoom{box-shadow:0 4px 14px rgba(0,0,0,.25)}
+html.tzCalm #studio .st-main::before{animation:none}
+html.tzCalmWeek #studio .st-main{background:linear-gradient(160deg,#3A3D43,#26282C)!important}
+html.tzCalmWeek #studio .st-main::before{display:none}
+@media (prefers-reduced-motion:reduce){#studio .st-main::before{animation:none}}
+</style>
+<style>.tzSoon{margin-top:2px!important;font-weight:600;opacity:.92}.tzSoon::before{content:"🎬 "}</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1411,7 +1436,7 @@ var sc=s.querySelector('.s'+v);[].forEach.call(sc.querySelectorAll('img[data-s]'
 [].forEach.call(s.querySelectorAll('.sc:not(.s'+v+')'),function(x){x.remove();});
 s.className='on v'+v;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches,t=rm?900:[4000,4000,3400,2900,4300][v-1];s.style.setProperty('--sd',t+'ms');   /* Orbit 3.5 s, Poster wall 4 s, Spiral 3.4 s, Fan 2.9 s (+0.7 s circle) */
 var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT=t;window.__tzSplashEnd=performance.now()+t+520;setTimeout(function(){s.remove();},t+520);})();</script></div>
-<header><svg class="logo" aria-hidden="true" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="#F2B705"/><path d="M11 21h5l14-8v22l-14-8h-5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z" fill="#0B6E4F"/><path d="M16 27l2 8h4l-1.6-6.5" fill="#0B6E4F"/><path class="lw1" d="M34 18c2.5 3 2.5 9 0 12" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="lw2" d="M37.5 15c4 5 4 13 0 18" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><h1>Tanga<i>za</i></h1><p>Make a clear poster in 30 seconds</p><div class="hdrBtns"><button type="button" class="projBtn" data-projshow="1">📁 My projects <span class="projState"></span></button><button type="button" class="acctChip" data-acshow="1">👤 <span>Log in</span></button></div></header>
+<header><svg class="logo" aria-hidden="true" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="13" fill="#F2B705"/><path d="M11 21h5l14-8v22l-14-8h-5a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2z" fill="#0B6E4F"/><path d="M16 27l2 8h4l-1.6-6.5" fill="#0B6E4F"/><path class="lw1" d="M34 18c2.5 3 2.5 9 0 12" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="lw2" d="M37.5 15c4 5 4 13 0 18" stroke="#0B6E4F" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><h1>Tanga<i>za</i></h1><p>Your studio for posters, photos and more</p><div class="hdrBtns"><button type="button" class="projBtn" data-projshow="1">📁 My projects <span class="projState"></span></button><button type="button" class="acctChip" data-acshow="1">👤 <span>Log in</span></button></div></header>
 <div class="learnBar" id="learnBar"><span class="lb-ic">🎓</span><div><b>New to Tangaza? It's free to learn.</b><span>Short lessons show you every step — even if you never edited a picture before.</span></div>
   <button class="lb-go" data-learn="start">▶ Start the tour</button><button class="lb-all" data-learnmenu="1">All lessons</button></div>
 <div class="psBar"><div class="psb-txt"><b>🎬 NEW: Photo Studio</b><span>YouTube thumbnails, covers, cinematic movie posters and pro photo edits — start from a powerful template, real photos or AI art.</span></div>
@@ -1589,6 +1614,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=5acc36cb84';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=5acc36cb84&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=9633b79a94';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=9633b79a94&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
