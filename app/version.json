@@ -3,11 +3,11 @@
  "name": "1.0.18",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "a577c11903fa",
+ "pack": "81a3b53b59cc",
  "packUrl": "app/pack.zip",
  "packMB": 1.48,
  "packMinCode": 6,
- "build": "tangaza-2026-12-11d",
+ "build": "tangaza-2026-12-13a",
  "apkDate": "2026-12-09",
- "notes": "Welcome card"
+ "notes": "Fonts do not block the page"
 }
