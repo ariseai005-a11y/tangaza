@@ -1381,7 +1381,7 @@ html.tzCalmWeek #tzShow .ts-row{animation:none}
 .tzMenuBtn{display:none}
 @media (max-width:760px){
   header .hdrBtns{gap:8px!important;flex-wrap:nowrap!important}
-  header .hdrBtns > *:not(.tzMenuBtn):not(.tzProBtn){display:none!important}
+  header .hdrBtns > *:not(.tzMeBtn){display:none!important}
   header .hdrBtns .tzProBtn{padding:6px 10px!important;min-height:38px}
   header .hdrBtns .tzProBtn em{display:none!important}
   header .hdrBtns .tzProBtn .tzPlanName{background:none!important;padding:0!important}
@@ -1413,6 +1413,27 @@ html.tzCalmWeek #tzShow .ts-row{animation:none}
 #tzMenu .tm-th{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 4px}
 #tzMenu .tm-th button{display:flex;align-items:center;gap:8px}#tzMenu .tm-th i{flex:0 0 auto;width:22px;height:22px;border-radius:50%}
 #tzMenu .tm-th span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<style>/* v79: account picture in the top bar + profile / settings */
+.tzMeBtn{display:none}
+@media (max-width:760px){
+  .tzMeBtn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:0 2px;cursor:pointer;color:#fff;font:inherit}
+  .tzMeBtn .av{border-radius:50%;box-shadow:0 0 0 2px #fff,0 3px 10px rgba(0,0,0,.3);display:grid;place-items:center;object-fit:cover;background:var(--brand2,#F2B705);color:#17211C;font-weight:800}
+  .tzMeBtn .av.tzAnon{background:rgba(255,255,255,.2);color:#fff}
+  .tzMeBtn small{font-size:11px;font-weight:800;line-height:1;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.22)}
+  .tzMeBtn small.pro{background:var(--brand2,#F2B705);color:#17211C}
+}
+#tzMenu .tm-me{display:flex;align-items:center;gap:14px;padding:6px 4px 12px}
+#tzMenu .tm-me .av{border-radius:50%;display:grid;place-items:center;object-fit:cover;background:var(--brand2,#F2B705);color:#17211C;font-weight:800;flex:0 0 auto}
+#tzMenu .tm-me .av.tzAnon{background:#EEF1EF}
+#tzMenu .tm-me div{min-width:0;display:grid}#tzMenu .tm-me b{font-size:18px}#tzMenu .tm-me small{color:#5b6360;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tzMenu .tm-login{width:100%;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:15px;background:var(--brand,#0B6E4F);color:#fff;margin-bottom:10px;cursor:pointer}
+#tzMenu .tm-plan{display:flex;align-items:center;gap:12px;width:100%;border:2px solid #F2E3A6;background:#FFF8E1;border-radius:14px;padding:11px 12px;margin:4px 0 8px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+#tzMenu .tm-plan.pro{border-color:var(--brand2,#F2B705)}#tzMenu .tm-plan > span:first-child{font-size:22px}
+#tzMenu .tm-out{width:100%;margin-top:14px;border:2px solid #E3E8E5;background:#fff;border-radius:14px;padding:12px;font:inherit;font-weight:700;color:#9A3412;cursor:pointer}
+#tzMenu .tm-back{border:0;background:#F1F4F2;width:36px;height:36px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer;margin-right:8px}
+#tzMenu .tm-head{gap:4px}#tzMenu .tm-head b{flex:1}
+#tzMenu .tm-small{margin:18px 6px 0;font-size:12px;color:#9aa39f}
 </style>
 </head>
 <body>
@@ -1739,6 +1760,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=5d049fd605';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=5d049fd605&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=5e42cabea4';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=5e42cabea4&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>

@@ -3,11 +3,11 @@
  "name": "1.0.41",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "98c2965863ba",
+ "pack": "bcc0eab99967",
  "packUrl": "app/pack.zip",
- "packMB": 1.53,
+ "packMB": 1.54,
  "packMinCode": 6,
- "build": "tangaza-2026-12-14e",
+ "build": "tangaza-2026-12-14f",
  "apkDate": "2026-12-14",
- "notes": "Phone menu"
+ "notes": "Profile picture menu"
 }
