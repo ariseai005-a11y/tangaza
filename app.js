@@ -1507,7 +1507,7 @@ function softPhoto(ctx,x,y,w,h,r,c1,c2,shape){   // shown while an example photo
     ctx.fillStyle = '#0B6E4F'; ctx.beginPath(); ctx.arc(cx, cy - R*0.35, bh*0.17, 0, Math.PI*2); ctx.fill();
     if (h > 140 && w > 160){ const blocked = typeof PIX !== 'undefined' && !PIX.okCount && PIX.failCount > 0;
       const t0 = blocked ? 'Tap to add your photo' : 'Loading the photo…'; let t = t0; try { t = trText(t0); } catch(e){} const fs = Math.max(12, Math.min(w*0.06, 46));
-      ctx.font = `700 ${fs}px Inter, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `700 ${fs}px TzUI, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = 'rgba(255,255,255,0.92)'; const tw = Math.min(ctx.measureText(t).width + fs*1.2, w*0.9);
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(cx - tw/2, cy + R*1.0, tw, fs*1.8, fs*0.9) : ctx.rect(cx - tw/2, cy + R*1.0, tw, fs*1.8); ctx.fill();
       ctx.fillStyle = '#17211C'; ctx.fillText(t, cx, cy + R*1.0 + fs*0.92, w*0.85); }
@@ -9485,7 +9485,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-13a';
+const TZ_BUILD = 'tangaza-2026-12-13b';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -10104,8 +10104,8 @@ function tzProStyle(si){ if (typeof TZCFG === 'undefined' || !TZCFG) return fals
     let mine = null; try { mine = localStorage.getItem('tangaza.theme'); } catch(e){}
     if (!mine && TZCFG.default_theme && window.tzSetTheme) tzSetTheme(TZCFG.default_theme);
     // font of the app
-    const F = {system:'', inter:'Inter, system-ui, sans-serif', poppins:'Poppins, system-ui, sans-serif', nunito:'Nunito, system-ui, sans-serif', montserrat:'Montserrat, system-ui, sans-serif'};
-    document.body.style.fontFamily = F[TZCFG.app_font] || '';
+    const F = {system:'', inter:'TzUI, system-ui, sans-serif', poppins:'Poppins, system-ui, sans-serif', nunito:'Nunito, system-ui, sans-serif', montserrat:'Montserrat, system-ui, sans-serif'};
+    /* v73: one font for everyone (TzUI); the old admin font choice is no longer used */
     // message for everyone
     let n = document.getElementById('tzAdminNotice');
     if (TZCFG.notice){ if (!n){ n = document.createElement('div'); n.id = 'tzAdminNotice'; n.className = 'teamNotice'; const m = document.querySelector('main'); if (m) m.parentNode.insertBefore(n, m); } n.textContent = TZCFG.notice; }

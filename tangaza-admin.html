@@ -72,7 +72,6 @@ const URL_ = 'https://mjncniodslawenxgkbrh.supabase.co', KEY = 'sb_publishable_U
 const STYLES = ["Sale","Magazine","Mega Promo","Clean Card","Split","Elegant","Full Photo","Boutique","Pop","Coupon","Neon Night","Bold Frame","Side Panel","Polaroid","Dreamscape (AI)","Gallery (AI)","Spotlight (AI)","Storybook (AI)","Cinema","Kitenge","Luxe","Big Type","Billboard","Stamp","Tilt","Bubbles","Cover","Swiss","Retro","Kraft","Glass Card","Newspaper","Sticker","Waves","Corner","Film Strip","Price First","Duo","Ribbon","Hazard Sale","Neon Glow","Price Tag","Imigongo","Golden Hour","Flash Deal","Clean Studio","Kitenge Royale","Midnight Neon","Magazine Cover","Fresh Market","Pastel Bloom","Tech Spec","Big Price","Elegant Minimal","Fiesta","Kigali Nights","City Tower","Convention Gold","Arena Hype","Made in Kigali","Market Sticker","Eco Park Fresh","Skyline Glass","Cover Star","Pop Echo","Neon Outline","Split Poster","Fountain Plaza","Glitch City","Big Word","Sticker Bomb","Concert Live","Wedding & Gala","Kigali Summit","Worship Night","Match Day","Graduation","Culture Festival","Grand Opening","Comedy Show","Birthday Party","Countdown","Aurora Glass","Ivory Gold","Sunburst Pop","Retro Sunset","Kitenge Frame","Hills Sunrise","Gold Night","Brush Stroke","Duotone Price","Imigongo Arch","Topo Tech","Ribbon Party"];
 const TPLS = [["clothes","👗 Clothes"],["shoes","👟 Shoes"],["food","🍢 Food menu"],["build","🧱 Builder / Painter"],["hardware","🛠️ Hardware shop"],["salon","💇 Salon & beauty"],["phones","📱 Phones & electronics"],["solar","☀️ Solar & energy"],["harvest","🌽 Harvest (farmers)"],["property","🏠 House / room for rent"],["jobs","💼 Job vacancy"],["tailor","🧵 Tailor & fashion"],["bakery","🎂 Cakes & bakery"],["garage","🔧 Garage & mechanics"],["tutoring","📚 Classes & training"],["event","📣 Event / announcement"],["general","🛍️ Any product"]];
 const THEMES = [["green","Tangaza Green"],["dark","Dark (night)"],["sunset","Kigali Sunset"],["kivu","Lake Kivu"],["imigongo","Imigongo"],["coffee","Rwandan Coffee"],["hills","Thousand Hills"]];
-const FONTS = [["system","Phone's normal font"],["inter","Inter"],["poppins","Poppins"],["nunito","Nunito"],["montserrat","Montserrat"]];
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const frw = n => Number(n || 0).toLocaleString('en-US') + ' Frw', day = t => t ? new Date(t).toLocaleString('en-GB', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}) : '—';
 const sb = window.supabase.createClient(URL_, KEY, {auth:{persistSession:true, autoRefreshToken:true, storageKey:'tangaza.admin.auth'}});
@@ -321,8 +320,7 @@ VIEWS.settings = async () => {
     <h2 style="margin-top:14px">💳 Automatic online payment (later)</h2><div class="row"><label><input type="checkbox" id="sAO" ${ap.on ? 'checked' : ''}> Show “Pay online”</label><input id="sAU" placeholder="Payment page link from the payment company (https://…)" value="${esc(ap.url || '')}" style="flex:1;min-width:260px"></div>
     <button class="btn g" id="sSavePay">Save payments</button></section>
     <section class="card"><h2>🎨 Look of the app</h2>
-    <div class="row"><label>Default theme <select id="sTh">${THEMES.map(([k, n]) => `<option value="${k}" ${c.default_theme === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-    <label>Font of the app <select id="sFo">${FONTS.map(([k, n]) => `<option value="${k}" ${c.app_font === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
+    <div class="row"><label>Default theme <select id="sTh">${THEMES.map(([k, n]) => `<option value="${k}" ${c.default_theme === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
     <div class="row"><input id="sNo" placeholder="Message for all customers (empty = no message)" value="${esc(c.notice || '')}" style="flex:1;min-width:260px"></div>
     <button class="btn g" id="sSaveLook">Save look</button><p class="muted small">Customers who chose their own theme keep it.</p></section>`;
   if (!S.dir) ['tSave', 'sSavePay'].forEach(id => { const b = $(id); if (!b) return; const sec = b.closest('section');
@@ -339,7 +337,7 @@ VIEWS.settings = async () => {
   $('tSave').onclick = () => { const u = $('tUntil').value; if ($('tOn').checked && !u) return toast('Choose the last day of the testing period.');
     save([['test_period', {on:$('tOn').checked, until:u ? u + 'T21:59:59Z' : null, label:$('tLabel').value.trim() || 'Testing period'}]]); };
   $('lSave').onclick = () => { const d = $('lDate').value; save([['launch_date', d ? d + 'T00:00:00+02:00' : null]]); };
-  $('sSaveLook').onclick = () => save([['default_theme', $('sTh').value], ['app_font', $('sFo').value], ['notice', $('sNo').value.trim()]]);
+  $('sSaveLook').onclick = () => save([['default_theme', $('sTh').value], ['notice', $('sNo').value.trim()]]);
 };
 
 /* ---------- 🛡️ admins (owners) ---------- */
