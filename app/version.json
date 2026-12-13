@@ -3,11 +3,11 @@
  "name": "1.0.18",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "04ac27e8f257",
+ "pack": "65d6d541590a",
  "packUrl": "app/pack.zip",
  "packMB": 1.53,
  "packMinCode": 6,
- "build": "tangaza-2026-12-14b",
+ "build": "tangaza-2026-12-14c",
  "apkDate": "2026-12-09",
- "notes": "Free/Pro and log in"
+ "notes": "Back button"
 }

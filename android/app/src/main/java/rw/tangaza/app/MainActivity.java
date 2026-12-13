@@ -133,11 +133,24 @@ public class MainActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
 
+    // Back: the page decides (close what is open, go to the top, or ask "Leave Tangaza?"). The app never closes by surprise.
     @Override
     public void onBackPressed() {
         if (showingOffline) { finish(); return; }
-        if (web.canGoBack()) web.goBack();
-        else moveTaskToBack(true);
+        web.evaluateJavascript("(function(){try{return window.tzBackNative?window.tzBackNative():'none'}catch(e){return 'none'}})()", r -> {
+            if (r != null && !r.contains("none")) return;          // the page handled it
+            if (web.canGoBack()) { web.goBack(); return; }
+            askLeave();
+        });
+    }
+
+    void askLeave() {
+        new android.app.AlertDialog.Builder(this)
+            .setTitle("Leave Tangaza?")
+            .setMessage("Your designs stay saved on this device.")
+            .setPositiveButton("Stay", null)
+            .setNegativeButton("Leave", (d, w) -> finish())
+            .show();
     }
 
     @Override
@@ -260,6 +273,9 @@ public class MainActivity extends Activity {
     class Bridge {
         @JavascriptInterface
         public String version() { return BuildConfigHolder.version(MainActivity.this); }
+
+        @JavascriptInterface
+        public void exitApp() { runOnUiThread(() -> finish()); }
 
         @JavascriptInterface
         public boolean online() {
