@@ -9485,7 +9485,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-13c';
+const TZ_BUILD = 'tangaza-2026-12-14a';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -10062,7 +10062,7 @@ loadDetails(); fillDetails(); renderChips(); renderForm(); renderDesigns(); rend
       <div class="tzMiniRow">${tplIds.map(k => `<button type="button" class="tzMiniP" data-bizgo="${k}"><canvas width="132" height="234" aria-hidden="true"></canvas><span>${label(k)}</span></button>`).join('')}</div>`;
     const MINI = {clothes:63, shoes:64, food:61, build:56, hardware:60, salon:65, phones:68, solar:62, harvest:59, property:67, jobs:66, tailor:57, bakery:84, garage:58, tutoring:55, event:72, general:69};   // v59: each business shows a different Pro design with the cut-out photo
     const drawMini = btn => { if (btn.__d) return; btn.__d = 1; const k = btn.dataset.bizgo, m = MINI[k], si = (m != null && STYLES[m] && !STYLES[m].ai && (!STYLES[m].tpls || STYLES[m].tpls.includes(k)) && !tzHiddenStyle(m)) ? m : (DEFAULT_STYLE[k] != null && styleOn(DEFAULT_STYLE[k])) ? DEFAULT_STYLE[k] : 0;
-      const cv = btn.querySelector('canvas'); btn.classList.add('tzMiniWait');   // v59: a card is shown only when its photos are ready (never "Loading the photo")
+      btn.dataset.si = si; const cv = btn.querySelector('canvas'); btn.classList.add('tzMiniWait');   // v59: a card is shown only when its photos are ready (never "Loading the photo")
       const wait = round => whenReady(k, si, (sc, ok) => { if (!ok){ if (round < 6) setTimeout(() => wait(round + 1), 1500); return; } try { drawSmall(cv, sc); btn.classList.remove('tzMiniWait'); } catch(e){} }); wait(0);
       (window.__tzPreWait = window.__tzPreWait || []).push(() => { if (btn.classList.contains('tzMiniWait')) return; try { drawSmall(cv, sceneFor(k, si)); } catch(e){} }); };
     tzAfterSplash(() => strip.querySelectorAll('.tzMiniP').forEach((b, i) => setTimeout(() => drawMini(b), 200 + i*150)));
@@ -10615,6 +10615,27 @@ setLang(LANG);
     document.addEventListener('focusout', e => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
       if (window.visualViewport && visualViewport.scale > 1.01){ vp.setAttribute('content', base + ', maximum-scale=1'); setTimeout(() => vp.setAttribute('content', base), 300); } }, true); } }
 
+/* ==== v75: a tap on any example poster (top posters, "See posters for your business", showcase) opens exactly that design ==== */
+window.tzOpenDesign = (tpl, si) => {
+  if (!TEMPLATES[tpl]) return; si = +si;
+  try { track('example_open', tpl + ':' + si); } catch(e){}
+  if (edit.on){ exitEdit(); PROJ.cur = null; }
+  try { tzFreshData(tpl); } catch(e){}
+  state.tpl = tpl; if (STYLES[si]) state.style[tpl] = si;
+  try { markStart(); } catch(e){}
+  renderChips(); renderForm(); renderDesigns(); render();
+  const phone = matchMedia('(max-width:760px)').matches;
+  if (phone){ try { if (window.tzWizGo) window.tzWizGo(1); } catch(e){} window.__tzEditFrom = 1; setTimeout(() => enterEdit(), 120); }
+  else { const p = $('poster'); if (p) (p.closest('section') || p).scrollIntoView({behavior:'smooth', block:'start'}); }
+};
+window.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('.tzHero .tzCard, .tzBiz .tzMiniP[data-bizgo]'); if (!t) return;
+  let tpl, si;
+  if (t.classList.contains('tzCard')){ tpl = t.dataset.tpl || state.tpl; si = t.dataset.herostyle; }
+  else { tpl = t.dataset.bizgo; si = t.dataset.si != null ? t.dataset.si : (state.style[tpl] ?? DEFAULT_STYLE[tpl] ?? 0); }
+  if (si == null || !TEMPLATES[tpl]) return;
+  e.preventDefault(); e.stopImmediatePropagation(); window.tzOpenDesign(tpl, si);
+}, true);
 /* ==== v74: phones — at the bottom of the home page: "Made with Tangaza" (moving examples) + "Start from a ready design" ==== */
 { const mq = matchMedia('(max-width:760px)');
   const T = x => { try { return trText(x); } catch(e){ return x; } };
@@ -10631,8 +10652,7 @@ setLang(LANG);
   function draw(c, k, si){ const keep = state.tpl; try { state.tpl = k; const sc = buildScene('status', si, true); state.tpl = keep; drawSmall(c, sc); } catch(e){ state.tpl = keep; } }
   function open(k, si){
     try { track('showcase_open', k + ':' + si); } catch(e){}
-    const chip = document.querySelector(`#tplChips [data-tpl="${k}"]`); if (chip) chip.click();
-    setTimeout(() => { const d = document.querySelector(`#designs .design[data-style="${si}"]`); if (d) d.click(); }, 450); }
+    window.tzOpenDesign(k, si); }
   let sec = null, made = false;
   function build(){
     if (sec || !document.querySelector('#tplChips [data-tpl]')) return;
