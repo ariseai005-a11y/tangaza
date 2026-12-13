@@ -104,7 +104,7 @@ document.addEventListener('click', async e => { if (e.target.closest('[data-act=
 
 /* ---------- tabs (what each role can see) ---------- */
 const RN = r => ({director:'Managing Director', owner:'Own Administrator', team:'Arise Team'})[r] || r;
-const TABS = {owner:[['overview','📊 Overview'],['payments','💰 Payments'],['codes','🎟️ Free codes'],['customers','👥 Customers'],['designs','🎨 Designs'],['settings','⚙️ Settings'],['admins','🛡️ Admins'],['log','📝 Activity']],
+const TABS = {owner:[['overview','📊 Overview'],['pro','👑 Pro applications'],['payments','💰 Payments'],['codes','🎟️ Free codes'],['customers','👥 Customers'],['designs','🎨 Designs'],['settings','⚙️ Settings'],['admins','🛡️ Admins'],['log','📝 Activity']],
   team:[['customers','👥 Customers'],['designs','🎨 Designs'],['log','📝 My activity']]};
 TABS.director = TABS.owner;
 function tabs(extra){ $('tabs').innerHTML = TABS[S.role].map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${n}${extra && extra[k] ? `<span class="n">${extra[k]}</span>` : ''}</button>`).join(''); }
@@ -246,6 +246,22 @@ document.addEventListener('click', async e => {
 });
 
 /* ---------- 👥 customers (owners + team) ---------- */
+VIEWS.pro = async () => {
+  let list; try { list = await rpc('admin_pro_requests'); }
+  catch(err){ $('view').innerHTML = `<section class="card"><h2>👑 Pro applications</h2><div class="msg">Pro applications are not set up in Supabase yet: run <b>tangaza-part6-pro-requests.sql</b> once. (${esc(err.message || err)})</div></section>`; return; }
+  const pend = list.filter(r => r.status === 'pending'), rest = list.filter(r => r.status !== 'pending');
+  const pill = st => st === 'approved' ? '<span class="pill pro">👑 Pro</span>' : st === 'pending' ? '<span class="pill">⏳ waiting</span>' : `<span class="pill bad">${esc(st)}</span>`;
+  $('view').innerHTML = `<section class="card"><h2>👑 Waiting for approval (${pend.length})</h2><p class="sub">Customers asked for Pro. Pro costs <b>0 Frw</b> for now (the price is decided by the Managing Director). Approve to remove the “Made with Tangaza” badge from their work.</p>
+    ${pend.length ? `<div class="wrap"><table class="tbl"><tr><th>Customer</th><th>Asked</th><th></th></tr>${pend.map(r => `<tr><td><b>${esc(r.email)}</b></td><td class="small">${day(r.asked_at)}</td>
+      <td><button class="btn g" data-papprove="${r.user_id}">✓ Approve</button> <button class="btn r" data-pdecline="${r.user_id}">Decline</button></td></tr>`).join('')}</table></div>` : '<p class="muted">Nobody is waiting.</p>'}</section>
+    <section class="card"><h2>All decisions (${rest.length})</h2><div class="wrap"><table class="tbl"><tr><th>Customer</th><th>Status</th><th>Decided</th><th></th></tr>${rest.map(r => `<tr><td><b>${esc(r.email)}</b>${r.note ? `<div class="muted small">${esc(r.note)}</div>` : ''}</td><td>${pill(r.status)}</td>
+      <td class="small">${r.decided_at ? day(r.decided_at) : ''}<br><span class="muted">${esc(r.decided_by || '')}</span></td>
+      <td>${r.status === 'approved' ? `<button class="btn r" data-premove="${r.user_id}">Remove Pro</button>` : `<button class="btn" data-papprove="${r.user_id}">Approve</button>`}</td></tr>`).join('')}</table></div></section>`;
+  $('view').onclick = async e => { const b = e.target.closest('[data-papprove],[data-pdecline],[data-premove]'); if (!b) return;
+    const [uid, st] = b.dataset.papprove ? [b.dataset.papprove, 'approved'] : b.dataset.pdecline ? [b.dataset.pdecline, 'declined'] : [b.dataset.premove, 'removed'];
+    let note = null; if (st !== 'approved'){ note = ask(st === 'declined' ? 'Why decline? (the customer can apply again)' : 'Why remove Pro?'); if (!note) return toast('Please write why.'); }
+    b.disabled = true; try { await rpc('decide_pro', {p_user:uid, p_status:st, p_note:note}); toast(st === 'approved' ? '✓ Approved: Pro is on for this customer' : '✓ Saved'); go('pro'); } catch(err){ b.disabled = false; toast(err.message); } };
+};
 VIEWS.customers = async () => {
   $('view').innerHTML = `<section class="card"><h2>👥 Customers</h2><p class="sub">${S.own ? 'Search, give or remove Pro, block or unblock (always write why).' : 'Search a customer to help them. You can unblock an account; giving Pro and blocking are for Own Administrators.'}</p>
     <div class="row"><input id="qS" placeholder="Email, business or phone" style="flex:1;min-width:220px"><button class="btn g" id="qGo">Search</button></div><div id="qRes"></div></section>`;
@@ -322,6 +338,7 @@ VIEWS.settings = async () => {
     <section class="card"><h2>🎨 Look of the app</h2>
     <div class="row"><label>Default theme <select id="sTh">${THEMES.map(([k, n]) => `<option value="${k}" ${c.default_theme === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
     <div class="row"><input id="sNo" placeholder="Message for all customers (empty = no message)" value="${esc(c.notice || '')}" style="flex:1;min-width:260px"></div>
+    <div class="row"><label><input type="checkbox" id="sSI" ${c.signin_required === false ? '' : 'checked'}> Customers must log in before they create (editor, Photo Studio, save, share)</label></div>
     <button class="btn g" id="sSaveLook">Save look</button><p class="muted small">Customers who chose their own theme keep it.</p></section>`;
   if (!S.dir) ['tSave', 'sSavePay'].forEach(id => { const b = $(id); if (!b) return; const sec = b.closest('section');
     sec.querySelectorAll('input,select').forEach(x => x.disabled = true); b.hidden = true;
@@ -337,7 +354,7 @@ VIEWS.settings = async () => {
   $('tSave').onclick = () => { const u = $('tUntil').value; if ($('tOn').checked && !u) return toast('Choose the last day of the testing period.');
     save([['test_period', {on:$('tOn').checked, until:u ? u + 'T21:59:59Z' : null, label:$('tLabel').value.trim() || 'Testing period'}]]); };
   $('lSave').onclick = () => { const d = $('lDate').value; save([['launch_date', d ? d + 'T00:00:00+02:00' : null]]); };
-  $('sSaveLook').onclick = () => save([['default_theme', $('sTh').value], ['notice', $('sNo').value.trim()]]);
+  $('sSaveLook').onclick = () => save([['default_theme', $('sTh').value], ['notice', $('sNo').value.trim()], ['signin_required', $('sSI').checked]]);
 };
 
 /* ---------- 🛡️ admins (owners) ---------- */

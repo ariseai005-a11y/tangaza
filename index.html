@@ -1345,6 +1345,26 @@ html.tzCalmWeek #tzShow .ts-row{animation:none}
 }
 @media (prefers-reduced-motion:reduce){#tzShow .ts-row{animation:none}#tzShow .ts-track{overflow-x:auto}}
 </style>
+<style>/* v76: Free / Pro */
+.tzProBtn.tzFreeBtn{display:inline-flex;align-items:center;gap:6px}
+.tzProBtn .tzPlanName{display:inline!important;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.28)}
+.tzProBtn.tzFreeBtn em{font-style:normal;font-size:.85em;white-space:nowrap}
+#tzProSheet{position:fixed;inset:0;z-index:2147482100;background:rgba(6,20,14,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#tzProSheet[hidden]{display:none}
+#tzProSheet .tp-card{position:relative;width:100%;max-width:400px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#17211C;border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#tzProSheet .tp-x{position:absolute;top:10px;right:12px;border:0;background:#F1F4F2;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+#tzProSheet .tp-plan{font-size:13px;color:#5b6360}#tzProSheet .tp-plan span{display:inline-block;font-weight:800;padding:3px 10px;border-radius:999px;background:#E9ECEA;color:#17211C;margin-right:4px}
+#tzProSheet .tp-plan span.pro{background:#F2B705}
+#tzProSheet h2{margin:12px 0 2px;font-size:24px;color:var(--brandDeep,#0B3D2E)}
+#tzProSheet .tp-price{margin:0 0 10px;color:#5b6360}#tzProSheet .tp-price b{font-size:22px;color:#0B6E4F}
+#tzProSheet ul{list-style:none;padding:12px;margin:0 0 14px;background:#F3FAF6;border-radius:14px;display:grid;gap:7px;font-size:14px}
+#tzProSheet .tp-mail{font-size:14px;background:#FFF8E1;border-radius:12px;padding:10px 12px}
+#tzProSheet .tp-go{width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:16px;background:var(--brand2,#F2B705);color:#17211C;cursor:pointer;box-shadow:0 4px 0 var(--brand2Dark,#B98A00)}
+#tzProSheet .tp-go:disabled{opacity:.6}
+#tzProSheet .tp-ok,#tzProSheet .tp-wait{font-size:18px;margin:6px 0}
+#tzProSheet .tp-no{color:#9A3412;font-size:14px}
+#tzProSheet .tp-msg{display:block;margin-top:8px;color:#9A3412;font-size:13px;font-style:normal}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1670,6 +1690,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=ff9e1cc638';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=ff9e1cc638&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=f27c9b8d41';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=f27c9b8d41&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
