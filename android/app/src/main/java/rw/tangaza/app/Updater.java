@@ -96,7 +96,7 @@ final class Updater {
         act.runOnUiThread(() -> web.evaluateJavascript("(function(){try{return !!(window.tzIdle&&window.tzIdle())}catch(e){return false}})()", v -> {
             if (!"true".equals(v)) return;
             applyReadyPack();
-            if (justUpdated) { justUpdated = false; web.reload(); Toast.makeText(act, "Tangaza was updated ✓ / Tangaza yavuguruwe ✓", Toast.LENGTH_SHORT).show(); }
+            justUpdated = false;   // no reload while the person is using Tangaza: the new pages show the next time it opens
         }));
     }
 

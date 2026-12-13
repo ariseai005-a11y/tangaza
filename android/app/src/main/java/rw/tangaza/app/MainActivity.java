@@ -204,6 +204,15 @@ public class MainActivity extends Activity {
         @Override
         public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return handle(r.getUrl()); }
 
+        // If the page's drawing part stops (low memory on a phone), Tangaza starts it again instead of closing the app.
+        @Override
+        public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
+            if (Build.VERSION.SDK_INT < 26) return false;
+            try { android.view.ViewGroup parent = (android.view.ViewGroup) v.getParent(); if (parent != null) parent.removeView(v); v.destroy(); } catch (Exception e) { }
+            recreate();
+            return true;
+        }
+
         @Override
         public void onPageFinished(WebView v, String url) {
             if (url.startsWith("https://")) showingOffline = false;

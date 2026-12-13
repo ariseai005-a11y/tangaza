@@ -4461,7 +4461,8 @@ function tzSyncForm(){
     if (f.items && JSON.stringify(e.items || null) === b.items){ e.items = f.items; b.items = JSON.stringify(f.items); } }
 }
 /* the Android app asks this before switching on a downloaded update: only when the customer is free (home page, not typing, not editing) */
-window.tzIdle = () => { const st = document.getElementById('studio'); if (st && !st.hidden) return false;
+window.tzIdle = () => false;   /* v80: updates switch on the next time Tangaza opens, never in the middle of use (no more 'refreshing') */
+window.__tzIdleOld = () => { const st = document.getElementById('studio'); if (st && !st.hidden) return false;
   if (document.querySelector('#tzPrev,#tzSideDim,#tzInst,.modal:not([hidden]),dialog[open]')) return false;
   const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return false;
   if ((window.__tzWizStep || 0) > 0) return false; if (edit && edit.on) return false;
@@ -9502,7 +9503,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-14f';
+const TZ_BUILD = 'tangaza-2026-12-14g';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -9936,7 +9937,7 @@ loadDetails(); fillDetails(); renderChips(); renderForm(); renderDesigns(); rend
   const io = new IntersectionObserver(es => es.forEach(en => { ioSeen++;
     const el = en.target, r = en.boundingClientRect;
     if (en.isIntersecting){ if (!el.classList.contains('tzIn')){ el.classList.toggle('tzFromTop', r.top < 0); el.classList.add('tzIn'); } }
-    else if (r.top >= innerHeight || r.bottom <= 0) el.classList.remove('tzIn');
+    /* v80: shown once, never hidden and played again (it looked like the page was refreshing) */
   }), {threshold:0, rootMargin:'0px 0px -24px 0px'});
   // safety: nothing may stay invisible (if the phone's browser does not report, show everything)
   setTimeout(() => { if (!ioSeen) document.querySelectorAll('.tzR').forEach(el => { el.classList.remove('tzR'); io.unobserve(el); }); }, 1500);
@@ -10064,7 +10065,7 @@ loadDetails(); fillDetails(); renderChips(); renderForm(); renderDesigns(); rend
   }
   if (cards.length && !reduce){
     new IntersectionObserver(es => { heroSeen = es[0].isIntersecting; }, {threshold:0.2}).observe(hero);
-    setTimeout(() => setInterval(nextCard, 4000), 2600);
+    setTimeout(() => setInterval(nextCard, document.documentElement.classList.contains('tzLite') ? 10000 : 5000), 2600);   // v80: calmer, lighter
   }
   // tapping a top poster: open that type of work and design
   document.addEventListener('click', e => {
@@ -10487,7 +10488,7 @@ setLang(LANG);
     if (!host) return null; let box = host.querySelector(':scope > .tzSl'); if (!box){ box = document.createElement('div'); box.className = 'tzSl ' + (cls || ''); box.setAttribute('aria-hidden', 'true'); box.innerHTML = '<i></i><i></i>'; host.prepend(box); }
     clearInterval(box._t); const L = [...box.children]; let i = 0, front = 0; box._keys = keys.join(',');
     const show = async () => { const u = await load(url(keys[i % keys.length])); if (box._keys !== keys.join(',')) return; if (u){ const nxt = L[1 - front]; nxt.style.backgroundImage = `url("${u}")`; nxt.className = 'on k' + (i % 4); L[front].className = 'off'; front = 1 - front; box.classList.add('ready'); } i++; };
-    show(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) box._t = setInterval(() => { if (!document.hidden) show(); }, 6500);
+    show(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('tzLite')) box._t = setInterval(() => { if (!document.hidden) show(); }, 8000);   // v80: slower phones keep one picture
     return box; }
   const root = document.documentElement;
   function heroSlides(){ const k = root.getAttribute('data-theme') || 'green'; const hero = document.querySelector('.tzHero'); if (!hero) return;
@@ -10941,7 +10942,7 @@ window.addEventListener('click', e => {
     had = Math.max(0, had - 1);         // the browser went one step back
     if (!closeTop()) home();
     sync(); });
-  setInterval(sync, 300);
+  setInterval(sync, 500);
 }
 
 
@@ -10950,7 +10951,7 @@ window.addEventListener('click', e => {
   if (h && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     let away = false;
     new IntersectionObserver(es => es.forEach(en => {
-      if (!en.isIntersecting && en.boundingClientRect.bottom < 0 || !en.isIntersecting && en.boundingClientRect.top > innerHeight){ away = true; h.classList.remove('tzPlay'); }
+      if (false){ away = true; h.classList.remove('tzPlay'); }   // v80: the first section no longer replays
       else if (en.isIntersecting && away){ away = false; void h.offsetWidth; h.classList.add('tzPlay'); }
     }), {threshold:0}).observe(h); } }
 

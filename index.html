@@ -1282,7 +1282,7 @@ html.tgOpen,html.tgOpen body{overflow:hidden}
 #studio .st-main::before{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none;opacity:.55;
  background:radial-gradient(30% 26% at 22% 30%,color-mix(in srgb,var(--brand2) 55%,transparent) 0%,transparent 70%),
  radial-gradient(34% 30% at 78% 72%,color-mix(in srgb,var(--brandLight) 70%,transparent) 0%,transparent 70%);
- filter:blur(24px);animation:tzStDrift 26s ease-in-out infinite alternate;will-change:transform}
+ }
 #studio .st-main::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.3px);background-size:22px 22px;
  -webkit-mask:radial-gradient(75% 70% at 50% 50%,transparent 35%,#000 100%);mask:radial-gradient(75% 70% at 50% 50%,transparent 35%,#000 100%)}
@@ -1434,6 +1434,31 @@ html.tzCalmWeek #tzShow .ts-row{animation:none}
 #tzMenu .tm-back{border:0;background:#F1F4F2;width:36px;height:36px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer;margin-right:8px}
 #tzMenu .tm-head{gap:4px}#tzMenu .tm-head b{flex:1}
 #tzMenu .tm-small{margin:18px 6px 0;font-size:12px;color:#9aa39f}
+</style>
+<script>/* v80: slower phones get a lighter Tangaza (fewer moving things), every other phone keeps everything */
+(function(){try{var n=navigator,m=n.deviceMemory||8,c=n.hardwareConcurrency||8,a=/Android (\d+)/.exec(n.userAgent),v=a?+a[1]:99;
+if(m<=3||c<=4||v<=9||/[?&]lite=1/.test(location.search))document.documentElement.classList.add('tzLite');}catch(e){}})();</script>
+<style>/* v80: smooth everywhere */
+.tzGo,.tzFree,.tzHero-h .tzL2{animation:none}
+.tzPlay .tzHero-h .tzL2{animation:tzRise .9s cubic-bezier(.2,.8,.2,1) .25s both!important}
+.tzPlay .tzFree{animation:tzStamp .7s 1.4s cubic-bezier(.2,.9,.3,1.4) both!important}
+.tzGo{animation:none!important}
+html.tzLite .tzHeroBg,html.tzLite .tzSl i,html.tzLite .logo,html.tzLite .logo .lw1,html.tzLite .logo .lw2,html.tzLite .tzLights i,html.tzLite .tzMan *,html.tzLite .tzHat{animation:none!important}
+html.tzLite .tzMeet,html.tzLite .tzFall,html.tzLite .tzBurst{display:none!important}
+html.tzLite .tzBiz-r,html.tzLite #tzShow .ts-row{animation:none!important}
+html.tzLite .tzBiz-v,html.tzLite #tzShow .ts-track{overflow-x:auto!important;-webkit-mask:none!important;mask:none!important}
+html.tzLite #studio .st-main::before{display:none}
+html.tzLite .tzLights i{box-shadow:none!important}
+/* v80: surfaces follow the theme (no plain white boxes); inputs and the poster itself stay as they are */
+:root{--tzSurf:#fff;--tzSurf2:#F6F8F7}
+@supports (color: color-mix(in srgb, red, blue)){
+  html:not([data-theme=dark]){--tzSurf:color-mix(in srgb,var(--brand) 6%,#fff);--tzSurf2:color-mix(in srgb,var(--brand) 12%,#fff);--card:var(--tzSurf)}
+}
+[data-theme=dark]{--tzSurf:var(--card,#131D19);--tzSurf2:#18241F}
+.design,.proj-card,.chip{background:var(--tzSurf)}
+.ac-wrap,.psg-box,.st-drawer,#designs.tzSide,#tzProSheet .tp-card,#tzMenu .tm-card,#tzWelcome .tw-card,#tzLeave .tl-card,#tzFile .tf-card{background:var(--tzSurf)!important}
+#designs.tzSide .design{background:var(--tzSurf2)}
+.design[aria-pressed="true"]{background:var(--tzSurf2)}
 </style>
 </head>
 <body>
@@ -1760,6 +1785,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=5e42cabea4';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=5e42cabea4&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=4d045d3a1a';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=4d045d3a1a&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
