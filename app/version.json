@@ -1,13 +1,13 @@
 {
- "code": 18,
- "name": "1.0.18",
+ "code": 41,
+ "name": "1.0.41",
  "apk": "app/Tangaza.apk",
- "apkMB": 32.8,
- "pack": "65d6d541590a",
+ "apkMB": 32.9,
+ "pack": "9e1ea3c88d16",
  "packUrl": "app/pack.zip",
  "packMB": 1.53,
  "packMinCode": 6,
- "build": "tangaza-2026-12-14c",
- "apkDate": "2026-12-09",
- "notes": "Back button"
+ "build": "tangaza-2026-12-14d",
+ "apkDate": "2026-12-14",
+ "notes": "Android 1.0.41: Back asks before leaving"
 }
