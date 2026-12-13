@@ -1320,6 +1320,31 @@ html.tzCalmWeek #studio .st-main::before{display:none}
 @keyframes tzLangHi{0%,100%{box-shadow:0 0 0 0 rgba(242,183,5,.9)}50%{box-shadow:0 0 0 8px rgba(242,183,5,0)}}
 @media (prefers-reduced-motion:reduce){#tzWelcome .tw-wave,.langSel.tzLangHi{animation:none}}
 </style>
+<style>/* v74: phone showcase at the bottom */
+#tzShow{display:none}
+@media (max-width:760px){
+#tzShow{display:block;margin:8px 0 0;padding:22px 0 26px;background:linear-gradient(180deg,var(--brandDeep,#073D2C),var(--brandDark,#0B6E4F));color:#fff;overflow:hidden}
+#tzShow[hidden]{display:none}
+#tzShow .ts-head{padding:0 18px}#tzShow h2{margin:0;font-size:21px;color:#fff}
+#tzShow .ts-head p{margin:4px 0 14px;font-size:14px;opacity:.85}
+#tzShow .ts-h2{margin-top:26px}
+#tzShow .ts-track{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+#tzShow .ts-row{display:flex;gap:12px;width:max-content;padding:6px 0 10px;animation:tsMove 48s linear infinite}
+#tzShow .ts-track:active .ts-row{animation-play-state:paused}
+@keyframes tsMove{to{transform:translateX(-50%)}}
+#tzShow button{border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer}
+#tzShow .ts-c{flex:0 0 auto;width:118px;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.35),0 0 0 2px rgba(255,255,255,.18)}
+#tzShow canvas{display:block;width:100%;height:auto;aspect-ratio:9/16;background:rgba(255,255,255,.08)}
+#tzShow .ts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px}
+#tzShow .ts-r{display:flex;flex-direction:column;background:#fff;color:#17211C;border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+#tzShow .ts-l{padding:8px 10px 0;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tzShow .ts-use{margin:6px 10px 10px;padding:7px 8px;border-radius:999px;background:var(--brand2,#F2B705);font-weight:800;font-size:13px;text-align:center}
+#tzShow .ts-all{display:block;margin:18px auto 0;padding:12px 20px;border-radius:999px;border:2px solid rgba(255,255,255,.6)!important;font-weight:700}
+html.tzCalm #tzShow .ts-row{animation-duration:90s}
+html.tzCalmWeek #tzShow .ts-row{animation:none}
+}
+@media (prefers-reduced-motion:reduce){#tzShow .ts-row{animation:none}#tzShow .ts-track{overflow-x:auto}}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1645,6 +1670,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=2505d98672';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=2505d98672&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=3269283d90';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=3269283d90&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>

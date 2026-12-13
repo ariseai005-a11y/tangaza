@@ -3,11 +3,11 @@
  "name": "1.0.18",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.8,
- "pack": "24f165079d55",
+ "pack": "74109b817c18",
  "packUrl": "app/pack.zip",
- "packMB": 1.52,
+ "packMB": 1.53,
  "packMinCode": 6,
- "build": "tangaza-2026-12-13b",
+ "build": "tangaza-2026-12-13c",
  "apkDate": "2026-12-09",
- "notes": "One built-in font"
+ "notes": "Showcase on phones"
 }
