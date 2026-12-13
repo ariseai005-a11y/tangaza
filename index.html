@@ -1377,6 +1377,43 @@ html.tzCalmWeek #tzShow .ts-row{animation:none}
 #tzLeave button{border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
 #tzLeave .tl-stay{background:var(--brand,#0B6E4F);color:#fff}#tzLeave .tl-go{background:#EEF1EF;color:#17211C}
 </style>
+<style>/* v78: phone top bar + Menu */
+.tzMenuBtn{display:none}
+@media (max-width:760px){
+  header .hdrBtns{gap:8px!important;flex-wrap:nowrap!important}
+  header .hdrBtns > *:not(.tzMenuBtn):not(.tzProBtn){display:none!important}
+  header .hdrBtns .tzProBtn{padding:6px 10px!important;min-height:38px}
+  header .hdrBtns .tzProBtn em{display:none!important}
+  header .hdrBtns .tzProBtn .tzPlanName{background:none!important;padding:0!important}
+  .tzMenuBtn{display:inline-flex;align-items:center;gap:7px;border:2px solid rgba(255,255,255,.75);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-weight:800;font-size:15px;min-height:40px;cursor:pointer}
+  .tzBurger{display:inline-grid;gap:3px}.tzBurger i{display:block;width:16px;height:2.5px;border-radius:2px;background:currentColor}
+  /* editor: "File" becomes "Menu" in words; projects live inside it */
+  #studio #stFile{font-size:0!important;gap:0}
+  #studio #stFile::before{content:"☰";font-size:17px;margin-right:6px}
+  #studio #stFile::after{content:var(--tzMenuWord,"Menu");font-size:14px;font-weight:800}
+  #studio #stFile span{display:none!important}
+  #studio .projTop{display:none!important}
+}
+#tzMenu{position:fixed;inset:0;z-index:2147482500}
+#tzMenu[hidden]{display:none}
+#tzMenu .tm-dim{position:absolute;inset:0;background:rgba(6,20,14,.5);opacity:0;transition:opacity .2s}
+#tzMenu .tm-card{position:absolute;top:0;right:0;bottom:0;width:min(340px,88vw);background:#fff;color:#17211C;overflow:auto;padding:14px 14px 30px;transform:translateX(100%);transition:transform .22s ease-out;box-shadow:-10px 0 40px rgba(0,0,0,.25)}
+#tzMenu.on .tm-dim{opacity:1}#tzMenu.on .tm-card{transform:none}
+#tzMenu .tm-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#tzMenu .tm-head b{font-size:20px}
+#tzMenu .tm-x{border:0;background:#F1F4F2;width:36px;height:36px;border-radius:50%;font-size:22px;cursor:pointer}
+#tzMenu .tm-i{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:11px 6px;border-radius:12px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+#tzMenu .tm-i:active{background:#F1F4F2}
+#tzMenu .tm-ic{font-size:22px;width:30px;text-align:center}
+#tzMenu .tm-t{flex:1;min-width:0;display:grid}#tzMenu .tm-t b{font-size:16px}#tzMenu .tm-t small{color:#5b6360;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tzMenu .tm-go{font-size:22px;color:#9aa39f}
+#tzMenu .tm-h{margin:14px 6px 6px;font-size:13px;font-weight:800;color:#5b6360;text-transform:none}
+#tzMenu .tm-langs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 4px}
+#tzMenu .tm-langs button,#tzMenu .tm-th button{border:2px solid #E3E8E5;background:#F7FAF8;border-radius:12px;padding:10px 8px;font:inherit;font-size:14px;font-weight:700;color:#17211C;cursor:pointer;text-align:left}
+#tzMenu .tm-langs button[aria-pressed="true"],#tzMenu .tm-th button[aria-pressed="true"]{border-color:var(--brand,#0B6E4F);background:var(--tint,#E8F5EE)}
+#tzMenu .tm-th{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 4px}
+#tzMenu .tm-th button{display:flex;align-items:center;gap:8px}#tzMenu .tm-th i{flex:0 0 auto;width:22px;height:22px;border-radius:50%}
+#tzMenu .tm-th span{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1702,6 +1739,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=3597655634';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=3597655634&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=5d049fd605';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=5d049fd605&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>

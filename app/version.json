@@ -3,11 +3,11 @@
  "name": "1.0.41",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "9e1ea3c88d16",
+ "pack": "98c2965863ba",
  "packUrl": "app/pack.zip",
  "packMB": 1.53,
  "packMinCode": 6,
- "build": "tangaza-2026-12-14d",
+ "build": "tangaza-2026-12-14e",
  "apkDate": "2026-12-14",
- "notes": "Android 1.0.41: Back asks before leaving"
+ "notes": "Phone menu"
 }
