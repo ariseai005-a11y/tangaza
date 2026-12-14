@@ -1590,7 +1590,7 @@ html.tzScrolled header .tzLights{opacity:calc(1 - var(--tzHs,0) * .6)}
 @keyframes tzDizzy{0%{transform:translateX(-60%) rotate(0)}50%{transform:translateX(-40%) rotate(20deg)}100%{transform:translateX(-60%) rotate(0)}}
 .tzToon.hurt .tb{animation:tzWobble .3s ease-in-out 4!important}
 @keyframes tzWobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
-.tzSay{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#17211C;font:800 12px/1.2 TzUI,sans-serif;padding:4px 8px;border-radius:10px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.25);animation:tzSay 1.7s ease-out forwards;pointer-events:none}
+.tzSay{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#17211C;font:800 10px/1.2 TzUI,sans-serif;padding:4px 8px;border-radius:10px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.25);animation:tzSay 1.7s ease-out forwards;pointer-events:none}
 .tzSay::after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border:5px solid transparent;border-top-color:#fff;border-bottom:0}
 @keyframes tzSay{0%{opacity:0;transform:translate(-50%,-80%) scale(.7)}15%{opacity:1;transform:translate(-50%,-100%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-130%)}}
 html.tzLite .tzToon .wave,html.tzLite .tzToon.v-boat .tb,html.tzLite .tzToon .tzVeh.boat,html.tzLite .tzToon .steam{animation:none!important}
@@ -1599,7 +1599,7 @@ html.tzLite .tzToon .wave,html.tzLite .tzToon.v-boat .tb,html.tzLite .tzToon .tz
 .tzRope{position:absolute;left:0;top:0;width:3px;margin-left:-1.5px;transform-origin:50% 0;border-radius:2px;pointer-events:none;
   background:repeating-linear-gradient(170deg,#B07A3B 0 4px,#8A5A26 4px 7px);box-shadow:0 1px 2px rgba(0,0,0,.3)}
 .tzRope::before{content:"";position:absolute;left:-4px;top:-5px;width:11px;height:6px;border-radius:3px;background:#5B3A1A}
-.tzClimber{transform-origin:11px 2px}
+.tzClimber{transform-origin:8.5px 2px}
 .tzClimber .tb{animation:none!important}
 .tzClimber.climb .tb{animation:tzClimb .5s ease-in-out infinite!important;transform-origin:20px 3px}
 @keyframes tzClimb{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
@@ -1633,6 +1633,28 @@ html.tzLite .tzClimber.climb .tb{animation:none!important}
 .tzToon.v-phone .fN .te{transform:translateY(2px)}
 .tzToon.v-culture .tb{animation-duration:2.6s!important}
 html.tzLite .tzToon .sweat,html.tzLite .tzToon.v-hot::before,html.tzLite .tzToon.sleep .tb,html.tzLite .tzToon.tired .tb,html.tzLite .tzToon.v-phone .glow{animation:none!important}
+</style>
+<style>/* v87: Lake Kivu: a real-looking little lake, floating boats that can break */
+.tzToon .tzVeh.boat{width:185%!important;bottom:-13px}
+.tzToon.v-boat .tb{animation:none!important}
+.tzToon .tzVeh.boat{animation:none!important}
+.tzToon .tzVeh.boat .wback{animation:tzWaveA 3.2s linear infinite}
+.tzToon .tzVeh.boat .wfront{animation:tzWaveB 2.1s linear infinite}
+@keyframes tzWaveA{to{transform:translateX(32px)}}
+@keyframes tzWaveB{to{transform:translateX(-32px)}}
+.tzToon .tzVeh.boat .wake{opacity:0;transition:opacity .4s}
+.tzToon.wakeon .tzVeh.boat .wake{opacity:1}
+.tzToon .bh1,.tzToon .bh2{transform-box:fill-box;transition:transform .9s cubic-bezier(.3,.7,.4,1),opacity .9s}
+.tzToon.crash .bh1{transform:translate(-10px,8px) rotate(-35deg);opacity:0}
+.tzToon.crash .bh2{transform:translate(10px,8px) rotate(35deg);opacity:0}
+.tzToon.crash .oar{transition:transform 1s,opacity 1s;transform:translate(6px,10px) rotate(60deg);opacity:0}
+.tzToon.crash > svg:first-child{transition:transform 1.2s ease-in,opacity 1.2s;transform:translateY(26px) rotate(25deg) scale(.7);opacity:0}
+.tzToon.crash::after{content:"💦";position:absolute;left:50%;bottom:-4px;font-size:20px;transform:translateX(-50%);animation:tzSplash 1.2s ease-out forwards}
+@keyframes tzSplash{0%{opacity:0;transform:translate(-50%,6px) scale(.5)}30%{opacity:1;transform:translate(-50%,-6px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-14px) scale(1.4)}}
+.tzToon.crash{pointer-events:none!important}
+.tzToon.arrive{animation:tzArrive 1.2s ease-out}
+@keyframes tzArrive{from{opacity:0}to{opacity:1}}
+html.tzLite .tzToon .tzVeh.boat .wback,html.tzLite .tzToon .tzVeh.boat .wfront{animation:none!important}
 </style>
 </head>
 <body>
@@ -1959,6 +1981,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=d866d635dc';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=d866d635dc&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=48727e4667';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=48727e4667&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
