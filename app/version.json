@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "d117a7071573",
+ "pack": "893e9ea93bd1",
  "packUrl": "app/pack.zip",
  "packMB": 1.55,
  "packMinCode": 6,
- "build": "tangaza-2026-12-14r",
+ "build": "tangaza-2026-12-14s",
  "apkDate": "2026-12-14",
- "notes": "Calmer top bar on laptops: logo, My projects, profile picture; Merry Christmas beside the name"
+ "notes": "Link preview uses the new address"
 }
