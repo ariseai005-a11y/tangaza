@@ -1656,6 +1656,24 @@ html.tzLite .tzToon .sweat,html.tzLite .tzToon.v-hot::before,html.tzLite .tzToon
 @keyframes tzArrive{from{opacity:0}to{opacity:1}}
 html.tzLite .tzToon .tzVeh.boat .wback,html.tzLite .tzToon .tzVeh.boat .wfront{animation:none!important}
 </style>
+<style>/* v89: calm top bar on laptops too — logo, My projects, profile picture. Language, theme and Pro live in the profile menu. */
+@media (min-width:761px){
+  header .hdrBtns > .tzHi, header .hdrBtns > .langSel, header .hdrBtns > .tzTheme, header .hdrBtns > .tzProBtn, header .hdrBtns > .acctChip{display:none!important}
+  header .tzHi{display:none!important}
+  header .hdrBtns{gap:14px!important;align-items:center}
+  .tzMeBtn{display:inline-flex;align-items:center;gap:8px;border:0;background:rgba(255,255,255,.14);padding:4px 12px 4px 4px;border-radius:999px;cursor:pointer;color:var(--onBrand,#fff);font:inherit}
+  .tzMeBtn:hover{background:rgba(255,255,255,.24)}
+  .tzMeBtn .av{border-radius:50%;box-shadow:0 0 0 2px #fff;display:grid;place-items:center;object-fit:cover;background:var(--brand2,#F2B705);color:#17211C;font-weight:800}
+  .tzMeBtn .av.tzAnon{background:rgba(255,255,255,.2);color:#fff}
+  .tzMeBtn small{font-size:13px;font-weight:800;line-height:1;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.22)}
+  .tzMeBtn small.pro{background:var(--brand2,#F2B705);color:#17211C}
+}
+/* "Merry Christmas!" sits beside the name, on one line, clear of the lights */
+header h1{display:inline-flex;align-items:baseline;white-space:nowrap}
+header .tzGreet{position:static!important;margin:0 0 0 9px!important;top:auto;left:auto;font-size:14px!important;line-height:1;transform:translateY(-1px)}
+@media (max-width:420px){header .tzGreet{font-size:11.5px!important;margin-left:6px!important}}
+@media (max-width:340px){header .tzGreet{display:none!important}}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1981,6 +1999,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=06b5c0adcb';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=06b5c0adcb&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=b2a2d6b99c';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=b2a2d6b99c&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
