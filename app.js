@@ -9517,7 +9517,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-14m';
+const TZ_BUILD = 'tangaza-2026-12-14n';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -10742,6 +10742,47 @@ setLang(LANG);
   /* little comedy shows now and then, so the page never feels empty */
   const SAY = {hi:['Muraho!','Hi!','Bonjour!','Mambo!'], ouch:['Aïe!','Ouch!','Ayi!'], lol:['Haha!','😂','Hehe'], yum:['Mmm ☕','Ikawa nziza!'], go:['Wheee!','Tugende!','🏁']};
   const pick = a => a[Math.floor(Math.random() * a.length)];
+  /* what each theme gives the friends:
+     Green: skates (and the greetings). Kigali Sunset: sunglasses, it is hot: one drinks water and splashes, one sweats.
+     Imigongo: Rwandan traditional clothes (umushanana and a sash). Thousand Hills: walking boots, one very tired, one asleep.
+     Dark (night): one asleep in a bed, one on the phone with the screen light on the face. Kivu: boats. Coffee: cups. */
+  const SHADES = `<g class="shades"><rect x="17.5" y="30" width="11" height="7" rx="3" fill="#111"/><rect x="31.5" y="30" width="11" height="7" rx="3" fill="#111"/><path d="M28.5 32.5 H31.5" stroke="#111" stroke-width="1.6"/><path d="M19.5 31.5 l4 0" stroke="#fff" stroke-width="1" opacity=".6"/><path d="M33.5 31.5 l4 0" stroke="#fff" stroke-width="1" opacity=".6"/></g>`;
+  const BOTTLE = `<g class="bottle"><rect x="47.5" y="58" width="7" height="13" rx="2.5" fill="#7FD3F7" stroke="#2C86B0" stroke-width="1"/><rect x="49" y="55.5" width="4" height="3" rx="1" fill="#2C86B0"/><rect x="48.5" y="62" width="5" height="3" fill="#fff" opacity=".7"/></g>`;
+  const SWEAT = `<g class="sweat"><path d="M45 26 q2 4 0 6 q-2 -2 0 -6Z" fill="#8EDBFF"/><path d="M15 30 q2 4 0 6 q-2 -2 0 -6Z" fill="#8EDBFF"/></g>`;
+  const MUSHANANA = `<g class="cloth"><path d="M16 50 Q30 45 44 50 L47 72 Q30 77 13 72 Z" fill="#F3E6C8"/><path d="M14 66 Q30 71 46 66 L46.5 70 Q30 75 13.5 70Z" fill="#2B1B12"/><path d="M15 67.5 l3 2 l3 -2 l3 2 l3 -2 l3 2 l3 -2 l3 2 l3 -2 l3 2 l3 -2" stroke="#C2582E" stroke-width="1.2" fill="none"/>
+    <path d="M40 48 Q31 60 19 72 L24 73 Q34 61 44 51Z" fill="#C2582E"/><path d="M41 50 l-3 4 l-2 -2 l-3 4 l-2 -2 l-3 4" stroke="#2B1B12" stroke-width="1" fill="none"/></g>`;
+  const BOYCLOTH = `<g class="cloth"><rect x="17" y="49" width="26" height="22" rx="8" fill="#F3E6C8"/><path d="M41 49 L20 70 L25 71 L43 53Z" fill="#2B1B12"/><path d="M38 52 l-2 3 l2 1 l-3 3 l2 1 l-3 3" stroke="#E9B44C" stroke-width="1.1" fill="none"/></g>`;
+  const BOOTS = side => `<path class="boot" d="M${side === 1 ? 19.5 : 31.5} 75 h8 v7.5 q0 2.5 -2.5 2.5 h-8.5 q-1.8 0 -1.8 -1.8 v-1.2 h4.8Z" fill="#6B3F1D" stroke="#3B220F" stroke-width=".8"/>`;
+  const PHONE = `<g class="phone"><rect x="24" y="43" width="11" height="17" rx="2.4" fill="#1b1b1b"/><rect x="25.3" y="44.6" width="8.4" height="12.6" rx="1" fill="#9EE7FF"/><rect x="26.5" y="46" width="6" height="1.5" fill="#fff" opacity=".8"/><rect x="26.5" y="49" width="4" height="1.5" fill="#fff" opacity=".6"/></g>`;
+  const GLOW = `<defs><radialGradient id="tzGlowB" cx="50%" cy="60%" r="55%"><stop offset="0" stop-color="#9EE7FF" stop-opacity=".75"/><stop offset="1" stop-color="#9EE7FF" stop-opacity="0"/></radialGradient></defs><ellipse class="glow" cx="30" cy="40" rx="17" ry="15" fill="url(#tzGlowB)"/>`;
+  const BED = `<svg class="tzVeh bed" viewBox="0 0 70 44" aria-hidden="true"><rect x="2" y="2" width="8" height="38" rx="3" fill="#8B5A2B"/><rect x="60" y="14" width="8" height="26" rx="3" fill="#8B5A2B"/><rect x="6" y="24" width="58" height="10" rx="3" fill="#A86B34"/>
+    <path d="M10 12 Q35 6 62 14 L62 28 Q35 32 10 28Z" fill="#3F6BD6"/><path d="M12 15 Q35 10 60 17" stroke="#fff" stroke-width="1.4" fill="none" stroke-dasharray="3 3" opacity=".6"/><path d="M14 20 Q35 16 58 22" stroke="#FFD43B" stroke-width="1.2" fill="none" opacity=".7"/></svg>`;
+  const inArm = (svg, arm, add) => svg.replace(new RegExp('(<g class="' + arm + '">[\\s\\S]*?)(<\\/g>)'), '$1' + add + '$2');
+  const inLeg = (svg, leg, add) => svg.replace(new RegExp('(<g class="' + leg + '">[\\s\\S]*?)(<\\/g>)'), '$1' + add + '$2');
+  const beforeHead = (svg, add) => svg.replace('<circle cx="30" cy="34" r="15"', add + '<circle cx="30" cy="34" r="15"');
+  const onFace = (svg, add) => svg.replace(/(<g class="fG">[\s\S]*?<\/g><\/g>)/, '$1' + add);   // above the face, below the hat
+  function dress(k, svg, theme){
+    const kid = k === 'girl' || k === 'boy', cls = [], add = [];
+    let extra = '';
+    if (kid){
+      if (theme === 'kivu'){ extra = BOAT; cls.push('v-boat'); }
+      else if (theme === 'coffee'){ svg = inArm(svg, 'ta2', CUP); extra = ROLLER; cls.push('v-coffee'); }
+      else if (theme === 'sunset'){ svg = onFace(svg, SHADES); extra = k === 'girl' ? SKATE : ROLLER; cls.push('v-wheels', 'v-hot');
+        if (k === 'girl'){ svg = inArm(svg, 'ta2', BOTTLE); cls.push('v-water'); } else { svg = onFace(svg, SWEAT); cls.push('v-sweat'); } }
+      else if (theme === 'imigongo'){ svg = beforeHead(svg, k === 'girl' ? MUSHANANA : BOYCLOTH); extra = k === 'girl' ? SKATE : ROLLER; cls.push('v-wheels', 'v-culture'); }
+      else if (theme === 'hills'){ svg = inLeg(inLeg(svg, 'tl1', BOOTS(1)), 'tl2', BOOTS(2)); cls.push('v-boots');
+        if (k === 'girl'){ svg = onFace(svg, SWEAT); cls.push('tired'); } else cls.push('sleep'); }
+      else if (theme === 'dark'){
+        if (k === 'girl'){ extra = BED; cls.push('v-bed', 'sleep'); }
+        else { svg = svg.replace('<g class="tb">', '<g class="tb">' + GLOW).replace(/(<\/g>)(\$\{|<g transform="translate\(0)/, '$1$2'); svg = onFace(svg, PHONE); cls.push('v-phone'); } }
+      else { extra = k === 'girl' ? SKATE : ROLLER; cls.push('v-wheels'); }
+    } else {
+      if (theme === 'dark' || (theme === 'hills' && k !== 'chick')) cls.push('sleep');
+      else if (theme === 'sunset') cls.push('v-sweat-s');
+    }
+    return {svg, extra, cls}; }
+  const asleep = t => t.el.classList.contains('sleep');
+
   function say(t, list){ if (!layer) return; const b = document.createElement('div'); b.className = 'tzSay'; b.textContent = pick(list);
     b.style.left = (t.x + t.w / 2) + 'px'; b.style.top = (t.y - 12) + 'px'; layer.appendChild(b); setTimeout(() => b.remove(), 1700); }
   function mood(t, cls, ms){ t.el.classList.add(cls); clearTimeout(t['m_' + cls]); t['m_' + cls] = setTimeout(() => t.el.classList.remove(cls), ms); }
@@ -10751,6 +10792,10 @@ setLang(LANG);
     if (!layer || document.hidden || layer.classList.contains('off') || toons.some(t => t.drag)){ return later(); }
     const [g, b] = toons, smalls = toons.slice(2), n = Math.random();
     if (!g || !b) return later();
+    if (asleep(g) || asleep(b)){ const awake = toons.filter(t => !asleep(t)); const t = awake.length ? pick(awake) : null;
+      if (t){ const th = layer.dataset.theme; if (th === 'dark') say(t, ['Shhh! 🤫', '😴 ...', 'Goodnight!']); else say(t, ['Uff, I am tired', 'Tugende buhoro…', '😮‍💨']); mood(t, 'happy', 1500); t.vx -= gx * 4; t.vy -= gy * 4; kick(); }
+      return later(); }
+    if (layer.dataset.theme === 'sunset' && n < 0.35){ mood(g, 'drink', 2200); setTimeout(() => { mood(g, 'splash', 1600); say(g, ['Ubushyuhe!', 'So hot! 🥵', 'Amazi! 💧']); }, 1200); kick(); return later(); }
     if (n < 0.25){ const d = g.x < b.x ? 1 : -1; let [vx, vy] = along(d, 9); g.vx += vx; g.vy += vy; [vx, vy] = along(-d, 9); b.vx += vx; b.vy += vy; mood(g, 'go', 1200); mood(b, 'go', 1200);
       setTimeout(() => { mood(g, 'happy', 1800); mood(b, 'happy', 1800); say(g, SAY.hi); setTimeout(() => say(b, SAY.hi), 500); }, 1100); }      // run and greet
     else if (n < 0.45){ const d = g.x < b.x ? 1 : -1; const [vx, vy] = along(d, 13); g.vx += vx; g.vy += vy; mood(g, 'go', 900);
@@ -10763,7 +10808,7 @@ setLang(LANG);
     kick(); later(); }
   let showT = 0; function later(){ clearTimeout(showT); showT = setTimeout(show, 12000 + Math.random() * 14000); }
   /* coffee: the two friends take a sip at different moments */
-  setInterval(() => { if (!layer || layer.dataset.theme !== 'coffee' || document.hidden) return; const t = toons[Math.random() < .5 ? 0 : 1]; if (t && !t.drag) mood(t, 'drink', 2200); }, 7000);
+  setInterval(() => { if (!layer || !['coffee', 'sunset'].includes(layer.dataset.theme) || document.hidden) return; const t = toons[Math.random() < .5 ? 0 : 1]; if (t && !t.drag) mood(t, 'drink', 2200); }, 7000);
   function build(){
     if (layer || !on() || calm()) return;
     layer = document.createElement('div'); layer.id = 'tzToons'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer);
@@ -10772,9 +10817,7 @@ setLang(LANG);
     const theme = document.documentElement.getAttribute('data-theme') || 'green'; layer.dataset.theme = theme;
     const kids = k => k === 'girl' || k === 'boy';
     toons = LIST.map(([k, svg, w, h, x]) => { const el = document.createElement('div'); el.className = 'tzToon ' + k; el.style.width = w + 'px'; el.style.height = h + 'px';
-      if (kids(k) && theme === 'coffee') svg = svg.replace(/(<g class="ta2">[\s\S]*?)(<\/g>)/, '$1' + CUP + '$2');
-      el.innerHTML = svg + (kids(k) ? (theme === 'kivu' ? BOAT : theme === 'coffee' ? ROLLER : (k === 'girl' ? SKATE : ROLLER)) : '');
-      if (kids(k)) el.classList.add(theme === 'kivu' ? 'v-boat' : theme === 'coffee' ? 'v-coffee' : 'v-wheels');
+      const d = dress(k, svg, theme); el.innerHTML = d.svg + d.extra; d.cls.forEach(c => el.classList.add(c));
       layer.appendChild(el);
       const t = {el, w, h, x, y:H - h - 8, vx:0, vy:0, a:0, drag:false}; grabbable(t); return t; });
     buildRopes(); kick(); later(); }

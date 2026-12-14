@@ -1605,6 +1605,35 @@ html.tzLite .tzToon .wave,html.tzLite .tzToon.v-boat .tb,html.tzLite .tzToon .tz
 @keyframes tzClimb{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 html.tzLite .tzClimber.climb .tb{animation:none!important}
 </style>
+<style>/* v86: what each theme gives the friends */
+.tzToon .sweat{animation:tzSweat 1.6s ease-in infinite}
+@keyframes tzSweat{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(9px);opacity:0}}
+.tzToon.v-hot::before{content:"";position:absolute;left:-10%;right:-10%;top:-18%;height:20%;background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(255,170,60,.45) 5px 7px);filter:blur(1px);animation:tzHeat 1.4s ease-in-out infinite;border-radius:50%;pointer-events:none}
+@keyframes tzHeat{0%,100%{transform:translateY(0) scaleX(1);opacity:.5}50%{transform:translateY(-4px) scaleX(1.1);opacity:.9}}
+.tzToon.splash::after{content:"💦";position:absolute;left:50%;top:-12px;font-size:15px;transform:translateX(-50%);animation:tzHeart 1.4s ease-out forwards}
+.tzToon.v-sweat-s::after{content:"💧";position:absolute;right:-2px;top:0;font-size:9px;animation:tzSweat 1.8s ease-in infinite}
+.tzToon.sleep .fN .te{transform:scaleY(.12)!important;animation:none!important}
+.tzToon.sleep .fN path[stroke-linecap="round"]{opacity:.6}
+.tzToon.sleep .tb{animation:tzBreath 3.4s ease-in-out infinite!important}
+@keyframes tzBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.03,0.98)}}
+.tzToon.sleep::after{content:"z z Z";position:absolute;right:-12px;top:-8px;font:800 10px TzUI,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);letter-spacing:1px;animation:tzZzz 2.6s ease-in-out infinite;pointer-events:none}
+@keyframes tzZzz{0%{opacity:0;transform:translate(0,4px)}30%{opacity:1}100%{opacity:0;transform:translate(8px,-10px)}}
+.tzToon.tired .fN .te{transform:scaleY(.45)!important;animation:none!important}
+.tzToon.tired .tb{animation:tzTired 2.8s ease-in-out infinite!important}
+@keyframes tzTired{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-4deg) translateY(1.5px)}}
+.tzToon.tired .ta1,.tzToon.tired .ta2{transform:rotate(6deg)!important;animation:none!important}
+.tzToon .tzVeh.bed{width:175%!important;bottom:-19px;z-index:-1}
+.tzToon.v-bed .tl1,.tzToon.v-bed .tl2,.tzToon.v-bed .ta1,.tzToon.v-bed .ta2{visibility:hidden}
+.tzToon.v-bed{filter:none}
+.tzToon.v-bed .tzVeh.bed{z-index:1}
+.tzToon.v-phone .ta1{transform:rotate(-55deg)!important;animation:none!important}
+.tzToon.v-phone .ta2{transform:rotate(55deg)!important;animation:none!important}
+.tzToon.v-phone .glow{animation:tzGlow 3s ease-in-out infinite}
+@keyframes tzGlow{0%,100%{opacity:.85}45%{opacity:1}50%{opacity:.6}55%{opacity:1}}
+.tzToon.v-phone .fN .te{transform:translateY(2px)}
+.tzToon.v-culture .tb{animation-duration:2.6s!important}
+html.tzLite .tzToon .sweat,html.tzLite .tzToon.v-hot::before,html.tzLite .tzToon.sleep .tb,html.tzLite .tzToon.tired .tb,html.tzLite .tzToon.v-phone .glow{animation:none!important}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1930,6 +1959,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=2fb41a27ff';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=2fb41a27ff&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=b3ef3851d8';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=b3ef3851d8&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
