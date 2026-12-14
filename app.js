@@ -9517,7 +9517,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-14l';
+const TZ_BUILD = 'tangaza-2026-12-14m';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -10669,7 +10669,8 @@ setLang(LANG);
 /* ==== v82: cartoon friends. One lives in the top bar (the Tangaza megaphone buddy); two walk on the screen and fall towards the ground:
    turn the phone and they slide, turn it upside down and they fall to the other side (the phone's gravity sensor). Can be switched off in Settings. ==== */
 { const X = (() => { const d = new Date(), m = d.getMonth() + 1, day = d.getDate(); return (m === 12) || (m === 1 && day <= 7); })();
-  const HAT = X ? `<path d="M14 22 Q30 2 46 16 L44 24 Z" fill="#D62828"/><rect x="11" y="20" width="38" height="7" rx="3.5" fill="#fff"/><circle cx="47" cy="14" r="4" fill="#fff"/>` : '';
+  const hatAt = dy => X ? `<g transform="translate(0 ${dy})"><path d="M16 22 Q17 6 32 4 Q44 3 49 13 Q45 11 42 13 L44 22 Z" fill="#D62828"/><path d="M42 13 Q46 10 49 13" stroke="#A61B1B" stroke-width="1" fill="none"/><ellipse cx="30" cy="22" rx="16.5" ry="4.2" fill="#fff"/><circle cx="49.5" cy="14" r="3.6" fill="#fff"/></g>` : '';
+  const HAT = hatAt(0);
   const GIRL = `<svg viewBox="0 0 60 84" aria-hidden="true"><g class="tb">
     <path d="M17 50 Q30 44 43 50 L47 72 Q30 77 13 72 Z" fill="#1FA463"/><path d="M15 60 Q30 64 45 60" stroke="#FFD43B" stroke-width="3" fill="none"/>
     <g class="ta1"><path d="M17 52 Q9 58 8 66" stroke="#7A4A2A" stroke-width="5" stroke-linecap="round" fill="none"/></g>
@@ -10679,7 +10680,7 @@ setLang(LANG);
     <circle cx="30" cy="34" r="15" fill="#8A5530"/>
     <path d="M13 30 Q14 12 30 11 Q46 12 47 30 Q44 22 30 21 Q16 22 13 30 Z" fill="#F28C28"/><circle cx="22" cy="17" r="2" fill="#FFD43B"/><circle cx="33" cy="14" r="2" fill="#FFD43B"/><circle cx="41" cy="20" r="2" fill="#FFD43B"/>
     <path d="M44 16 Q54 10 52 22 Q49 18 44 20 Z" fill="#F28C28"/>
-    <g class="fN"><g class="te"><ellipse cx="24.5" cy="34" rx="2.6" ry="3.2" fill="#1b1b1b"/><ellipse cx="35.5" cy="34" rx="2.6" ry="3.2" fill="#1b1b1b"/><circle cx="25.3" cy="32.8" r=".9" fill="#fff"/><circle cx="36.3" cy="32.8" r=".9" fill="#fff"/></g><circle cx="20" cy="39" r="2.6" fill="#E8798B" opacity=".55"/><circle cx="40" cy="39" r="2.6" fill="#E8798B" opacity=".55"/><path d="M25.5 40.5 Q30 45 34.5 40.5" stroke="#3a1d0c" stroke-width="2" stroke-linecap="round" fill="none"/></g><g class="fH"><path d="M22 35 Q24.5 31.5 27 35 M33 35 Q35.5 31.5 38 35" stroke="#1b1b1b" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M23.5 40 Q30 49 36.5 40 Z" fill="#3a1d0c"/><path d="M27 44 Q30 46.5 33 44 Q30 42.5 27 44Z" fill="#E85D75"/><circle cx="19" cy="40" r="3.4" fill="#F06A86" opacity=".7"/><circle cx="41" cy="40" r="3.4" fill="#F06A86" opacity=".7"/></g><g class="fG"><circle cx="24" cy="34" r="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.2"/><circle cx="36" cy="34" r="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.2"/><circle cx="24.5" cy="34.5" r="1.8" fill="#1b1b1b"/><circle cx="36.5" cy="34.5" r="1.8" fill="#1b1b1b"/><ellipse cx="30" cy="42.5" rx="2.6" ry="3.2" fill="#3a1d0c"/></g></g>${HAT}</svg>`;
+    <g class="fN"><g class="te"><ellipse cx="24.5" cy="34" rx="2.6" ry="3.2" fill="#1b1b1b"/><ellipse cx="35.5" cy="34" rx="2.6" ry="3.2" fill="#1b1b1b"/><circle cx="25.3" cy="32.8" r=".9" fill="#fff"/><circle cx="36.3" cy="32.8" r=".9" fill="#fff"/></g><circle cx="20" cy="39" r="2.6" fill="#E8798B" opacity=".55"/><circle cx="40" cy="39" r="2.6" fill="#E8798B" opacity=".55"/><path d="M25.5 40.5 Q30 45 34.5 40.5" stroke="#3a1d0c" stroke-width="2" stroke-linecap="round" fill="none"/></g><g class="fH"><path d="M22 35 Q24.5 31.5 27 35 M33 35 Q35.5 31.5 38 35" stroke="#1b1b1b" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M23.5 40 Q30 49 36.5 40 Z" fill="#3a1d0c"/><path d="M27 44 Q30 46.5 33 44 Q30 42.5 27 44Z" fill="#E85D75"/><circle cx="19" cy="40" r="3.4" fill="#F06A86" opacity=".7"/><circle cx="41" cy="40" r="3.4" fill="#F06A86" opacity=".7"/></g><g class="fG"><circle cx="24" cy="34" r="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.2"/><circle cx="36" cy="34" r="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.2"/><circle cx="24.5" cy="34.5" r="1.8" fill="#1b1b1b"/><circle cx="36.5" cy="34.5" r="1.8" fill="#1b1b1b"/><ellipse cx="30" cy="42.5" rx="2.6" ry="3.2" fill="#3a1d0c"/></g></g>${hatAt(-8)}</svg>`;
   const BOY = `<svg viewBox="0 0 60 84" aria-hidden="true"><g class="tb">
     <rect x="17" y="49" width="26" height="20" rx="8" fill="#2F6FDE"/><text x="30" y="63" font-size="9" font-weight="800" text-anchor="middle" fill="#FFD43B" font-family="sans-serif">T</text>
     <g class="ta1"><path d="M18 52 Q10 57 9 64" stroke="#5E361A" stroke-width="5" stroke-linecap="round" fill="none"/></g>
@@ -10690,7 +10691,7 @@ setLang(LANG);
     <circle cx="30" cy="34" r="15" fill="#6B3E1F"/>
     <path d="M15 31 Q15 17 30 17 Q45 17 45 31 Q42 24 30 24 Q18 24 15 31 Z" fill="#1b1b1b"/>
     ${X ? '' : '<path d="M14 26 Q16 13 30 13 Q44 13 46 26 Z" fill="#FFD43B"/><path d="M44 25 Q55 25 56 28 L44 29 Z" fill="#E0A800"/>'}
-    <g class="fN"><g class="te"><ellipse cx="24.5" cy="35" rx="2.6" ry="3.2" fill="#1b1b1b"/><ellipse cx="35.5" cy="35" rx="2.6" ry="3.2" fill="#1b1b1b"/><circle cx="25.3" cy="33.8" r=".9" fill="#fff"/><circle cx="36.3" cy="33.8" r=".9" fill="#fff"/></g><path d="M24.5 41 Q30 46 35.5 41" stroke="#2a1205" stroke-width="2" stroke-linecap="round" fill="#fff"/></g><g class="fH"><path d="M22 35 Q24.5 31.5 27 35 M33 35 Q35.5 31.5 38 35" stroke="#1b1b1b" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M23.5 40 Q30 49 36.5 40 Z" fill="#3a1d0c"/><path d="M27 44 Q30 46.5 33 44 Q30 42.5 27 44Z" fill="#E85D75"/><circle cx="19" cy="40" r="3.4" fill="#F06A86" opacity=".7"/><circle cx="41" cy="40" r="3.4" fill="#F06A86" opacity=".7"/></g><g class="fG"><circle cx="24" cy="35" r="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.2"/><circle cx="36" cy="35" r="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.2"/><circle cx="24.5" cy="34.5" r="1.8" fill="#1b1b1b"/><circle cx="36.5" cy="34.5" r="1.8" fill="#1b1b1b"/><ellipse cx="30" cy="42.5" rx="2.6" ry="3.2" fill="#3a1d0c"/></g></g>${HAT}</svg>`;
+    <g class="fN"><g class="te"><ellipse cx="24.5" cy="35" rx="2.6" ry="3.2" fill="#1b1b1b"/><ellipse cx="35.5" cy="35" rx="2.6" ry="3.2" fill="#1b1b1b"/><circle cx="25.3" cy="33.8" r=".9" fill="#fff"/><circle cx="36.3" cy="33.8" r=".9" fill="#fff"/></g><path d="M24.5 41 Q30 46 35.5 41" stroke="#2a1205" stroke-width="2" stroke-linecap="round" fill="#fff"/></g><g class="fH"><path d="M22 35 Q24.5 31.5 27 35 M33 35 Q35.5 31.5 38 35" stroke="#1b1b1b" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M23.5 40 Q30 49 36.5 40 Z" fill="#3a1d0c"/><path d="M27 44 Q30 46.5 33 44 Q30 42.5 27 44Z" fill="#E85D75"/><circle cx="19" cy="40" r="3.4" fill="#F06A86" opacity=".7"/><circle cx="41" cy="40" r="3.4" fill="#F06A86" opacity=".7"/></g><g class="fG"><circle cx="24" cy="35" r="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.2"/><circle cx="36" cy="35" r="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.2"/><circle cx="24.5" cy="34.5" r="1.8" fill="#1b1b1b"/><circle cx="36.5" cy="34.5" r="1.8" fill="#1b1b1b"/><ellipse cx="30" cy="42.5" rx="2.6" ry="3.2" fill="#3a1d0c"/></g></g>${hatAt(-1)}</svg>`;
   /* small friends: an Inyambo calf, a chick and a kitten (same three faces) */
   const SF = (n, h, g) => `<g class="fN">${n}</g><g class="fH">${h}</g><g class="fG">${g}</g>`;
   const CALF = `<svg viewBox="0 0 40 40" aria-hidden="true"><g class="tb">
@@ -10767,7 +10768,7 @@ setLang(LANG);
     if (layer || !on() || calm()) return;
     layer = document.createElement('div'); layer.id = 'tzToons'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer);
     const W = innerWidth, H = innerHeight;
-    const LIST = [['girl', GIRL, 50, 70, 14], ['boy', BOY, 50, 70, W - 64], ['calf', CALF, 30, 30, W * 0.35], ['chick', CHICK, 26, 26, W * 0.55], ['kitten', KITTEN, 28, 28, W * 0.72]];
+    const LIST = [['girl', GIRL, 38, 53, 14], ['boy', BOY, 38, 53, W - 52], ['calf', CALF, 30, 30, W * 0.35], ['chick', CHICK, 26, 26, W * 0.55], ['kitten', KITTEN, 28, 28, W * 0.72]];
     const theme = document.documentElement.getAttribute('data-theme') || 'green'; layer.dataset.theme = theme;
     const kids = k => k === 'girl' || k === 'boy';
     toons = LIST.map(([k, svg, w, h, x]) => { const el = document.createElement('div'); el.className = 'tzToon ' + k; el.style.width = w + 'px'; el.style.height = h + 'px';
@@ -10776,7 +10777,7 @@ setLang(LANG);
       if (kids(k)) el.classList.add(theme === 'kivu' ? 'v-boat' : theme === 'coffee' ? 'v-coffee' : 'v-wheels');
       layer.appendChild(el);
       const t = {el, w, h, x, y:H - h - 8, vx:0, vy:0, a:0, drag:false}; grabbable(t); return t; });
-    kick(); later(); }
+    buildRopes(); kick(); later(); }
   /* tap: the friend smiles at you. Hold and move: you carry it by the hands; let go and it falls (or flies if you throw it). */
   function grabbable(t){
     const el = t.el; let sx = 0, sy = 0, st = 0, px = 0, py = 0, lt = 0, moved = false, ox = 0, oy = 0, pid = null;
@@ -10789,7 +10790,45 @@ setLang(LANG);
       if (moved){ t.drag = false; el.classList.remove('grab'); kick(); }
       else if (performance.now() - st < 500){ el.classList.add('happy'); clearTimeout(t.ht); t.ht = setTimeout(() => el.classList.remove('happy'), 2600); t.vy -= 4 * gy; t.vx -= 4 * gx; kick(); try { track('toon_smile'); } catch(x){} } };
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); }
-  function destroy(){ if (layer){ layer.remove(); layer = null; toons = []; } cancelAnimationFrame(raf); raf = 0; }
+  /* two climbers on ropes (imigozi) at the left and right walls: they swing with gravity and climb up and down */
+  const CLIMB = (shirt, skin, hairTop) => `<svg viewBox="0 0 40 56" aria-hidden="true"><g class="tb">
+    <path d="M13 22 Q9 12 16 3 M27 22 Q31 12 24 3" stroke="${skin}" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="16" cy="3" r="2.6" fill="${skin}"/><circle cx="24" cy="3" r="2.6" fill="${skin}"/>
+    <rect x="12" y="24" width="16" height="15" rx="6" fill="${shirt}"/><path d="M15 38 L13 50 M25 38 L27 50" stroke="#24323F" stroke-width="4.5" stroke-linecap="round"/>
+    <ellipse cx="12.5" cy="52" rx="4" ry="2" fill="#fff"/><ellipse cx="27.5" cy="52" rx="4" ry="2" fill="#fff"/>
+    <circle cx="20" cy="15" r="9.5" fill="${skin}"/>${hairTop}
+    <g class="fN"><g class="te"><ellipse cx="16.5" cy="15.5" rx="1.7" ry="2.1" fill="#1b1b1b"/><ellipse cx="23.5" cy="15.5" rx="1.7" ry="2.1" fill="#1b1b1b"/></g><path d="M17 19.5 Q20 22 23 19.5" stroke="#2a1205" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>
+    <g class="fH"><path d="M14.8 16 Q16.5 13.6 18.2 16 M21.8 16 Q23.5 13.6 25.2 16" stroke="#1b1b1b" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M16.5 19 Q20 24.5 23.5 19Z" fill="#3a1d0c"/><circle cx="13.5" cy="19" r="2" fill="#F06A86" opacity=".7"/><circle cx="26.5" cy="19" r="2" fill="#F06A86" opacity=".7"/></g>
+    <g class="fG"><circle cx="16.5" cy="15.5" r="2.8" fill="#fff" stroke="#1b1b1b" stroke-width=".8"/><circle cx="23.5" cy="15.5" r="2.8" fill="#fff" stroke="#1b1b1b" stroke-width=".8"/><circle cx="16.7" cy="15.8" r="1.2" fill="#1b1b1b"/><circle cx="23.7" cy="15.8" r="1.2" fill="#1b1b1b"/><ellipse cx="20" cy="21" rx="1.6" ry="2" fill="#3a1d0c"/></g>
+    </g>${X ? '<g transform="translate(-10 -9) scale(1)"><path d="M21 16 Q21 6 30 5 Q37 5 39 11 L36 12 L37 17Z" fill="#D62828"/><ellipse cx="29" cy="16.5" rx="10" ry="2.8" fill="#fff"/><circle cx="39" cy="11" r="2.4" fill="#fff"/></g>' : ''}</svg>`;
+  let ropes = [];
+  function buildRopes(){
+    const top = () => { const h = document.querySelector('header'); return h ? Math.max(70, h.getBoundingClientRect().bottom + 6) : 80; };
+    [['l', CLIMB('#E63946', '#7A4A2A', '<path d="M11 13 Q11 5 20 5 Q29 5 29 13 Q26 9 20 9 Q14 9 11 13Z" fill="#1b1b1b"/>')], ['r', CLIMB('#7B2CBF', '#5E361A', '<path d="M10.5 14 Q10 4 20 4 Q30 4 29.5 14 Q27 8 20 8 Q13 8 10.5 14Z" fill="#F28C28"/><circle cx="15" cy="6" r="1.2" fill="#FFD43B"/><circle cx="24" cy="5.5" r="1.2" fill="#FFD43B"/>')]].forEach(([side, svg], i) => {
+      const rope = document.createElement('div'); rope.className = 'tzRope'; layer.appendChild(rope);
+      const el = document.createElement('div'); el.className = 'tzToon tzClimber'; el.style.width = '28px'; el.style.height = '39px'; el.innerHTML = svg; layer.appendChild(el);
+      const r = {rope, el, side, ax:0, ay:0, L:60 + i * 20, th:0, w:0, goal:60 + i * 20, top};
+      el.addEventListener('click', () => { el.classList.add('happy'); clearTimeout(r.ht); r.ht = setTimeout(() => el.classList.remove('happy'), 2400); r.w += 0.08; kick(); try { track('toon_smile'); } catch(x){} });
+      ropes.push(r); }); }
+  function stepRopes(){
+    let moving = false; const W = innerWidth, H = innerHeight;
+    ropes.forEach(r => {
+      r.ax = r.side === 'l' ? 10 : W - 10; r.ay = Math.max(r.top(), H * (r.side === 'l' ? 0.40 : 0.52));   // tied on the side walls, around the middle of the screen
+      const tg = Math.atan2(-gx, gy) * 0;                       // rope angle 0 = hanging straight down the screen
+      const want = Math.atan2(gx, gy);                         // where gravity pulls the rope
+      let d = r.th - want; d = Math.atan2(Math.sin(d), Math.cos(d));
+      r.w += -0.012 * Math.sin(d) * (60 / Math.max(40, r.L)) * 3; r.w *= 0.96; r.th += r.w;
+      if (Math.abs(r.w) > 0.002 || Math.abs(d) > 0.02) moving = true;
+      r.L += (r.goal - r.L) * 0.04; if (Math.abs(r.goal - r.L) > 0.5) moving = true;
+      r.L = Math.max(24, Math.min(r.L, H * 0.3));
+      r.rope.style.transform = `translate3d(${r.ax}px,${r.ay}px,0) rotate(${(-r.th * 180 / Math.PI).toFixed(2)}deg)`; r.rope.style.height = r.L.toFixed(1) + 'px';
+      const ex = r.ax + Math.sin(r.th) * r.L, ey = r.ay + Math.cos(r.th) * r.L;
+      r.el.style.transform = `translate3d(${(ex - 14).toFixed(1)}px,${(ey - 3).toFixed(1)}px,0) rotate(${(-r.th * 180 / Math.PI).toFixed(2)}deg)`;
+      r.el.classList.toggle('climb', Math.abs(r.goal - r.L) > 1.5);
+    });
+    return moving; }
+  setInterval(() => { if (!layer || document.hidden) return; ropes.forEach(r => { if (Math.random() < 0.5) r.goal = 30 + Math.random() * Math.min(120, innerHeight * 0.22); }); kick(); }, 9000);
+  function destroy(){ if (layer){ layer.remove(); layer = null; toons = []; ropes = []; } cancelAnimationFrame(raf); raf = 0; }
   function kick(){ still = 0; if (!raf) raf = requestAnimationFrame(step); }
   function step(){
     raf = 0; if (!layer) return; if (document.hidden){ setTimeout(kick, 1500); return; }
@@ -10800,15 +10839,19 @@ setLang(LANG);
       t.x += t.vx; t.y += t.vy;
       const mx = W - t.w - 6, my = H - t.h - 6;
       const hit = (nx, ny, sp) => { if (sp > 7 && nx * -gx + ny * -gy < 0.6) hurt(t); };   // landing on the feet is fine; head or side hurts
-      if (t.x < 6){ hit(1, 0, Math.abs(t.vx)); t.x = 6; t.vx *= -0.25; } if (t.x > mx){ hit(-1, 0, Math.abs(t.vx)); t.x = mx; t.vx *= -0.25; }
-      if (t.y < 6){ hit(0, 1, Math.abs(t.vy)); t.y = 6; t.vy *= -0.25; } if (t.y > my){ hit(0, -1, Math.abs(t.vy)); t.y = my; t.vy *= -0.25; }
-      const slide = Math.abs(t.vx * gy - t.vy * gx); t.el.classList.toggle('roll', slide > 0.6); if (slide > 0.6) t.el.style.setProperty('--rd', (t.vx * gy - t.vy * gx) > 0 ? '1' : '-1');
+      const bo = v => Math.abs(v) < 2 ? 0 : v * -0.2;   // soft landings stop, they do not bounce forever
+      if (t.x < 6){ hit(1, 0, Math.abs(t.vx)); t.x = 6; t.vx = bo(t.vx); } if (t.x > mx){ hit(-1, 0, Math.abs(t.vx)); t.x = mx; t.vx = bo(t.vx); }
+      if (t.y < 6){ hit(0, 1, Math.abs(t.vy)); t.y = 6; t.vy = bo(t.vy); } if (t.y > my){ hit(0, -1, Math.abs(t.vy)); t.y = my; t.vy = bo(t.vy); }
+      const slide = Math.abs(t.vx * gy - t.vy * gx); if (slide > 1) t.el.classList.add('roll'); if (slide > 0.6) t.el.style.setProperty('--rd', (t.vx * gy - t.vy * gx) > 0 ? '1' : '-1');
       toons.forEach(o => { if (o === t || o.drag) return; const r = (t.w + o.w) * 0.42, dx = (t.x + t.w/2) - (o.x + o.w/2), dy = (t.y + t.h/2) - (o.y + o.h/2), d = Math.hypot(dx, dy); if (d < r && d > 0.01){ const push = (r - d) / 2; t.x += dx / d * push; t.y += dy / d * push; } });
       const target = Math.atan2(-gx, gy) * 180 / Math.PI; t.a += (target - t.a) * 0.2;
-      const fast = Math.abs(t.vx) + Math.abs(t.vy) > 1.2; if (fast) moving = true;
-      t.el.classList.toggle('fall', fast && slide < 2.5 && !t.el.classList.contains('go'));
+      const sp = Math.abs(t.vx) + Math.abs(t.vy), fast = sp > 0.8; if (fast) moving = true;
+      if (sp > 4 && slide < 2.5 && !t.el.classList.contains('go')) t.fall = 8; else if (t.fall) t.fall--;   // arms up only when really falling, and no flicker
+      t.el.classList.toggle('fall', !!t.fall);
+      if (slide < 0.3) t.el.classList.remove('roll');
       t.el.style.transform = `translate3d(${t.x.toFixed(1)}px,${t.y.toFixed(1)}px,0) rotate(${t.a.toFixed(1)}deg)`;
     });
+    if (ropes.length && stepRopes()) moving = true;
     if (!moving) still++; else still = 0;
     if (still < 40) raf = requestAnimationFrame(step);
   }
@@ -10817,7 +10860,10 @@ setLang(LANG);
     let ax = -g.x, ay = g.y; const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
     const r = ang * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r); const sx = ax * c + ay * sn, sy = -ax * sn + ay * c;
     const n = Math.hypot(sx, sy); if (n < 2.5) return;    // lying flat: keep the old direction
-    const nx = sx / n, ny = sy / n; if (Math.abs(nx - gx) + Math.abs(ny - gy) > 0.05){ gx = nx; gy = ny; kick(); } }
+    const nx = sx / n, ny = sy / n; fx = fx * 0.85 + nx * 0.15; fy = fy * 0.85 + ny * 0.15;   // smooth the sensor (a hand always shakes a little)
+    const fn = Math.hypot(fx, fy) || 1, ux = fx / fn, uy = fy / fn;
+    if (Math.acos(Math.max(-1, Math.min(1, ux * gx + uy * gy))) > 0.17){ gx = ux; gy = uy; kick(); } }   // only a real turn (about 10°) moves them
+  let fx = 0, fy = 1;
   if ('ondevicemotion' in window){
     const ask = () => { try { if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') DeviceMotionEvent.requestPermission().catch(() => {}); } catch(e){} };
     addEventListener('devicemotion', onMotion); addEventListener('touchend', ask, {once:true}); }

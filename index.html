@@ -1595,6 +1595,16 @@ html.tzScrolled header .tzLights{opacity:calc(1 - var(--tzHs,0) * .6)}
 @keyframes tzSay{0%{opacity:0;transform:translate(-50%,-80%) scale(.7)}15%{opacity:1;transform:translate(-50%,-100%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-130%)}}
 html.tzLite .tzToon .wave,html.tzLite .tzToon.v-boat .tb,html.tzLite .tzToon .tzVeh.boat,html.tzLite .tzToon .steam{animation:none!important}
 </style>
+<style>/* v85: ropes (imigozi) and climbers; smaller children */
+.tzRope{position:absolute;left:0;top:0;width:3px;margin-left:-1.5px;transform-origin:50% 0;border-radius:2px;pointer-events:none;
+  background:repeating-linear-gradient(170deg,#B07A3B 0 4px,#8A5A26 4px 7px);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.tzRope::before{content:"";position:absolute;left:-4px;top:-5px;width:11px;height:6px;border-radius:3px;background:#5B3A1A}
+.tzClimber{transform-origin:14px 3px}
+.tzClimber .tb{animation:none!important}
+.tzClimber.climb .tb{animation:tzClimb .5s ease-in-out infinite!important;transform-origin:20px 3px}
+@keyframes tzClimb{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+html.tzLite .tzClimber.climb .tb{animation:none!important}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1920,6 +1930,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=e86a3158e7';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=e86a3158e7&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=2fb41a27ff';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=2fb41a27ff&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
