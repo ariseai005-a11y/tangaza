@@ -9517,7 +9517,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-14j';
+const TZ_BUILD = 'tangaza-2026-12-14k';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -10651,6 +10651,10 @@ setLang(LANG);
     document.addEventListener('focusout', e => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
       if (window.visualViewport && visualViewport.scale > 1.01){ vp.setAttribute('content', base + ', maximum-scale=1'); setTimeout(() => vp.setAttribute('content', base), 300); } }, true); } }
 
+/* ==== v83: the top bar softens as you scroll ==== */
+{ let tick = false; const root = document.documentElement;
+  const upd = () => { tick = false; const y = window.scrollY || 0, h = Math.min(1, y / 220); root.style.setProperty('--tzHs', h.toFixed(3)); root.classList.toggle('tzScrolled', y > 8); };
+  addEventListener('scroll', () => { if (!tick){ tick = true; requestAnimationFrame(upd); } }, {passive:true}); upd(); }
 /* ==== v82: cartoon friends. One lives in the top bar (the Tangaza megaphone buddy); two walk on the screen and fall towards the ground:
    turn the phone and they slide, turn it upside down and they fall to the other side (the phone's gravity sensor). Can be switched off in Settings. ==== */
 { const X = (() => { const d = new Date(), m = d.getMonth() + 1, day = d.getDate(); return (m === 12) || (m === 1 && day <= 7); })();
@@ -10664,9 +10668,7 @@ setLang(LANG);
     <circle cx="30" cy="34" r="15" fill="#8A5530"/>
     <path d="M13 30 Q14 12 30 11 Q46 12 47 30 Q44 22 30 21 Q16 22 13 30 Z" fill="#F28C28"/><circle cx="22" cy="17" r="2" fill="#FFD43B"/><circle cx="33" cy="14" r="2" fill="#FFD43B"/><circle cx="41" cy="20" r="2" fill="#FFD43B"/>
     <path d="M44 16 Q54 10 52 22 Q49 18 44 20 Z" fill="#F28C28"/>
-    <g class="te"><ellipse cx="24.5" cy="34" rx="2.6" ry="3.2" fill="#1b1b1b"/><ellipse cx="35.5" cy="34" rx="2.6" ry="3.2" fill="#1b1b1b"/><circle cx="25.3" cy="32.8" r=".9" fill="#fff"/><circle cx="36.3" cy="32.8" r=".9" fill="#fff"/></g>
-    <circle cx="20" cy="39" r="2.6" fill="#E8798B" opacity=".55"/><circle cx="40" cy="39" r="2.6" fill="#E8798B" opacity=".55"/>
-    <path d="M25.5 40.5 Q30 45 34.5 40.5" stroke="#3a1d0c" stroke-width="2" stroke-linecap="round" fill="none"/></g>${HAT}</svg>`;
+    <g class="fN"><g class="te"><ellipse cx="24.5" cy="34" rx="2.6" ry="3.2" fill="#1b1b1b"/><ellipse cx="35.5" cy="34" rx="2.6" ry="3.2" fill="#1b1b1b"/><circle cx="25.3" cy="32.8" r=".9" fill="#fff"/><circle cx="36.3" cy="32.8" r=".9" fill="#fff"/></g><circle cx="20" cy="39" r="2.6" fill="#E8798B" opacity=".55"/><circle cx="40" cy="39" r="2.6" fill="#E8798B" opacity=".55"/><path d="M25.5 40.5 Q30 45 34.5 40.5" stroke="#3a1d0c" stroke-width="2" stroke-linecap="round" fill="none"/></g><g class="fH"><path d="M22 35 Q24.5 31.5 27 35 M33 35 Q35.5 31.5 38 35" stroke="#1b1b1b" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M23.5 40 Q30 49 36.5 40 Z" fill="#3a1d0c"/><path d="M27 44 Q30 46.5 33 44 Q30 42.5 27 44Z" fill="#E85D75"/><circle cx="19" cy="40" r="3.4" fill="#F06A86" opacity=".7"/><circle cx="41" cy="40" r="3.4" fill="#F06A86" opacity=".7"/></g><g class="fG"><circle cx="24" cy="34" r="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.2"/><circle cx="36" cy="34" r="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.2"/><circle cx="24.5" cy="34.5" r="1.8" fill="#1b1b1b"/><circle cx="36.5" cy="34.5" r="1.8" fill="#1b1b1b"/><ellipse cx="30" cy="42.5" rx="2.6" ry="3.2" fill="#3a1d0c"/></g></g>${HAT}</svg>`;
   const BOY = `<svg viewBox="0 0 60 84" aria-hidden="true"><g class="tb">
     <rect x="17" y="49" width="26" height="20" rx="8" fill="#2F6FDE"/><text x="30" y="63" font-size="9" font-weight="800" text-anchor="middle" fill="#FFD43B" font-family="sans-serif">T</text>
     <g class="ta1"><path d="M18 52 Q10 57 9 64" stroke="#5E361A" stroke-width="5" stroke-linecap="round" fill="none"/></g>
@@ -10677,8 +10679,31 @@ setLang(LANG);
     <circle cx="30" cy="34" r="15" fill="#6B3E1F"/>
     <path d="M15 31 Q15 17 30 17 Q45 17 45 31 Q42 24 30 24 Q18 24 15 31 Z" fill="#1b1b1b"/>
     ${X ? '' : '<path d="M14 26 Q16 13 30 13 Q44 13 46 26 Z" fill="#FFD43B"/><path d="M44 25 Q55 25 56 28 L44 29 Z" fill="#E0A800"/>'}
-    <g class="te"><ellipse cx="24.5" cy="35" rx="2.6" ry="3.2" fill="#1b1b1b"/><ellipse cx="35.5" cy="35" rx="2.6" ry="3.2" fill="#1b1b1b"/><circle cx="25.3" cy="33.8" r=".9" fill="#fff"/><circle cx="36.3" cy="33.8" r=".9" fill="#fff"/></g>
-    <path d="M24.5 41 Q30 46 35.5 41" stroke="#2a1205" stroke-width="2" stroke-linecap="round" fill="#fff"/></g>${HAT}</svg>`;
+    <g class="fN"><g class="te"><ellipse cx="24.5" cy="35" rx="2.6" ry="3.2" fill="#1b1b1b"/><ellipse cx="35.5" cy="35" rx="2.6" ry="3.2" fill="#1b1b1b"/><circle cx="25.3" cy="33.8" r=".9" fill="#fff"/><circle cx="36.3" cy="33.8" r=".9" fill="#fff"/></g><path d="M24.5 41 Q30 46 35.5 41" stroke="#2a1205" stroke-width="2" stroke-linecap="round" fill="#fff"/></g><g class="fH"><path d="M22 35 Q24.5 31.5 27 35 M33 35 Q35.5 31.5 38 35" stroke="#1b1b1b" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M23.5 40 Q30 49 36.5 40 Z" fill="#3a1d0c"/><path d="M27 44 Q30 46.5 33 44 Q30 42.5 27 44Z" fill="#E85D75"/><circle cx="19" cy="40" r="3.4" fill="#F06A86" opacity=".7"/><circle cx="41" cy="40" r="3.4" fill="#F06A86" opacity=".7"/></g><g class="fG"><circle cx="24" cy="35" r="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.2"/><circle cx="36" cy="35" r="4" fill="#fff" stroke="#1b1b1b" stroke-width="1.2"/><circle cx="24.5" cy="34.5" r="1.8" fill="#1b1b1b"/><circle cx="36.5" cy="34.5" r="1.8" fill="#1b1b1b"/><ellipse cx="30" cy="42.5" rx="2.6" ry="3.2" fill="#3a1d0c"/></g></g>${HAT}</svg>`;
+  /* small friends: an Inyambo calf, a chick and a kitten (same three faces) */
+  const SF = (n, h, g) => `<g class="fN">${n}</g><g class="fH">${h}</g><g class="fG">${g}</g>`;
+  const CALF = `<svg viewBox="0 0 40 40" aria-hidden="true"><g class="tb">
+    <path d="M9 13 Q1 6 3 1 Q6 8 12 10 Z M31 13 Q39 6 37 1 Q34 8 28 10 Z" fill="#F4E3C1" stroke="#7a5a2a" stroke-width=".8"/>
+    <ellipse cx="20" cy="22" rx="12" ry="12" fill="#8B4A22"/><ellipse cx="8" cy="18" rx="4" ry="2.4" fill="#6E3818"/><ellipse cx="32" cy="18" rx="4" ry="2.4" fill="#6E3818"/>
+    <path d="M14 13 Q20 9 26 13 Q20 16 14 13Z" fill="#fff" opacity=".85"/>
+    <ellipse cx="20" cy="29" rx="7.5" ry="5" fill="#E9B38C"/><circle cx="17.5" cy="29" r="1" fill="#6E3818"/><circle cx="22.5" cy="29" r="1" fill="#6E3818"/>
+    ${SF('<g class="te"><circle cx="15.5" cy="21" r="1.9" fill="#1b1b1b"/><circle cx="24.5" cy="21" r="1.9" fill="#1b1b1b"/></g><path d="M18 32.5 Q20 34 22 32.5" stroke="#6E3818" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+      '<path d="M13.5 21.5 Q15.5 18.5 17.5 21.5 M22.5 21.5 Q24.5 18.5 26.5 21.5" stroke="#1b1b1b" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M17 31.5 Q20 36 23 31.5Z" fill="#6E3818"/><circle cx="12" cy="25" r="2" fill="#F06A86" opacity=".7"/><circle cx="28" cy="25" r="2" fill="#F06A86" opacity=".7"/>',
+      '<circle cx="15.5" cy="21" r="2.8" fill="#fff" stroke="#1b1b1b" stroke-width=".8"/><circle cx="24.5" cy="21" r="2.8" fill="#fff" stroke="#1b1b1b" stroke-width=".8"/><circle cx="15.7" cy="21.3" r="1.2" fill="#1b1b1b"/><circle cx="24.7" cy="21.3" r="1.2" fill="#1b1b1b"/><ellipse cx="20" cy="33" rx="1.6" ry="2" fill="#6E3818"/>')}</g></svg>`;
+  const CHICK = `<svg viewBox="0 0 40 40" aria-hidden="true"><g class="tb">
+    <path d="M18 6 Q20 1 22 6 Q24 2 24 8" stroke="#F2B705" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="20" cy="22" rx="13" ry="13" fill="#FFD43B"/><path class="ta2" d="M32 22 Q38 18 37 26 Q35 27 32 26Z" fill="#F2B705"/><path class="ta1" d="M8 22 Q2 18 3 26 Q5 27 8 26Z" fill="#F2B705"/>
+    <path d="M16 36 L15 39 M24 36 L25 39" stroke="#F28C28" stroke-width="2" stroke-linecap="round"/>
+    ${SF('<g class="te"><circle cx="15.5" cy="19" r="1.9" fill="#1b1b1b"/><circle cx="24.5" cy="19" r="1.9" fill="#1b1b1b"/></g><path d="M17.5 24 L20 27 L22.5 24 Z" fill="#F28C28"/>',
+      '<path d="M13.5 19.5 Q15.5 16.5 17.5 19.5 M22.5 19.5 Q24.5 16.5 26.5 19.5" stroke="#1b1b1b" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M16.5 23.5 L20 29 L23.5 23.5 Z" fill="#F28C28"/><circle cx="12" cy="24" r="2" fill="#F06A86" opacity=".7"/><circle cx="28" cy="24" r="2" fill="#F06A86" opacity=".7"/>',
+      '<circle cx="15.5" cy="19" r="2.8" fill="#fff" stroke="#1b1b1b" stroke-width=".8"/><circle cx="24.5" cy="19" r="2.8" fill="#fff" stroke="#1b1b1b" stroke-width=".8"/><circle cx="15.7" cy="19.3" r="1.2" fill="#1b1b1b"/><circle cx="24.7" cy="19.3" r="1.2" fill="#1b1b1b"/><ellipse cx="20" cy="26" rx="2" ry="2.6" fill="#F28C28"/>')}</g></svg>`;
+  const KITTEN = `<svg viewBox="0 0 40 40" aria-hidden="true"><g class="tb">
+    <path d="M8 16 L9 4 L17 11 Z M32 16 L31 4 L23 11 Z" fill="#9AA3AD"/><path d="M10 13 L10.5 7 L15 11 Z M30 13 L29.5 7 L25 11 Z" fill="#F4B6C2"/>
+    <ellipse cx="20" cy="22" rx="13" ry="12" fill="#9AA3AD"/><path d="M14 13 L15 17 M20 11 L20 15 M26 13 L25 17" stroke="#7B848E" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M5 25 L12 26 M5 29 L12 28 M35 25 L28 26 M35 29 L28 28" stroke="#5c6670" stroke-width=".9"/>
+    ${SF('<g class="te"><ellipse cx="15" cy="21" rx="1.9" ry="2.4" fill="#2b2b2b"/><ellipse cx="25" cy="21" rx="1.9" ry="2.4" fill="#2b2b2b"/></g><path d="M19 25 L21 25 L20 26.4Z" fill="#E85D75"/><path d="M17.5 27.5 Q20 29.5 20 26.5 Q20 29.5 22.5 27.5" stroke="#5c6670" stroke-width="1" fill="none"/>',
+      '<path d="M13 21.5 Q15 18.5 17 21.5 M23 21.5 Q25 18.5 27 21.5" stroke="#2b2b2b" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M19 25 L21 25 L20 26.4Z" fill="#E85D75"/><path d="M16.5 27 Q20 32 23.5 27Z" fill="#5c3a46"/><circle cx="11.5" cy="25" r="2" fill="#F06A86" opacity=".7"/><circle cx="28.5" cy="25" r="2" fill="#F06A86" opacity=".7"/>',
+      '<circle cx="15" cy="21" r="2.9" fill="#fff" stroke="#2b2b2b" stroke-width=".8"/><circle cx="25" cy="21" r="2.9" fill="#fff" stroke="#2b2b2b" stroke-width=".8"/><circle cx="15.2" cy="21.4" r="1.3" fill="#2b2b2b"/><circle cx="25.2" cy="21.4" r="1.3" fill="#2b2b2b"/><ellipse cx="20" cy="28" rx="1.6" ry="2" fill="#5c3a46"/>')}</g></svg>`;
   const BUDDY = `<svg viewBox="0 0 60 60" aria-hidden="true"><g class="tbud">
     <rect x="8" y="14" width="44" height="40" rx="12" fill="#F2B705" stroke="#0B3D2E" stroke-width="2.5"/>
     <path d="M17 33 L33 23 L33 45 L17 37 Z" fill="#0B6E4F"/><rect x="13" y="31" width="5" height="8" rx="2" fill="#0B6E4F"/>
@@ -10697,21 +10722,36 @@ setLang(LANG);
   function build(){
     if (layer || !on() || calm()) return;
     layer = document.createElement('div'); layer.id = 'tzToons'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer);
-    toons = [GIRL, BOY].map((svg, i) => { const el = document.createElement('div'); el.className = 'tzToon ' + (i ? 'boy' : 'girl'); el.innerHTML = svg; layer.appendChild(el);
-      return {el, w:50, h:70, x:i ? innerWidth - 70 : 14, y:innerHeight - 78, vx:0, vy:0, a:0}; });
+    const W = innerWidth, H = innerHeight;
+    const LIST = [['girl', GIRL, 50, 70, 14], ['boy', BOY, 50, 70, W - 64], ['calf', CALF, 30, 30, W * 0.35], ['chick', CHICK, 26, 26, W * 0.55], ['kitten', KITTEN, 28, 28, W * 0.72]];
+    toons = LIST.map(([k, svg, w, h, x]) => { const el = document.createElement('div'); el.className = 'tzToon ' + k; el.style.width = w + 'px'; el.style.height = h + 'px'; el.innerHTML = svg; layer.appendChild(el);
+      const t = {el, w, h, x, y:H - h - 8, vx:0, vy:0, a:0, drag:false}; grabbable(t); return t; });
     kick(); }
+  /* tap: the friend smiles at you. Hold and move: you carry it by the hands; let go and it falls (or flies if you throw it). */
+  function grabbable(t){
+    const el = t.el; let sx = 0, sy = 0, st = 0, px = 0, py = 0, lt = 0, moved = false, ox = 0, oy = 0, pid = null;
+    el.addEventListener('pointerdown', e => { pid = e.pointerId; try { el.setPointerCapture(pid); } catch(x){} sx = px = e.clientX; sy = py = e.clientY; st = lt = performance.now(); moved = false;
+      ox = e.clientX - t.x; oy = e.clientY - t.y; e.preventDefault(); });
+    el.addEventListener('pointermove', e => { if (e.pointerId !== pid) return; const now = performance.now();
+      if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 6){ moved = true; t.drag = true; el.classList.add('grab'); el.classList.remove('happy'); try { track('toon_drag'); } catch(x){} }
+      if (moved){ const dt = Math.max(8, now - lt); t.vx = (e.clientX - px) / dt * 16; t.vy = (e.clientY - py) / dt * 16; t.x = e.clientX - ox; t.y = e.clientY - oy; px = e.clientX; py = e.clientY; lt = now; kick(); } });
+    const up = e => { if (e.pointerId !== pid) return; pid = null;
+      if (moved){ t.drag = false; el.classList.remove('grab'); kick(); }
+      else if (performance.now() - st < 500){ el.classList.add('happy'); clearTimeout(t.ht); t.ht = setTimeout(() => el.classList.remove('happy'), 2600); t.vy -= 4 * gy; t.vx -= 4 * gx; kick(); try { track('toon_smile'); } catch(x){} } };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); }
   function destroy(){ if (layer){ layer.remove(); layer = null; toons = []; } cancelAnimationFrame(raf); raf = 0; }
   function kick(){ still = 0; if (!raf) raf = requestAnimationFrame(step); }
   function step(){
     raf = 0; if (!layer) return; if (document.hidden){ setTimeout(kick, 1500); return; }
     const W = innerWidth, H = innerHeight; let moving = false;
     toons.forEach((t, i) => {
+      if (t.drag){ moving = true; t.el.style.transform = `translate3d(${t.x.toFixed(1)}px,${t.y.toFixed(1)}px,0) rotate(0deg) scale(1.12)`; return; }
       t.vx += gx * 0.55; t.vy += gy * 0.55; t.vx *= 0.96; t.vy *= 0.96;
       t.x += t.vx; t.y += t.vy;
       const mx = W - t.w - 6, my = H - t.h - 6;
       if (t.x < 6){ t.x = 6; t.vx *= -0.25; } if (t.x > mx){ t.x = mx; t.vx *= -0.25; }
       if (t.y < 6){ t.y = 6; t.vy *= -0.25; } if (t.y > my){ t.y = my; t.vy *= -0.25; }
-      const o = toons[1 - i]; if (o){ const dx = t.x - o.x, dy = t.y - o.y, d = Math.hypot(dx, dy); if (d < 40 && d > 0.01){ const push = (40 - d) / 2; t.x += dx / d * push; t.y += dy / d * push; } }
+      toons.forEach(o => { if (o === t || o.drag) return; const r = (t.w + o.w) * 0.42, dx = (t.x + t.w/2) - (o.x + o.w/2), dy = (t.y + t.h/2) - (o.y + o.h/2), d = Math.hypot(dx, dy); if (d < r && d > 0.01){ const push = (r - d) / 2; t.x += dx / d * push; t.y += dy / d * push; } });
       const target = Math.atan2(-gx, gy) * 180 / Math.PI; t.a += (target - t.a) * 0.2;
       const fast = Math.abs(t.vx) + Math.abs(t.vy) > 1.2; if (fast) moving = true;
       t.el.classList.toggle('fall', fast);

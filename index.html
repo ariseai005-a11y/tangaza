@@ -1539,6 +1539,30 @@ html.tzLite .tzBuddy,html.tzLite .tzBuddy *,html.tzLite .tzToon *{animation:none
 [data-theme=dark] #tzLeave .tl-go{background:#22302A;color:#E6EFE9}
 </style>
 <style>footer{background-color:var(--brandDeep,#073D2C)}</style>
+<style>/* v83: friends can be tapped (they smile) and carried */
+#tzToons .tzToon{pointer-events:auto;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent;user-select:none}
+#tzToons.off .tzToon{pointer-events:none}
+.tzToon .fH,.tzToon .fG{display:none}
+.tzToon.happy .fN,.tzToon.grab .fN{display:none}
+.tzToon.happy .fH{display:inline}.tzToon.grab .fG{display:inline}
+.tzToon.happy .tb{animation:tzJoy .5s ease-in-out 3!important}
+@keyframes tzJoy{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px) rotate(-4deg)}}
+.tzToon.grab{cursor:grabbing;filter:drop-shadow(0 10px 8px rgba(0,0,0,.3))}
+.tzToon.grab .ta1{transform:rotate(150deg)!important}.tzToon.grab .ta2{transform:rotate(-150deg)!important;animation:none!important}
+.tzToon.grab .tl1{transform:rotate(12deg);transform-box:fill-box;transform-origin:50% 0}.tzToon.grab .tl2{transform:rotate(-12deg);transform-box:fill-box;transform-origin:50% 0}
+.tzToon.happy::after{content:"💛";position:absolute;left:50%;top:-14px;font-size:14px;transform:translateX(-50%);animation:tzHeart 1.2s ease-out forwards}
+@keyframes tzHeart{from{opacity:0;transform:translate(-50%,6px) scale(.6)}30%{opacity:1}to{opacity:0;transform:translate(-50%,-14px) scale(1.1)}}
+.tzToon.calf .tb,.tzToon.chick .tb,.tzToon.kitten .tb{transform-origin:20px 36px}
+.tzToon.chick .ta1,.tzToon.chick .ta2{animation:tzFlap 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes tzFlap{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+/* v83: the top bar becomes see-through as you scroll down, so the page shows behind it */
+header{transition:background-color .25s,box-shadow .25s}
+header .tzHdrBg{transition:opacity .25s}
+html.tzScrolled header{background-color:color-mix(in srgb,var(--brand) calc(100% - var(--tzHs,0) * 38%),transparent)!important;-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);box-shadow:0 6px 20px -10px rgba(0,0,0,.45)}
+html.tzScrolled header .tzHdrBg{opacity:calc(1 - var(--tzHs,0))}
+html.tzScrolled header .tzLights{opacity:calc(1 - var(--tzHs,0) * .6)}
+@supports not (background-color:color-mix(in srgb,red,blue)){html.tzScrolled header{background-color:var(--brand)!important}}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1864,6 +1888,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=93eb3f0d1f';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=93eb3f0d1f&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=f00d14f4a5';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=f00d14f4a5&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>

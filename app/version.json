@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "f447998c136b",
+ "pack": "b58948ef22e5",
  "packUrl": "app/pack.zip",
  "packMB": 1.54,
  "packMinCode": 6,
- "build": "tangaza-2026-12-14j",
+ "build": "tangaza-2026-12-14k",
  "apkDate": "2026-12-14",
- "notes": "Cartoons, compact header, theme fixes"
+ "notes": "Friends smile and can be carried"
 }
