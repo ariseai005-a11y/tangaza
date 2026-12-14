@@ -8548,14 +8548,20 @@ const CLOUD = {url:'https://mjncniodslawenxgkbrh.supabase.co', key:'sb_publishab
 function cloudLib(){
   if (CLOUD.sb) return Promise.resolve(CLOUD.sb);
   return CLOUD.loading || (CLOUD.loading = new Promise((ok, no) => {
-    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
-    s.onload = () => { try { CLOUD.sb = window.supabase.createClient(CLOUD.url, CLOUD.key, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, storageKey:'tangaza.auth', storage:authStore}});
+    /* v81: the log-in library comes from a second address if the first is slow or blocked, and it never waits on a lock (that made some log-ins fail) */
+    const SRC = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'];
+    let tries = 0, s, tm;
+    const load = () => { s = document.createElement('script'); s.src = SRC[tries % SRC.length]; s.async = true;
+      tm = setTimeout(() => { if (!window.supabase){ s.onload = s.onerror = null; s.remove(); next(); } }, 12000);
+      s.onload = ok1; s.onerror = () => { clearTimeout(tm); next(); }; document.head.appendChild(s); };
+    const next = () => { tries++; if (tries < SRC.length * 2) setTimeout(load, 600); else { CLOUD.loading = null; no(new Error('offline')); } };
+    const ok1 = () => { clearTimeout(tm); try { CLOUD.sb = window.supabase.createClient(CLOUD.url, CLOUD.key, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, storageKey:'tangaza.auth', storage:authStore, lock:(name, wait, fn) => fn()}});
       CLOUD.sb.auth.onAuthStateChange((ev, ses) => { const was = CLOUD.user; CLOUD.user = ses ? ses.user : null;
         if (ev === 'PASSWORD_RECOVERY'){ AC.recover = true; acctShow(); }
         else if (CLOUD.user && !was && ev === 'SIGNED_IN'){ flash('Welcome, ' + userName(CLOUD.user) + '!'); cloudSync(); }
         if (CLOUD.user && !was) tzPrefsPull(CLOUD.user);   // v65: settings follow the account to every device
-        cloudPaint(); }); ok(CLOUD.sb); } catch(e){ no(e); } };
-    s.onerror = () => { CLOUD.loading = null; no(new Error('offline')); }; document.head.appendChild(s); }));
+        cloudPaint(); }); ok(CLOUD.sb); } catch(e){ CLOUD.loading = null; no(e); } };
+    load(); }));
 }
 async function cloudStart(){   // quietly reconnect if this browser logged in before
   try { if (!authStore.getItem('tangaza.auth') && !/access_token|code=|type=recovery/.test(location.href)) return; const sb = await cloudLib(); const {data} = await sb.auth.getSession();
@@ -8668,7 +8674,7 @@ function acctHTML(){
     <p class="ac-switch">${up ? 'Already have an account? <button class="ac-link" data-ac="in">Log in</button>' : 'New to Tangaza? <button class="ac-link" data-ac="up">Create a free account</button>'}</p>
     <p class="ac-small">You can also use Tangaza without an account — your designs then stay on this device only.</p></div>`;
 }
-function acctShow(mode){ if (mode) AC.mode = mode; let m = $('acctModal'); if (!m){ m = document.createElement('div'); m.id = 'acctModal'; document.body.appendChild(m); }
+function acctShow(mode){ try { cloudLib().catch(() => {}); } catch(e){} if (mode) AC.mode = mode; let m = $('acctModal'); if (!m){ m = document.createElement('div'); m.id = 'acctModal'; document.body.appendChild(m); }
   m.innerHTML = `<div class="ac-wrap"><button class="ac-x" data-ac="close" aria-label="Close">×</button>${acctHTML()}</div>`; m.hidden = false; }
 function acctClose(){ const m = $('acctModal'); if (m) m.hidden = true; }
 function chipHTML(){ const u = CLOUD.user; return u ? `${avatarHTML(u, 26)}<span>${projEsc(userName(u).split(' ')[0])}</span>` : '👤 <span>Log in</span>'; }
@@ -8717,17 +8723,25 @@ async function cloudAuth(kind){
   if (pass.length < 6){ CLOUD.msg = 'The password needs at least 6 letters or numbers.'; return cloudPaint(); }
   const rem = $('acRemember'); AC.remember = !rem || rem.checked; try { localStorage.setItem('tangaza.remember', AC.remember ? '1' : '0'); localStorage.setItem('tangaza.lastEmail', email); } catch(e){}
   const nm = (($('acName') || {}).value || '').trim();
+  if (CLOUD.busyAuth) return; CLOUD.busyAuth = true;   // v81: a second tap while waiting no longer starts a second log-in
   CLOUD.msg = kind === 'up' ? 'Creating your account…' : 'Logging in…'; cloudPaint();
-  try { const sb = await cloudLib();
-    const {data, error} = kind === 'up' ? await sb.auth.signUp({email, password:pass, options:{data:{full_name:nm || email.split('@')[0]}}}) : await sb.auth.signInWithPassword({email, password:pass});
+  const netErr = er => { const m = (er && (er.message || er.name)) || ''; return /fetch|network|timeout|offline|Load failed|502|503|504|AuthRetryable/i.test(m) || (er && er.status >= 500); };
+  try { let sb = null, data, error;
+    for (let t = 0; t < 3; t++){   // up to 3 quiet tries when the internet hiccups
+      try { sb = await cloudLib();
+        ({data, error} = kind === 'up' ? await sb.auth.signUp({email, password:pass, options:{data:{full_name:nm || email.split('@')[0]}}}) : await sb.auth.signInWithPassword({email, password:pass}));
+        if (error && netErr(error) && t < 2){ await new Promise(r => setTimeout(r, 1200 * (t + 1))); continue; }
+        break; }
+      catch(er){ if (t < 2 && netErr(er)){ CLOUD.msg = 'Still trying… the internet is slow.'; cloudPaint(); await new Promise(r => setTimeout(r, 1200 * (t + 1))); continue; } throw er; } }
     if (error) throw error;
     if (kind === 'up' && !data.session){ CLOUD.msg = '📧 Almost done: open your email, tap the confirmation link, then come back and tap “Log in”.'; return cloudPaint(); }
     try { if (typeof track === 'function') track(kind === 'up' ? 'signup' : 'login'); } catch(x){}
     CLOUD.user = data.user; CLOUD.msg = ''; cloudPaint(); acctClose(); flash('Welcome, ' + userName(CLOUD.user) + '! Your projects are being saved online.'); cloudSync();
   } catch(e){ const m = (e && e.message) || '';
-    try { if (kind === 'in' && /Invalid login/i.test(m) && typeof track === 'function') track('login_failed', email); } catch(x){}
-    CLOUD.msg = /Invalid login/i.test(m) ? 'Wrong email or password.' : /not confirmed/i.test(m) ? 'Please confirm your email first (open the link we sent you).' : /already registered/i.test(m) ? 'This email already has an account — tap “Log in”.' : /offline|fetch/i.test(m) ? 'No internet right now. Try again when you are online.' : m || 'Something went wrong. Please try again.';
+    try { if (kind === 'in' && /Invalid login/i.test(m) && typeof track === 'function') track('login_failed'); } catch(x){}   // v81: no email in the counts
+    CLOUD.msg = /Invalid login/i.test(m) ? 'Wrong email or password.' : /not confirmed/i.test(m) ? 'Please confirm your email first (open the link we sent you).' : /already registered/i.test(m) ? 'This email already has an account — tap “Log in”.' : /offline|fetch|network|timeout|Load failed/i.test(m) ? 'The internet is too slow right now. Check your connection and tap the button again.' : /rate limit|too many/i.test(m) ? 'Too many tries in a short time. Please wait one minute and try again.' : m || 'Something went wrong. Please try again.';
     cloudPaint(); }
+  finally { CLOUD.busyAuth = false; }
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-cloud]'); if (!b) return; const k = b.dataset.cloud;
@@ -9503,7 +9517,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-14h';
+const TZ_BUILD = 'tangaza-2026-12-14i';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -10651,12 +10665,13 @@ setLang(LANG);
     let b = hb.querySelector('.tzMeBtn'); if (!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'tzMeBtn'; b.setAttribute('aria-haspopup', 'dialog'); hb.appendChild(b); }
     const key = (CLOUD.user ? CLOUD.user.id : '-') + '|' + planWord() + '|' + LANG;
     if (key === last) return; last = key;
-    b.innerHTML = `${av(34)}<small class="${tzHasPro() ? 'pro' : ''}">${esc(T(CLOUD.user ? planWord() : 'Log in'))}</small>`;
+    const pro = !!CLOUD.user && tzHasPro(); document.documentElement.classList.toggle('tzIsPro', pro); b.classList.toggle('isPro', pro);
+    b.innerHTML = `<span class="tzRing">${av(34)}</span><small class="${pro ? 'pro' : ''}">${pro ? '👑 ' : ''}${esc(T(CLOUD.user ? planWord() : 'Log in'))}</small>`;
     b.setAttribute('aria-label', T(CLOUD.user ? 'My profile and settings' : 'Log in, profile and settings')); }
   function row(k, ic, label, sub){ return `<button type="button" class="tm-i" data-tm="${k}"><span class="tm-ic">${ic}</span><span class="tm-t"><b>${esc(T(label))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="tm-go">›</span></button>`; }
   function meView(){
     const u = CLOUD.user, has = tzHasPro(), wait = u && PLAN.req === 'pending';
-    const who = u ? `<div class="tm-me">${av(64)}<div><b>${esc(typeof userName === 'function' ? userName(u) : '')}</b><small>${esc(u.email || '')}</small></div></div>`
+    const who = u ? `<div class="tm-me"><span class="tzRing ${has ? 'on' : ''}">${av(64)}</span><div><b>${esc(typeof userName === 'function' ? userName(u) : '')}</b><small>${esc(u.email || '')}</small></div></div>`
       : `<div class="tm-me">${av(64)}<div><b>${esc(T('You are not logged in'))}</b><small>${esc(T('Free. Keeps your designs safe.'))}</small></div></div><button type="button" class="tm-login" data-tm="login">${esc(T('Log in or create an account'))}</button>`;
     return `${who}
       <button type="button" class="tm-plan ${has ? 'pro' : ''}" data-tm="pro"><span>${has ? '👑' : '⭐'}</span><span class="tm-t"><b>${esc(T(has ? 'Tangaza Pro' : 'Tangaza Free'))}</b><small>${esc(T(has ? 'You are Pro' : wait ? 'Your application is waiting' : 'Get Pro for 0 Frw'))}</small></span><span class="tm-go">›</span></button>

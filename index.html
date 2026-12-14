@@ -1460,6 +1460,22 @@ html.tzLite .tzLights i{box-shadow:none!important}
 #designs.tzSide .design{background:var(--tzSurf2)}
 .design[aria-pressed="true"]{background:var(--tzSurf2)}
 </style>
+<style>/* v81: Pro looks different: a turning ring in the theme colours around the picture, and a soft shining line under the top bar */
+.tzRing{position:relative;display:inline-grid;place-items:center;border-radius:50%;padding:0;isolation:isolate}
+.tzMeBtn.isPro .tzRing,#tzMenu .tzRing.on{padding:4px}
+.tzMeBtn.isPro .tzRing::before,#tzMenu .tzRing.on::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;
+  background:conic-gradient(var(--brand2,#F2B705),#FFF3B0,var(--brandLight,#16A877),#ffffff,#FF7AB6,var(--brand2,#F2B705));box-shadow:0 0 12px 1px var(--brand2,#F2B705);animation:tzRingSpin 3.5s linear infinite}
+.tzMeBtn.isPro .tzRing .av,#tzMenu .tzRing.on .av{position:relative;box-shadow:0 0 0 2px var(--brandDeep,#073D2C)!important}
+@keyframes tzRingSpin{to{transform:rotate(360deg)}}
+.tzMeBtn.isPro small{background:linear-gradient(90deg,var(--brand2,#F2B705),#FFE58A,var(--brand2,#F2B705));background-size:200% 100%;color:#17211C;animation:tzProShine 3s linear infinite}
+@keyframes tzProShine{to{background-position:-200% 0}}
+html.tzIsPro .tzHdrBg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--brand2,#F2B705),#fff,var(--brand2,#F2B705),transparent);background-size:50% 100%;background-repeat:no-repeat;animation:tzProLine 4.5s ease-in-out infinite}
+@keyframes tzProLine{0%{background-position:-60% 0}100%{background-position:160% 0}}
+html.tzIsPro #tzMenu .tm-plan.pro{box-shadow:0 0 0 2px var(--brand2,#F2B705),0 6px 18px -6px var(--brand2,#F2B705)}
+html.tzLite .tzRing::before,html.tzLite .tzMeBtn.isPro small,html.tzLite .tzHdrBg::after{animation:none!important}
+@media (prefers-reduced-motion:reduce){.tzRing::before,.tzMeBtn.isPro small,html.tzIsPro .tzHdrBg::after{animation:none!important}}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1785,6 +1801,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=636066322e';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=636066322e&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=8db977e5ee';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=8db977e5ee&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
