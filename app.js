@@ -9517,7 +9517,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-14k';
+const TZ_BUILD = 'tangaza-2026-12-14l';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -10651,6 +10651,17 @@ setLang(LANG);
     document.addEventListener('focusout', e => { if (!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
       if (window.visualViewport && visualViewport.scale > 1.01){ vp.setAttribute('content', base + ', maximum-scale=1'); setTimeout(() => vp.setAttribute('content', base), 300); } }, true); } }
 
+/* ==== v84: Photo Studio remembers your steps: All → YouTube → … Back goes through them one by one, and Back from a template returns to the list ==== */
+{ const box = () => document.querySelector('#psGallery .psg-box');
+  addEventListener('click', e => { const b = e.target.closest && e.target.closest('#psGallery [data-psgroup], #psGallery [data-pssub]'); if (!b) return;
+    const ng = b.dataset.psgroup || PS_UI.group, ns = b.dataset.psgroup ? 'all' : (b.dataset.pssub || PS_UI.sub);
+    if (ng === PS_UI.group && ns === PS_UI.sub) return;
+    (PS_UI.hist = PS_UI.hist || []).push({g:PS_UI.group, s:PS_UI.sub, y:box() ? box().scrollTop : 0}); if (PS_UI.hist.length > 30) PS_UI.hist.shift(); }, true);
+  { const _o = psOpenGallery; psOpenGallery = function(){ const m = document.getElementById('psGallery'), fresh = !m || m.hidden;
+      if (fresh && !PS_UI.keep){ PS_UI.group = 'all'; PS_UI.sub = 'all'; PS_UI.limit = 24; PS_UI.hist = []; }   // a new visit starts on "All"
+      PS_UI.keep = false; return _o.apply(this, arguments); }; }
+  { const _p = psOpen; psOpen = function(){ const m = document.getElementById('psGallery'); if (m && !m.hidden) window.__tzPsBack = {g:PS_UI.group, s:PS_UI.sub, h:(PS_UI.hist || []).slice(), y:box() ? box().scrollTop : 0}; else window.__tzPsBack = null; return _p.apply(this, arguments); }; }
+}
 /* ==== v83: the top bar softens as you scroll ==== */
 { let tick = false; const root = document.documentElement;
   const upd = () => { tick = false; const y = window.scrollY || 0, h = Math.min(1, y / 220); root.style.setProperty('--tzHs', h.toFixed(3)); root.classList.toggle('tzScrolled', y > 8); };
@@ -10719,14 +10730,53 @@ setLang(LANG);
     if (!b){ b = document.createElement('span'); b.className = 'tzBuddy'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = BUDDY; const h1 = hd.querySelector('h1'); (h1 || hd).after ? (h1 ? h1.after(b) : hd.appendChild(b)) : hd.appendChild(b); } }
   /* 2. the two friends who follow gravity */
   let layer = null, toons = [], gx = 0, gy = 1, raf = 0, still = 0;
+  /* things that go with the theme: a boat on Lake Kivu, coffee cups for Rwandan Coffee, wheels everywhere else */
+  const BOAT = `<svg class="tzVeh boat" viewBox="0 0 80 28" aria-hidden="true"><path class="wave" d="M-10 21 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" stroke="#8EDBFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M4 6 L76 6 Q68 21 40 21 Q12 21 4 6Z" fill="#9B6533" stroke="#5B3A1A" stroke-width="2"/><path d="M10 10 H70" stroke="#D49A5C" stroke-width="2"/><path d="M60 2 L74 14" stroke="#5B3A1A" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="75" cy="15" rx="4" ry="2.2" fill="#C88A4A"/></svg>`;
+  const SKATE = `<svg class="tzVeh skate" viewBox="0 0 60 16" aria-hidden="true"><path d="M2 4 Q2 2 5 2 H55 Q58 2 58 4 L57 6 H3Z" fill="#E63946"/><rect x="12" y="6" width="5" height="2" fill="#444"/><rect x="43" y="6" width="5" height="2" fill="#444"/>
+    <g class="wh"><circle cx="14.5" cy="11.5" r="4" fill="#222"/><path d="M14.5 8 V15 M11 11.5 H18" stroke="#888" stroke-width="1"/></g><g class="wh"><circle cx="45.5" cy="11.5" r="4" fill="#222"/><path d="M45.5 8 V15 M42 11.5 H49" stroke="#888" stroke-width="1"/></g></svg>`;
+  const ROLLER = `<svg class="tzVeh roller" viewBox="0 0 60 12" aria-hidden="true"><g class="wh"><circle cx="19" cy="6" r="3.2" fill="#FFD43B" stroke="#333" stroke-width="1"/><path d="M19 3.5 V8.5" stroke="#333" stroke-width=".8"/></g><g class="wh"><circle cx="27" cy="6" r="3.2" fill="#FFD43B" stroke="#333" stroke-width="1"/><path d="M27 3.5 V8.5" stroke="#333" stroke-width=".8"/></g>
+    <g class="wh"><circle cx="33" cy="6" r="3.2" fill="#FFD43B" stroke="#333" stroke-width="1"/><path d="M33 3.5 V8.5" stroke="#333" stroke-width=".8"/></g><g class="wh"><circle cx="41" cy="6" r="3.2" fill="#FFD43B" stroke="#333" stroke-width="1"/><path d="M41 3.5 V8.5" stroke="#333" stroke-width=".8"/></g></svg>`;
+  const CUP = `<g class="cupg"><path class="steam" d="M49 60 q-2 -3 0 -6 M53 60 q-2 -3 0 -6" stroke="#ffffff" stroke-width="1.2" fill="none" opacity=".8"/><rect x="46" y="62" width="10" height="10" rx="2" fill="#fff" stroke="#4A2C1D" stroke-width="1.2"/><rect x="47" y="63.5" width="8" height="2.5" fill="#6B3E1F"/><path d="M56 64.5 q3.5 0 3.5 3 q0 3 -3.5 3" stroke="#4A2C1D" stroke-width="1.3" fill="none"/></g>`;
+  /* little comedy shows now and then, so the page never feels empty */
+  const SAY = {hi:['Muraho!','Hi!','Bonjour!','Mambo!'], ouch:['Aïe!','Ouch!','Ayi!'], lol:['Haha!','😂','Hehe'], yum:['Mmm ☕','Ikawa nziza!'], go:['Wheee!','Tugende!','🏁']};
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  function say(t, list){ if (!layer) return; const b = document.createElement('div'); b.className = 'tzSay'; b.textContent = pick(list);
+    b.style.left = (t.x + t.w / 2) + 'px'; b.style.top = (t.y - 12) + 'px'; layer.appendChild(b); setTimeout(() => b.remove(), 1700); }
+  function mood(t, cls, ms){ t.el.classList.add(cls); clearTimeout(t['m_' + cls]); t['m_' + cls] = setTimeout(() => t.el.classList.remove(cls), ms); }
+  function hurt(t){ if (t.el.classList.contains('hurt')) return; mood(t, 'hurt', 1600); say(t, SAY.ouch); try { navigator.vibrate && navigator.vibrate(20); } catch(e){} }
+  function along(dir, power){ return [-gy * dir * power, gx * dir * power]; }   // a push along the ground
+  function show(){
+    if (!layer || document.hidden || layer.classList.contains('off') || toons.some(t => t.drag)){ return later(); }
+    const [g, b] = toons, smalls = toons.slice(2), n = Math.random();
+    if (!g || !b) return later();
+    if (n < 0.25){ const d = g.x < b.x ? 1 : -1; let [vx, vy] = along(d, 9); g.vx += vx; g.vy += vy; [vx, vy] = along(-d, 9); b.vx += vx; b.vy += vy; mood(g, 'go', 1200); mood(b, 'go', 1200);
+      setTimeout(() => { mood(g, 'happy', 1800); mood(b, 'happy', 1800); say(g, SAY.hi); setTimeout(() => say(b, SAY.hi), 500); }, 1100); }      // run and greet
+    else if (n < 0.45){ const d = g.x < b.x ? 1 : -1; const [vx, vy] = along(d, 13); g.vx += vx; g.vy += vy; mood(g, 'go', 900);
+      setTimeout(() => { const [px, py] = along(d, 8); b.vx += px; b.vy += py - gy * 5; b.vx -= gx * 5; hurt(b); mood(g, 'happy', 1600); say(g, SAY.lol); }, 750); }   // a playful bump
+    else if (n < 0.6){ const t = pick(toons); for (let k = 0; k < 3; k++) setTimeout(() => { t.vx -= gx * 9; t.vy -= gy * 9; }, k * 420); mood(t, 'happy', 1400); say(t, SAY.go); }   // jump for joy
+    else if (n < 0.75){ const t = pick([g, b]); const d = Math.random() < .5 ? 1 : -1; let [vx, vy] = along(d, 12); t.vx += vx; t.vy += vy; mood(t, 'go', 1500); say(t, SAY.go);
+      setTimeout(() => { [vx, vy] = along(-d, 12); t.vx += vx; t.vy += vy; }, 1600); }   // run to nowhere and back
+    else if (n < 0.9 && layer.dataset.theme === 'coffee'){ const t = pick([g, b]); mood(t, 'drink', 2200); setTimeout(() => say(t, SAY.yum), 1300); }   // a sip of coffee
+    else { const t = pick(smalls.length ? smalls : toons); t.vx -= gx * 7; t.vy -= gy * 7; mood(t, 'happy', 1500); }   // a small friend hops
+    kick(); later(); }
+  let showT = 0; function later(){ clearTimeout(showT); showT = setTimeout(show, 12000 + Math.random() * 14000); }
+  /* coffee: the two friends take a sip at different moments */
+  setInterval(() => { if (!layer || layer.dataset.theme !== 'coffee' || document.hidden) return; const t = toons[Math.random() < .5 ? 0 : 1]; if (t && !t.drag) mood(t, 'drink', 2200); }, 7000);
   function build(){
     if (layer || !on() || calm()) return;
     layer = document.createElement('div'); layer.id = 'tzToons'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer);
     const W = innerWidth, H = innerHeight;
     const LIST = [['girl', GIRL, 50, 70, 14], ['boy', BOY, 50, 70, W - 64], ['calf', CALF, 30, 30, W * 0.35], ['chick', CHICK, 26, 26, W * 0.55], ['kitten', KITTEN, 28, 28, W * 0.72]];
-    toons = LIST.map(([k, svg, w, h, x]) => { const el = document.createElement('div'); el.className = 'tzToon ' + k; el.style.width = w + 'px'; el.style.height = h + 'px'; el.innerHTML = svg; layer.appendChild(el);
+    const theme = document.documentElement.getAttribute('data-theme') || 'green'; layer.dataset.theme = theme;
+    const kids = k => k === 'girl' || k === 'boy';
+    toons = LIST.map(([k, svg, w, h, x]) => { const el = document.createElement('div'); el.className = 'tzToon ' + k; el.style.width = w + 'px'; el.style.height = h + 'px';
+      if (kids(k) && theme === 'coffee') svg = svg.replace(/(<g class="ta2">[\s\S]*?)(<\/g>)/, '$1' + CUP + '$2');
+      el.innerHTML = svg + (kids(k) ? (theme === 'kivu' ? BOAT : theme === 'coffee' ? ROLLER : (k === 'girl' ? SKATE : ROLLER)) : '');
+      if (kids(k)) el.classList.add(theme === 'kivu' ? 'v-boat' : theme === 'coffee' ? 'v-coffee' : 'v-wheels');
+      layer.appendChild(el);
       const t = {el, w, h, x, y:H - h - 8, vx:0, vy:0, a:0, drag:false}; grabbable(t); return t; });
-    kick(); }
+    kick(); later(); }
   /* tap: the friend smiles at you. Hold and move: you carry it by the hands; let go and it falls (or flies if you throw it). */
   function grabbable(t){
     const el = t.el; let sx = 0, sy = 0, st = 0, px = 0, py = 0, lt = 0, moved = false, ox = 0, oy = 0, pid = null;
@@ -10749,12 +10799,14 @@ setLang(LANG);
       t.vx += gx * 0.55; t.vy += gy * 0.55; t.vx *= 0.96; t.vy *= 0.96;
       t.x += t.vx; t.y += t.vy;
       const mx = W - t.w - 6, my = H - t.h - 6;
-      if (t.x < 6){ t.x = 6; t.vx *= -0.25; } if (t.x > mx){ t.x = mx; t.vx *= -0.25; }
-      if (t.y < 6){ t.y = 6; t.vy *= -0.25; } if (t.y > my){ t.y = my; t.vy *= -0.25; }
+      const hit = (nx, ny, sp) => { if (sp > 7 && nx * -gx + ny * -gy < 0.6) hurt(t); };   // landing on the feet is fine; head or side hurts
+      if (t.x < 6){ hit(1, 0, Math.abs(t.vx)); t.x = 6; t.vx *= -0.25; } if (t.x > mx){ hit(-1, 0, Math.abs(t.vx)); t.x = mx; t.vx *= -0.25; }
+      if (t.y < 6){ hit(0, 1, Math.abs(t.vy)); t.y = 6; t.vy *= -0.25; } if (t.y > my){ hit(0, -1, Math.abs(t.vy)); t.y = my; t.vy *= -0.25; }
+      const slide = Math.abs(t.vx * gy - t.vy * gx); t.el.classList.toggle('roll', slide > 0.6); if (slide > 0.6) t.el.style.setProperty('--rd', (t.vx * gy - t.vy * gx) > 0 ? '1' : '-1');
       toons.forEach(o => { if (o === t || o.drag) return; const r = (t.w + o.w) * 0.42, dx = (t.x + t.w/2) - (o.x + o.w/2), dy = (t.y + t.h/2) - (o.y + o.h/2), d = Math.hypot(dx, dy); if (d < r && d > 0.01){ const push = (r - d) / 2; t.x += dx / d * push; t.y += dy / d * push; } });
       const target = Math.atan2(-gx, gy) * 180 / Math.PI; t.a += (target - t.a) * 0.2;
       const fast = Math.abs(t.vx) + Math.abs(t.vy) > 1.2; if (fast) moving = true;
-      t.el.classList.toggle('fall', fast);
+      t.el.classList.toggle('fall', fast && slide < 2.5 && !t.el.classList.contains('go'));
       t.el.style.transform = `translate3d(${t.x.toFixed(1)}px,${t.y.toFixed(1)}px,0) rotate(${t.a.toFixed(1)}deg)`;
     });
     if (!moving) still++; else still = 0;
@@ -10774,6 +10826,7 @@ setLang(LANG);
   function sync(){
     buddy();
     if (!on() || calm()){ destroy(); return; }
+    if (layer && layer.dataset.theme !== (document.documentElement.getAttribute('data-theme') || 'green')) destroy();
     build(); if (!layer) return;
     const st = document.getElementById('studio'), busy = (st && !st.hidden) || ['tzMenu', 'tzProSheet', 'acctModal', 'projModal', 'tzFile', 'psGallery', 'tzGet', 'tzWelcome', 'tzLeave'].some(id => { const e = document.getElementById(id); return e && !e.hidden && e.getClientRects().length; });
     layer.classList.toggle('off', !!busy); }
@@ -11041,9 +11094,10 @@ window.addEventListener('click', e => {
     if (d && document.body.classList.contains('tzWiz')){ d.scrollIntoView({block:'center'}); d.classList.remove('tzJustBack'); void d.offsetWidth; d.classList.add('tzJustBack'); } }, 260);
   const LAYERS = [   // [is it open?, close it] — the last open one closes first
     [() => document.body.classList.contains('tzWiz') && window.__tzWizStep > 0, () => { window.tzWizGo(window.__tzWizStep - 1, true); if (window.__tzWizStep === 1) showChosen(); }],
-    [() => studioOpen(), () => { closeStudio(); try { if (window.tzWizGo && matchMedia('(max-width:760px)').matches) window.tzWizGo(window.__tzWizStep); } catch(e){} showChosen(); }],
+    [() => studioOpen(), () => { const ps = window.__tzPsBack; window.__tzPsBack = null; closeStudio(); try { if (window.tzWizGo && matchMedia('(max-width:760px)').matches) window.tzWizGo(window.__tzWizStep); } catch(e){}
+      if (ps){ PS_UI.group = ps.g; PS_UI.sub = ps.s; PS_UI.hist = ps.h; PS_UI.keep = true; psOpenGallery(); setTimeout(() => { const b = document.querySelector('#psGallery .psg-box'); if (b) b.scrollTop = ps.y || 0; }, 60); } else showChosen(); }],
     [() => studioOpen() && !!edit.drawer && isPhone(), () => { edit.drawer = null; renderDrawer(); }],
-    [() => open('psGallery'), () => psCloseGallery()],
+    [() => open('psGallery'), () => { const h = PS_UI.hist || []; if (h.length){ const p = h.pop(); PS_UI.group = p.g; PS_UI.sub = p.s; PS_UI.limit = 24; PS_UI.keep = true; psOpenGallery(); const b = document.querySelector('#psGallery .psg-box'); if (b) b.scrollTop = p.y || 0; } else psCloseGallery(); }],
     [() => open('learnMenu'), () => closeLearnMenu()],
     [() => !!($('coach') && !$('coach').hidden), () => coachEnd()],
     [() => open('projModal'), () => projClose()],

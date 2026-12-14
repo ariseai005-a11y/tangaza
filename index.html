@@ -1563,6 +1563,38 @@ html.tzScrolled header .tzHdrBg{opacity:calc(1 - var(--tzHs,0))}
 html.tzScrolled header .tzLights{opacity:calc(1 - var(--tzHs,0) * .6)}
 @supports not (background-color:color-mix(in srgb,red,blue)){html.tzScrolled header{background-color:var(--brand)!important}}
 </style>
+<style>/* v84: theme things for the friends, rolling wheels, ouch and little shows */
+.tzToon .tzVeh{position:absolute;left:50%;top:auto;transform:translateX(-50%);pointer-events:none;height:auto!important;overflow:visible}
+.tzToon .tzVeh.boat{width:160%!important;bottom:-8px}
+.tzToon .tzVeh.skate{width:115%!important;bottom:-12px}
+.tzToon .tzVeh.roller{width:100%!important;bottom:-6px}
+.tzToon .tzVeh .wave{animation:tzWave 1.6s linear infinite}
+@keyframes tzWave{to{transform:translateX(-20px)}}
+.tzToon.v-boat .tb{animation:tzRock 2.4s ease-in-out infinite!important}
+.tzToon.v-boat .tzVeh.boat{animation:tzRock 2.4s ease-in-out infinite}
+@keyframes tzRock{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}
+.tzToon.v-boat .tb{transform-origin:30px 84px}
+.tzToon .wh{transform-box:fill-box;transform-origin:50% 50%}
+.tzToon.roll .wh{animation:tzSpin .35s linear infinite;animation-direction:normal}
+@keyframes tzSpin{to{transform:rotate(360deg)}}
+.tzToon.roll .tb{animation:none!important;transform:rotate(calc(var(--rd,1) * 7deg))}
+.tzToon.go .tl1{animation:tzRun .25s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.tzToon.go .tl2{animation:tzRun .25s ease-in-out infinite alternate-reverse;transform-box:fill-box;transform-origin:50% 0}
+@keyframes tzRun{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+.tzToon .cupg .steam{animation:tzSteam 2s ease-in-out infinite}
+@keyframes tzSteam{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:.9;transform:translateY(-2px)}}
+.tzToon.drink .ta2{animation:none!important;transform:rotate(-118deg)!important;transition:transform .5s}
+.tzToon.drink .fN .te{transform:scaleY(.15)}
+.tzToon.hurt .fN{display:none}.tzToon.hurt .fG{display:inline}
+.tzToon.hurt::before{content:"💫";position:absolute;left:50%;top:-10px;font-size:15px;transform:translateX(-50%);animation:tzDizzy .6s linear infinite}
+@keyframes tzDizzy{0%{transform:translateX(-60%) rotate(0)}50%{transform:translateX(-40%) rotate(20deg)}100%{transform:translateX(-60%) rotate(0)}}
+.tzToon.hurt .tb{animation:tzWobble .3s ease-in-out 4!important}
+@keyframes tzWobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.tzSay{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#17211C;font:800 12px/1.2 TzUI,sans-serif;padding:4px 8px;border-radius:10px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.25);animation:tzSay 1.7s ease-out forwards;pointer-events:none}
+.tzSay::after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border:5px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes tzSay{0%{opacity:0;transform:translate(-50%,-80%) scale(.7)}15%{opacity:1;transform:translate(-50%,-100%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-130%)}}
+html.tzLite .tzToon .wave,html.tzLite .tzToon.v-boat .tb,html.tzLite .tzToon .tzVeh.boat,html.tzLite .tzToon .steam{animation:none!important}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1888,6 +1920,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=f00d14f4a5';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=f00d14f4a5&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=e86a3158e7';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=e86a3158e7&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
