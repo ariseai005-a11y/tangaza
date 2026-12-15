@@ -1730,6 +1730,26 @@ header .tzMeBtn:not(.isPro):hover .tzRing .av{box-shadow:0 0 0 3px rgba(255,255,
 html.tzLite header .tzMeBtn .tzRing,html.tzLite #tzMenu .tzRing{animation:none!important}
 @media (prefers-reduced-motion:reduce){header .tzMeBtn .tzRing,#tzMenu .tzRing{animation:none!important;transition:none!important}}
 </style>
+<style>/* v99: the Pro ring is not a perfect circle: its outline keeps changing like a drop of water (the picture inside stays round) */
+header .tzMeBtn.isPro .tzRing::before,#tzMenu .tzRing.on::before{inset:-4px!important}
+#tzMenu .tzRing.on::before{inset:-8px!important}
+header .tzMeBtn.isPro .tzRing::before{animation:tzRingSpin 1.8s linear infinite,tzRingHue 4s linear infinite,tzRingGlowTop 1.4s ease-in-out infinite,tzBlob 3.2s ease-in-out infinite!important}
+#tzMenu .tzRing.on::before{animation:tzRingSpin 1.8s linear infinite,tzRingHue 4s linear infinite,tzRingGlowBig 1.4s ease-in-out infinite,tzBlob 3.2s ease-in-out infinite!important}
+header .tzMeBtn.isPro .tzRing::after{animation:tzRingSpin 2.6s linear infinite reverse,tzRingTwinkle 1s ease-in-out infinite,tzBlob2 2.7s ease-in-out infinite!important}
+#tzMenu .tzRing.on::after{inset:-9px!important;animation:tzRingSpin 2.6s linear infinite reverse,tzRingTwinkle 1s ease-in-out infinite,tzBlob2 2.7s ease-in-out infinite!important}
+@keyframes tzBlob{
+  0%,100%{border-radius:68% 32% 60% 40% / 38% 66% 34% 62%}
+  25%{border-radius:34% 66% 38% 62% / 64% 34% 68% 36%}
+  50%{border-radius:70% 30% 66% 34% / 32% 70% 36% 64%}
+  75%{border-radius:38% 62% 30% 70% / 62% 38% 64% 36%}}
+@keyframes tzBlob2{
+  0%,100%{border-radius:36% 64% 40% 60% / 66% 34% 62% 38%}
+  33%{border-radius:66% 34% 64% 36% / 34% 66% 38% 62%}
+  66%{border-radius:44% 56% 32% 68% / 68% 32% 58% 42%}}
+html.tzLite header .tzMeBtn .tzRing::before,html.tzLite header .tzMeBtn .tzRing::after,html.tzLite #tzMenu .tzRing::before,html.tzLite #tzMenu .tzRing::after{border-radius:50%!important;animation:none!important}
+html.tzLite header .tzMeBtn .tzRing,html.tzLite #tzMenu .tzRing{animation:none!important}
+@media (prefers-reduced-motion:reduce){header .tzMeBtn .tzRing::before,header .tzMeBtn .tzRing::after,#tzMenu .tzRing::before,#tzMenu .tzRing::after{animation:none!important;border-radius:50%!important}}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -2055,6 +2075,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=bc6af93ab9';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=bc6af93ab9&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=663bd0a490';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=663bd0a490&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
