@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "6ef44c053a35",
+ "pack": "bd98bb532bed",
  "packUrl": "app/pack.zip",
  "packMB": 1.56,
  "packMinCode": 6,
- "build": "tangaza-2026-12-15d",
+ "build": "tangaza-2026-12-15e",
  "apkDate": "2026-12-14",
- "notes": "Advert video; name under the picture on computers; Guest label"
+ "notes": "Profile picture and name fit the header"
 }
