@@ -9564,7 +9564,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-15h';
+const TZ_BUILD = 'tangaza-2026-12-15i';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -11287,20 +11287,20 @@ setLang(LANG);
     if (m.querySelector('#thHp').value) return;
     if (msg.length < 3){ say(T('Please write your message first.'), true); m.querySelector('#thMsg').focus(); return; }
     if (Date.now() - lastSent < 30000){ say(T('Please wait a few seconds before sending another message.'), true); return; }
-    const key = typeof TZCFG !== 'undefined' && TZCFG.help_key;
-    if (!key){ say(T('Messages cannot be sent right now. Please try again later.'), true); return; }
+    const keys = String((typeof TZCFG !== 'undefined' && TZCFG.help_key) || '').split(/[\s,;]+/).filter(Boolean);   // one key per team inbox
+    if (!keys.length){ say(T('Messages cannot be sent right now. Please try again later.'), true); return; }
     const b = m.querySelector('.th-go'); b.disabled = true; b.textContent = T('Sending…'); say('');
     const t = TOPICS.find(x => x[0] === topic) || TOPICS[0], u = CLOUD.user;
-    const body = {access_key:key, subject:'Tangaza help: ' + t[2], from_name:'Tangaza app', botcheck:'',
+    const body = {access_key:'', subject:'Tangaza help: ' + t[2], from_name:'Tangaza app', botcheck:'',
       'Topic':t[2], 'Message':msg, 'Reply to':NEED.includes(topic) ? (reply || '(not given)') : '(no reply needed)', 'Name':u && typeof userName === 'function' ? userName(u) : (sessionStorage.getItem('tz-guest') ? 'Guest' : 'Not logged in'),
       'Account':u ? (u.email || '') : '', 'Plan':typeof tzHasPro === 'function' && tzHasPro() ? 'Pro' : 'Free',
       'Language':typeof LANG !== 'undefined' ? LANG : '', 'App':(window.TZ_APP ? 'Android app' : 'Website') + ' · ' + (typeof TZ_BUILD !== 'undefined' ? TZ_BUILD : ''),
       'Device':navigator.userAgent.slice(0, 160), 'Page':location.host};
     if (/@/.test(reply)) body.replyto = reply;
     try {
-      const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(body)});
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || j.success === false) throw new Error(j.message || 'send');
+      const res = await Promise.allSettled(keys.map(async k => { const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body:JSON.stringify(Object.assign({}, body, {access_key:k}))});
+        const j = await r.json().catch(() => ({})); if (!r.ok || j.success === false) throw new Error(j.message || 'send'); return true; }));
+      if (!res.some(x => x.status === 'fulfilled')) throw new Error('send');   // it is enough that one team inbox got it
       lastSent = Date.now(); try { track('help_sent', topic); } catch(e){}
       m.querySelector('.th-c').innerHTML = `<button type="button" class="th-x" data-th="x" aria-label="${esc(T('Close'))}">×</button><div class="th-ok"><div>✅</div><h3>${esc(T('Message sent!'))}</h3><p class="th-sub">${esc(T(reply ? 'Thank you. The Tangaza team will reply to you soon.' : topic === 'bug' ? 'Thank you. The Tangaza team will look at it and fix it.' : 'Thank you. The Tangaza team will read it soon.'))}</p><button type="button" class="th-go" data-th="x">${esc(T('Done'))}</button></div>`;
     } catch(e){ b.disabled = false; b.textContent = T('Send message'); say(T(navigator.onLine === false ? 'No internet. Connect and try again. Your message is still here.' : 'The message could not be sent. Please try again. Your message is still here.'), true); }
