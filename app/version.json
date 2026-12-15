@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "9b768a4a9794",
+ "pack": "0a5ba7bd4dab",
  "packUrl": "app/pack.zip",
  "packMB": 1.56,
  "packMinCode": 6,
- "build": "tangaza-2026-12-15a",
+ "build": "tangaza-2026-12-15b",
  "apkDate": "2026-12-14",
- "notes": "Welcome gift: reasons to make an account"
+ "notes": "Sign-up screen says what we keep"
 }
