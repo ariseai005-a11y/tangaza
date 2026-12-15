@@ -340,6 +340,7 @@ VIEWS.settings = async () => {
     <section class="card"><h2>🎨 Look of the app</h2>
     <div class="row"><label>Default theme <select id="sTh">${THEMES.map(([k, n]) => `<option value="${k}" ${c.default_theme === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
     <div class="row"><input id="sNo" placeholder="Message for all customers (empty = no message)" value="${esc(c.notice || '')}" style="flex:1;min-width:260px"></div>
+    <div class="row"><label>💬 Help messages key (Web3Forms — messages from the app's Help window arrive by email) <input id="sHK" value="${esc(c.help_key || '')}" placeholder="paste the access key here" style="width:100%"></label></div>
     <div class="row"><label><input type="checkbox" id="sWP" ${c.welcome_pro === false ? '' : 'checked'}> 🎁 Welcome gift: every new account gets Pro free (0 Frw); the first ${esc(String(c.welcome_seats || 100))} are Founding Sellers</label></div>
     <div class="row"><label><input type="checkbox" id="sSI" ${c.signin_required === false ? '' : 'checked'}> Customers must log in before they create (editor, Photo Studio, save, share)</label></div>
     <button class="btn g" id="sSaveLook">Save look</button><p class="muted small">Customers who chose their own theme keep it.</p></section>`;
@@ -357,7 +358,7 @@ VIEWS.settings = async () => {
   $('tSave').onclick = () => { const u = $('tUntil').value; if ($('tOn').checked && !u) return toast('Choose the last day of the testing period.');
     save([['test_period', {on:$('tOn').checked, until:u ? u + 'T21:59:59Z' : null, label:$('tLabel').value.trim() || 'Testing period'}]]); };
   $('lSave').onclick = () => { const d = $('lDate').value; save([['launch_date', d ? d + 'T00:00:00+02:00' : null]]); };
-  $('sSaveLook').onclick = () => save([['default_theme', $('sTh').value], ['notice', $('sNo').value.trim()], ['signin_required', $('sSI').checked], ['welcome_pro', $('sWP').checked]]);
+  $('sSaveLook').onclick = () => save([['default_theme', $('sTh').value], ['notice', $('sNo').value.trim()], ['signin_required', $('sSI').checked], ['welcome_pro', $('sWP').checked], ['help_key', $('sHK').value.trim()]]);
 };
 
 /* ---------- 🛡️ admins (owners) ---------- */
