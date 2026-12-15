@@ -1781,6 +1781,20 @@ header .tzMeBtn.isPro:hover .tzRing .av{animation-play-state:paused!important}
 html.tzLite header .tzMeBtn .tzRing .av,html.tzLite #tzMenu .tzRing .av{animation:none!important}
 @media (prefers-reduced-motion:reduce){header .tzMeBtn .tzRing .av,#tzMenu .tzRing .av{animation:none!important}}
 </style>
+<style>/* v102: the "Tangaza Pro — You are Pro" card in My profile is animated (Pro only):
+   a shine sweeps across it, the crown swings, the gold border glows */
+#tzMenu .tm-plan.pro{position:relative;overflow:hidden;isolation:isolate;animation:tzProCardGlow 2.4s ease-in-out infinite}
+#tzMenu .tm-plan.pro::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:1;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.85) 45%,rgba(255,240,170,.9) 50%,rgba(255,255,255,.85) 55%,transparent);
+  transform:skewX(-18deg);animation:tzProShine 3.2s ease-in-out infinite}
+#tzMenu .tm-plan.pro > span:first-child{display:inline-block;transform-origin:50% 85%;animation:tzCrown 1.8s ease-in-out infinite}
+@keyframes tzProShine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes tzCrown{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-12deg) translateY(-2px)}50%{transform:rotate(0) translateY(0)}75%{transform:rotate(12deg) translateY(-2px)}}
+@keyframes tzProCardGlow{0%,100%{box-shadow:0 0 0 2px var(--brand2,#F2B705),0 6px 16px -6px var(--brand2,#F2B705)}50%{box-shadow:0 0 0 2px #FFD54A,0 0 18px 2px rgba(242,183,5,.55)}}
+html.tzLite #tzMenu .tm-plan.pro,html.tzLite #tzMenu .tm-plan.pro::after,html.tzLite #tzMenu .tm-plan.pro > span:first-child{animation:none!important}
+html.tzLite #tzMenu .tm-plan.pro::after{display:none}
+@media (prefers-reduced-motion:reduce){#tzMenu .tm-plan.pro,#tzMenu .tm-plan.pro::after,#tzMenu .tm-plan.pro > span:first-child{animation:none!important}#tzMenu .tm-plan.pro::after{display:none}}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -2106,6 +2120,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=e281ee9815';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=e281ee9815&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=a67966e6a6';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=a67966e6a6&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
