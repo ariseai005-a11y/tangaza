@@ -1674,6 +1674,18 @@ header .tzGreet{position:static!important;margin:0 0 0 9px!important;top:auto;le
 @media (max-width:420px){header .tzGreet{font-size:11.5px!important;margin-left:6px!important}}
 @media (max-width:340px){header .tzGreet{display:none!important}}
 </style>
+<style>/* v93: computers — picture on top, the name under it, the plan small below; phones keep picture + plan */
+.tzMeBtn .nm{display:none}
+@media (min-width:761px){
+  .tzMeBtn{display:inline-grid!important;grid-template-columns:auto auto;justify-items:center;align-items:center;column-gap:4px;row-gap:2px!important;gap:2px 4px!important;background:none!important;padding:2px 6px!important;border-radius:14px!important}
+  .tzMeBtn .tzRing{grid-column:1 / -1;transform:scale(.88);transform-origin:50% 60%;margin:-3px 0 -4px}
+  .tzMeBtn > small:only-of-type:first-child, .tzMeBtn:not(:has(.nm)) small{grid-column:1 / -1}
+  .tzMeBtn:hover{background:rgba(255,255,255,.12)!important}
+  .tzMeBtn .nm{display:block;font-size:12.5px;font-weight:800;line-height:1.05;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+  .tzMeBtn small{font-size:10.5px!important;padding:2px 8px!important}
+  .tzMeBtn.isGuest small{display:none}
+}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -1999,6 +2011,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=2e0e0a9525';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=2e0e0a9525&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=952b4586a8';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=952b4586a8&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
