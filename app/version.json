@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "6e48bd33021f",
+ "pack": "fc4911593125",
  "packUrl": "app/pack.zip",
  "packMB": 1.57,
  "packMinCode": 6,
- "build": "tangaza-2026-12-15i",
+ "build": "tangaza-2026-12-15j",
  "apkDate": "2026-12-14",
- "notes": "Help goes to every team inbox"
+ "notes": "Messages in admin + red dot"
 }

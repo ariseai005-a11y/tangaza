@@ -104,8 +104,8 @@ document.addEventListener('click', async e => { if (e.target.closest('[data-act=
 
 /* ---------- tabs (what each role can see) ---------- */
 const RN = r => ({director:'Managing Director', owner:'Own Administrator', team:'Arise Team'})[r] || r;
-const TABS = {owner:[['overview','📊 Overview'],['pro','👑 Pro applications'],['payments','💰 Payments'],['codes','🎟️ Free codes'],['customers','👥 Customers'],['designs','🎨 Designs'],['settings','⚙️ Settings'],['admins','🛡️ Admins'],['log','📝 Activity']],
-  team:[['customers','👥 Customers'],['designs','🎨 Designs'],['log','📝 My activity']]};
+const TABS = {owner:[['overview','📊 Overview'],['messages','💬 Messages'],['pro','👑 Pro applications'],['payments','💰 Payments'],['codes','🎟️ Free codes'],['customers','👥 Customers'],['designs','🎨 Designs'],['settings','⚙️ Settings'],['admins','🛡️ Admins'],['log','📝 Activity']],
+  team:[['messages','💬 Messages'],['customers','👥 Customers'],['designs','🎨 Designs'],['log','📝 My activity']]};
 TABS.director = TABS.owner;
 function tabs(extra){ $('tabs').innerHTML = TABS[S.role].map(([k, n]) => `<button role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${n}${extra && extra[k] ? `<span class="n">${extra[k]}</span>` : ''}</button>`).join(''); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
@@ -211,7 +211,7 @@ VIEWS.overview = async () => {
     <section class="card"><h2>Where Pro was asked (paywall)</h2>${li(group(real.filter(x => x.kind === 'paywall'), 'detail').slice(0, 8), ([k, n]) => `<li><span>${esc(k)}</span><b>${n}</b></li>`)}</section>
     <section class="card"><h2>Latest activity</h2>${li(real.slice(0, 15), x => `<li><span>${esc(x.kind)}${x.detail ? ` · <span class="muted">${esc(x.detail)}</span>` : ''}</span><span class="muted small">${day(x.at)}</span></li>`)}</section>
   </div>`;
-  S.badges = {payments:pend.length || 0}; tabs(S.badges);
+  S.badges = Object.assign(S.badges || {}, {payments:pend.length || 0}); tabs(S.badges);
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-range]'); if (b){ S.range = +b.dataset.range; go('overview'); } });
 
@@ -264,6 +264,28 @@ VIEWS.pro = async () => {
     let note = null; if (st !== 'approved'){ note = ask(st === 'declined' ? 'Why decline? (the customer can apply again)' : 'Why remove Pro?'); if (!note) return toast('Please write why.'); }
     b.disabled = true; try { await rpc('decide_pro', {p_user:uid, p_status:st, p_note:note}); toast(st === 'approved' ? '✓ Approved: Pro is on for this customer' : '✓ Saved'); go('pro'); } catch(err){ b.disabled = false; toast(err.message); } };
 };
+/* v96: Help messages from the app (part 8). They also arrive by email (Web3Forms); here the team sees them all and marks them done. */
+const TOPIC = {q:'❓ Question', bug:'🐞 Not working', idea:'💡 Idea', pro:'👑 Pro / account', other:'💬 Other'};
+async function badges(){ if (!S.role || !TABS[S.role]) return; try { const b = await rpc('admin_badges'); S.badges = Object.assign(S.badges || {}, {messages:+b.messages || 0, pro:+b.pro || 0}); tabs(S.badges); } catch(e){} }
+VIEWS.messages = async () => {
+  let list; try { list = await rpc('admin_help'); }
+  catch(err){ $('view').innerHTML = `<section class="card"><h2>💬 Messages</h2><div class="msg">Messages are not set up in Supabase yet: run <b>tangaza-part8-help-messages.sql</b> once. (${esc(err.message || err)})</div></section>`; return; }
+  const neu = list.filter(r => r.status === 'new'), old = list.filter(r => r.status !== 'new');
+  const waLink = v => { const d = String(v || '').replace(/[^\d+]/g, ''); if (!d || /@/.test(v)) return ''; const n = d.startsWith('+') ? d.slice(1) : d.startsWith('0') ? '250' + d.slice(1) : d; return `https://wa.me/${n}`; };
+  const card = r => `<div class="hm ${r.status}"><div class="hm-top"><b>${esc(TOPIC[r.topic] || r.topic || 'Message')}</b><span class="muted small">${day(r.created_at)} · ${esc(r.name || '')} · ${esc(r.plan || '')} · ${esc(r.lang || '')}${r.emailed ? ' · ✉️ emailed' : ' · ⚠️ not emailed'}</span></div>
+    <p class="hm-msg">${esc(r.message)}</p>
+    <div class="hm-row">${r.reply_to ? `<span>Reply to: <b>${esc(r.reply_to)}</b></span> ${/@/.test(r.reply_to) ? `<a class="btn" href="mailto:${esc(r.reply_to)}?subject=${encodeURIComponent('Tangaza: your message')}">✉️ Reply by email</a>` : waLink(r.reply_to) ? `<a class="btn g" target="_blank" rel="noopener" href="${waLink(r.reply_to)}">💬 Reply on WhatsApp</a>` : ''}` : '<span class="muted">No reply needed</span>'}
+      ${r.status === 'new' ? `<button class="btn g" data-hdone="${r.id}">✓ Done</button>` : `<span class="muted small">✓ done by ${esc(r.done_by || '')}</span> <button class="btn" data-hnew="${r.id}">Mark as new</button>`}
+      <button class="btn r" data-hdel="${r.id}">Delete</button></div></div>`;
+  $('view').innerHTML = `<style>.hm{border:1px solid #DDE4E0;border-radius:14px;padding:12px 14px;margin:0 0 10px;background:#fff}.hm.new{border-left:5px solid #E5322D}.hm-top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:baseline}.hm-msg{white-space:pre-wrap;margin:8px 0;font-size:15px}.hm-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}</style>
+    <section class="card"><h2>💬 New messages (${neu.length})</h2><p class="sub">Messages from the app's Help window. They also arrive by email in the team inboxes. Reply, then tap <b>Done</b> so the others know.</p>${neu.length ? neu.map(card).join('') : '<p class="muted">No new messages.</p>'}</section>
+    <section class="card"><h2>Done (${old.length})</h2>${old.length ? old.map(card).join('') : '<p class="muted">Nothing yet.</p>'}</section>`;
+  $('view').onclick = async e => { const b = e.target.closest('[data-hdone],[data-hnew],[data-hdel]'); if (!b) return;
+    try { if (b.dataset.hdel){ if (!confirm('Delete this message for good?')) return; await rpc('admin_help_delete', {p_id:+b.dataset.hdel}); }
+      else await rpc('admin_help_mark', {p_id:+(b.dataset.hdone || b.dataset.hnew), p_status:b.dataset.hdone ? 'done' : 'new'});
+      await badges(); go('messages'); } catch(err){ toast(err.message); } };
+};
+setTimeout(badges, 1500); setInterval(badges, 90000);
 VIEWS.customers = async () => {
   $('view').innerHTML = `<section class="card"><h2>👥 Customers</h2><p class="sub">${S.own ? 'Search, give or remove Pro, block or unblock (always write why).' : 'Search a customer to help them. You can unblock an account; giving Pro and blocking are for Own Administrators.'}</p>
     <div class="row"><input id="qS" placeholder="Email, business or phone" style="flex:1;min-width:220px"><button class="btn g" id="qGo">Search</button></div><div id="qRes"></div></section>`;
