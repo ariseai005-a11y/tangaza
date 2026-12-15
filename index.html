@@ -1750,6 +1750,26 @@ html.tzLite header .tzMeBtn .tzRing::before,html.tzLite header .tzMeBtn .tzRing:
 html.tzLite header .tzMeBtn .tzRing,html.tzLite #tzMenu .tzRing{animation:none!important}
 @media (prefers-reduced-motion:reduce){header .tzMeBtn .tzRing::before,header .tzMeBtn .tzRing::after,#tzMenu .tzRing::before,#tzMenu .tzRing::after{animation:none!important;border-radius:50%!important}}
 </style>
+<style>/* v100: the Pro ring is a THIN coloured line (not a thick band). The line is clearly not a perfect circle and keeps changing shape;
+   the picture inside stays round. The line is made by cutting the middle out of the coloured shape, so it follows the wobbly outline. */
+header .tzMeBtn.isPro .tzRing,#tzMenu .tzRing.on{border-radius:50%}
+header .tzMeBtn.isPro .tzRing::before,#tzMenu .tzRing.on::before{
+  inset:-5px!important;padding:2px!important;box-sizing:border-box;box-shadow:none!important;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;-webkit-mask-composite:xor!important;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)!important;
+  animation:tzRingSpin 2.2s linear infinite,tzRingHue 4s linear infinite,tzBlob 3.2s ease-in-out infinite!important}
+#tzMenu .tzRing.on::before{inset:-9px!important;padding:3px!important}
+header .tzMeBtn.isPro .tzRing::after,#tzMenu .tzRing.on::after{
+  inset:-8px!important;padding:1.5px!important;box-sizing:border-box;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;-webkit-mask-composite:xor!important;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)!important;
+  animation:tzRingSpin 3s linear infinite reverse,tzRingTwinkle 1.1s ease-in-out infinite,tzBlob2 2.7s ease-in-out infinite!important}
+#tzMenu .tzRing.on::after{inset:-13px!important;padding:2px!important}
+/* the soft glow now sits around the picture itself */
+header .tzMeBtn.isPro .tzRing{animation:tzRingDanceTop 2s ease-in-out infinite,tzRingGlowSoft 1.6s ease-in-out infinite!important}
+#tzMenu .tzRing.on{animation:tzRingDanceTop 2s ease-in-out infinite,tzRingGlowSoft 1.6s ease-in-out infinite!important}
+@keyframes tzRingGlowSoft{0%,100%{box-shadow:0 0 8px 2px rgba(242,183,5,.55)}50%{box-shadow:0 0 14px 4px rgba(124,245,255,.6),0 0 22px 6px rgba(255,122,182,.35)}}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -2075,6 +2095,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=663bd0a490';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=663bd0a490&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=e19fdada4c';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=e19fdada4c&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
