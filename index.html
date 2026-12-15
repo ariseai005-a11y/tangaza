@@ -1770,6 +1770,17 @@ header .tzMeBtn.isPro .tzRing{animation:tzRingDanceTop 2s ease-in-out infinite,t
 #tzMenu .tzRing.on{animation:tzRingDanceTop 2s ease-in-out infinite,tzRingGlowSoft 1.6s ease-in-out infinite!important}
 @keyframes tzRingGlowSoft{0%,100%{box-shadow:0 0 8px 2px rgba(242,183,5,.55)}50%{box-shadow:0 0 14px 4px rgba(124,245,255,.6),0 0 22px 6px rgba(255,122,182,.35)}}
 </style>
+<style>/* v101: no lines around the picture any more. The profile picture ITSELF is the imperfect circle:
+   its own edge wobbles and keeps changing shape (Pro users and admins). The colourful glow and the small dance stay. */
+header .tzMeBtn .tzRing::before,header .tzMeBtn .tzRing::after,#tzMenu .tzRing::before,#tzMenu .tzRing::after{content:none!important;display:none!important}
+header .tzMeBtn .tzRing,#tzMenu .tzRing{padding:0!important;box-shadow:none!important;background:none!important}
+header .tzMeBtn.isPro .tzRing,#tzMenu .tzRing.on{animation:tzRingDanceTop 2s ease-in-out infinite!important}
+header .tzMeBtn.isPro .tzRing .av,#tzMenu .tzRing.on .av{animation:tzBlob 3.2s ease-in-out infinite,tzAvGlow 1.6s ease-in-out infinite!important;overflow:hidden}
+@keyframes tzAvGlow{0%,100%{box-shadow:0 0 8px 2px rgba(242,183,5,.6)}50%{box-shadow:0 0 14px 4px rgba(124,245,255,.65),0 0 22px 6px rgba(255,122,182,.4)}}
+header .tzMeBtn.isPro:hover .tzRing .av{animation-play-state:paused!important}
+html.tzLite header .tzMeBtn .tzRing .av,html.tzLite #tzMenu .tzRing .av{animation:none!important}
+@media (prefers-reduced-motion:reduce){header .tzMeBtn .tzRing .av,#tzMenu .tzRing .av{animation:none!important}}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -2095,6 +2106,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=e19fdada4c';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=e19fdada4c&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=e281ee9815';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=e281ee9815&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
