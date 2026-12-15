@@ -1681,7 +1681,7 @@ header .tzGreet{position:static!important;margin:0 0 0 9px!important;top:auto;le
   .tzMeBtn .tzRing{grid-column:1 / -1;transform:none;margin:0;line-height:0}
   .tzMeBtn .tzRing .av{width:28px!important;height:28px!important;font-size:14px!important}
   .tzMeBtn.isPro .tzRing{padding:2px!important}
-  .tzMeBtn:hover{background:none!important}.tzMeBtn:hover .tzRing .av{box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(255,255,255,.35)!important}
+  .tzMeBtn:hover{background:none!important}
   .tzMeBtn > small:only-of-type:first-child, .tzMeBtn:not(:has(.nm)) small{grid-column:1 / -1}
   .tzMeBtn:hover{background:rgba(255,255,255,.12)!important}
   .tzMeBtn .nm{display:block;font-size:12px;font-weight:800;line-height:1.1;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
@@ -1708,6 +1708,27 @@ header .tzGreet{position:static!important;margin:0 0 0 9px!important;top:auto;le
 @keyframes tzRingDance{0%,100%{transform:scale(1) rotate(0)}20%{transform:scale(1.07) rotate(-4deg)}40%{transform:scale(.98) rotate(3deg)}60%{transform:scale(1.05) rotate(-2deg)}80%{transform:scale(1) rotate(1deg)}}
 html.tzLite .tzRing,html.tzLite .tzRing::before,html.tzLite .tzRing::after{animation:none!important}
 @media (prefers-reduced-motion:reduce){.tzRing,.tzRing::before,.tzRing::after{animation:none!important}}
+</style>
+<style>/* v98: the top-bar picture gets the same strong colourful glow as My profile (Pro and admins only), and it dances more.
+   Hover: the white ring fades in smoothly (everyone gets a soft grow; only Pro keeps the colours). */
+header .tzMeBtn .tzRing,header .tzMeBtn .tzRing .av{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,filter .35s ease}
+header .tzMeBtn.isPro .tzRing::before{animation:tzRingSpin 1.8s linear infinite,tzRingHue 4s linear infinite,tzRingGlowTop 1.4s ease-in-out infinite!important}
+header .tzMeBtn.isPro .tzRing::after{inset:-6px!important;animation:tzRingSpin 2.6s linear infinite reverse,tzRingTwinkle 1s ease-in-out infinite!important}
+header .tzMeBtn.isPro .tzRing{animation:tzRingDanceTop 2s ease-in-out infinite!important}
+#tzMenu .tzRing.on{animation:tzRingDanceTop 2s ease-in-out infinite!important}
+#tzMenu .tzRing.on::before{animation:tzRingSpin 1.8s linear infinite,tzRingHue 4s linear infinite,tzRingGlowBig 1.4s ease-in-out infinite!important}
+@keyframes tzRingGlowTop{0%,100%{box-shadow:0 0 7px 2px var(--brand2,#F2B705),0 0 14px 3px rgba(124,245,255,.35)}50%{box-shadow:0 0 14px 5px var(--brandLight,#16A877),0 0 26px 7px rgba(255,122,182,.55),0 0 3px 1px #fff}}
+@keyframes tzRingGlowBig{0%,100%{box-shadow:0 0 12px 3px var(--brand2,#F2B705),0 0 24px 6px rgba(124,245,255,.35)}50%{box-shadow:0 0 22px 8px var(--brandLight,#16A877),0 0 40px 12px rgba(255,122,182,.5),0 0 4px 1px #fff}}
+@keyframes tzRingDanceTop{0%,100%{transform:scale(1) rotate(0)}15%{transform:scale(1.12) rotate(-7deg)}30%{transform:scale(.96) rotate(5deg)}45%{transform:scale(1.09) rotate(-4deg)}60%{transform:scale(1) rotate(3deg)}75%{transform:scale(1.05) rotate(-2deg)}}
+/* hover: smooth, not a jump */
+header .tzMeBtn:hover .tzRing{transform:scale(1.08)}
+header .hdrBtns .tzMeBtn,header .hdrBtns .tzMeBtn:hover,header .hdrBtns .tzMeBtn:focus,header .hdrBtns .tzMeBtn:active{background:transparent!important;box-shadow:none!important;outline:none}
+header .hdrBtns .tzMeBtn:focus-visible .tzRing .av{box-shadow:0 0 0 2px #fff,0 0 0 5px rgba(255,255,255,.5)!important}
+header .tzMeBtn.isPro:hover .tzRing{animation-play-state:paused!important}
+header .tzMeBtn.isPro:hover .tzRing .av{box-shadow:0 0 0 2px #fff,0 0 0 5px rgba(255,255,255,.45),0 0 16px 4px rgba(255,255,255,.55)!important}
+header .tzMeBtn:not(.isPro):hover .tzRing .av{box-shadow:0 0 0 3px rgba(255,255,255,.35)!important}
+html.tzLite header .tzMeBtn .tzRing,html.tzLite #tzMenu .tzRing{animation:none!important}
+@media (prefers-reduced-motion:reduce){header .tzMeBtn .tzRing,#tzMenu .tzRing{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -2034,6 +2055,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=97acde24a5';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=97acde24a5&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=bc6af93ab9';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=bc6af93ab9&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>

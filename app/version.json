@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "4b08404cc86b",
+ "pack": "65113b55bd90",
  "packUrl": "app/pack.zip",
  "packMB": 1.57,
  "packMinCode": 6,
- "build": "tangaza-2026-12-15k",
+ "build": "tangaza-2026-12-15l",
  "apkDate": "2026-12-14",
- "notes": "Ring only for Pro and admins; livelier ring"
+ "notes": "Top-bar Pro ring glows and dances; smooth hover"
 }
