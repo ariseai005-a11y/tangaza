@@ -9574,7 +9574,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-16c';
+const TZ_BUILD = 'tangaza-2026-12-16d';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -11328,18 +11328,26 @@ setLang(LANG);
   document.addEventListener('keydown', e => { if (e.key === 'Escape'){ const m = document.getElementById('tzHelp'); if (m && !m.hidden) close(); } });
   window.tzHelpOpen = open;
 })();
-/* v103: Pro cursor pictures, drawn in the theme's colours (remade when the theme changes) */
+/* v104: Pro cursor = a small paintbrush (art) in many colours, with a clear soft shadow in the theme colour; a colourful hand over buttons and a colourful cross on the poster */
 (function(){
   const enc = svg => `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
-  const sh = c => `<filter id="s" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.3" flood-color="${c}" flood-opacity=".55"/></filter>`;
-  const arrow = (fill, shade) => enc(`<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">${sh(shade)}<path filter="url(#s)" d="M5 3 L5 21 L9.6 16.8 L12.6 23.6 L15.6 22.3 L12.7 15.6 L19 15.6 Z" fill="${fill}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>`) + ' 4 2';
-  const hand = (fill, shade) => enc(`<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">${sh(shade)}<g filter="url(#s)"><path d="M10 13V5.5a1.8 1.8 0 0 1 3.6 0V12l.1-1.6a1.8 1.8 0 0 1 3.5.3v1.6a1.8 1.8 0 0 1 3.5.2v1.3a1.8 1.8 0 0 1 3.3 1V19a6.5 6.5 0 0 1-6.5 6.5h-1.6a6.5 6.5 0 0 1-5.2-2.6L5.6 17a1.9 1.9 0 0 1 2.8-2.5L10 16Z" fill="${fill}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></g></svg>`) + ' 11 3';
-  const cross = (fill, shade) => enc(`<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">${sh(shade)}<g filter="url(#s)" stroke-linecap="round"><path d="M14 4v7M14 17v7M4 14h7M17 14h7" stroke="#fff" stroke-width="4"/><path d="M14 4v7M14 17v7M4 14h7M17 14h7" stroke="${fill}" stroke-width="2.2"/><circle cx="14" cy="14" r="2" fill="${fill}" stroke="#fff" stroke-width="1"/></g></svg>`) + ' 14 14';
+  const defs = (a, g, sh) => `<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="#B57BFF"/><stop offset=".75" stop-color="#FF7AB6"/><stop offset="1" stop-color="${g}"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D4D"/><stop offset=".35" stop-color="${g}"/><stop offset=".7" stop-color="#16A877"/><stop offset="1" stop-color="#3BA7FF"/></linearGradient>
+    <filter id="s" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="1" dy="2" stdDeviation="1.6" flood-color="${sh}" flood-opacity=".85"/></filter></defs>`;
+  const brush = (a, g, sh) => enc(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">${defs(a, g, sh)}<g filter="url(#s)">
+    <path d="M17.5 14.5 L28.5 25.5 a2.4 2.4 0 0 1 -3.4 3.4 L14.1 17.9 Z" fill="url(#h)" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M13.2 11.2 l5.6 5.6 -3 3 -5.6 -5.6 Z" fill="#D9DEE3" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M3 3 C7 3.6 11.5 6.5 13.6 10.8 L10.6 13.8 C6.4 11.6 3.6 7.2 3 3 Z" fill="url(#b)" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+    <circle cx="25" cy="7" r="1.6" fill="#FF7AB6"/><circle cx="28.5" cy="11" r="1.1" fill="#7CF5FF"/><circle cx="21" cy="4" r="1" fill="${g}"/></g></svg>`) + ' 3 3';
+  const hand = (a, g, sh) => enc(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">${defs(a, g, sh)}<g filter="url(#s)"><path d="M11 14V5.8a2 2 0 0 1 4 0V13l.1-1.8a2 2 0 0 1 3.9.3v1.8a2 2 0 0 1 3.9.2v1.5a2 2 0 0 1 3.6 1.1V21a7.2 7.2 0 0 1-7.2 7.2h-1.8a7.2 7.2 0 0 1-5.8-2.9L6.2 19a2.1 2.1 0 0 1 3.1-2.8L11 18Z" fill="url(#h)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="26" cy="5" r="1.7" fill="${g}"/><circle cx="29" cy="9" r="1.1" fill="#FF7AB6"/></g></svg>`) + ' 12 3';
+  const cross = (a, g, sh) => enc(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">${defs(a, g, sh)}<g filter="url(#s)" stroke-linecap="round"><path d="M16 4v8M16 20v8M4 16h8M20 16h8" stroke="#fff" stroke-width="4.4"/><path d="M16 4v8M16 20v8M4 16h8M20 16h8" stroke="url(#b)" stroke-width="2.6"/><circle cx="16" cy="16" r="2.4" fill="url(#h)" stroke="#fff" stroke-width="1.2"/></g></svg>`) + ' 16 16';
   function paint(){
     const cs = getComputedStyle(document.documentElement);
-    const a = (cs.getPropertyValue('--brand') || '#0B6E4F').trim(), g = (cs.getPropertyValue('--brand2') || '#F2B705').trim(), l = (cs.getPropertyValue('--brandLight') || a).trim();
+    const a = (cs.getPropertyValue('--brand') || '#0B6E4F').trim() || '#0B6E4F', g = (cs.getPropertyValue('--brand2') || '#F2B705').trim() || '#F2B705';
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const sh = dark ? '#000000' : a;   // the shadow takes the theme colour (deep black on the dark theme)
     const st = document.documentElement.style;
-    st.setProperty('--tzCurArrow', arrow(a, a)); st.setProperty('--tzCurHand', hand(g, a)); st.setProperty('--tzCurCanvas', cross(l, a));
+    st.setProperty('--tzCurArrow', brush(a, g, sh)); st.setProperty('--tzCurHand', hand(a, g, sh)); st.setProperty('--tzCurCanvas', cross(a, g, sh));
   }
   paint(); new MutationObserver(paint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme', 'class']});
 })();

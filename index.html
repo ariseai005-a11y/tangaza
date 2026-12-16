@@ -1818,6 +1818,25 @@ html.tzLite header .tzMeBtn .tzRing .av,html.tzLite #tzMenu .tzRing .av{animatio
   html.tzIsPro :is(#poster,canvas){cursor:var(--tzCurCanvas),crosshair}
 }
 </style>
+<style>/* v104: the picture's OWN edge line (it was dark) is now colourful and the colours keep moving round (Pro and admins).
+   The wobbly shape stays. Hover: the line turns white, smoothly. */
+@property --tzA{syntax:'<angle>';inherits:false;initial-value:0deg}
+header .tzMeBtn.isPro .tzRing .av,#tzMenu .tzRing.on .av{
+  border:2.5px solid transparent!important;box-sizing:border-box;box-shadow:none!important;
+  background:linear-gradient(var(--brand2,#F2B705),var(--brand2,#F2B705)) padding-box,
+    conic-gradient(from var(--tzA),#F2B705,#FF7AB6,#B57BFF,#7CF5FF,#16A877,#FFF3B0,#F2B705) border-box!important;
+  animation:tzBlob 3.2s ease-in-out infinite,tzEdgeSpin 2.4s linear infinite,tzAvColor 4.8s linear infinite!important}
+#tzMenu .tzRing.on .av{border-width:3.5px!important}
+header .tzMeBtn.isPro .tzRing img.av,#tzMenu .tzRing.on img.av{background:conic-gradient(from var(--tzA),#F2B705,#FF7AB6,#B57BFF,#7CF5FF,#16A877,#FFF3B0,#F2B705) border-box!important}
+@keyframes tzEdgeSpin{to{--tzA:360deg}}
+@keyframes tzAvColor{
+  0%,100%{filter:drop-shadow(0 0 3px rgba(242,183,5,.7))}
+  33%{filter:drop-shadow(0 0 4px rgba(124,245,255,.7))}
+  66%{filter:drop-shadow(0 0 4px rgba(255,122,182,.7))}}
+header .tzMeBtn .tzRing .av{outline:2.5px solid transparent;outline-offset:-2.5px;transition:outline-color .4s ease}
+header .tzMeBtn:hover .tzRing .av,header .tzMeBtn.isPro:hover .tzRing .av{outline-color:#fff;outline-offset:-2.5px}
+html.tzLite header .tzMeBtn .tzRing .av,html.tzLite #tzMenu .tzRing .av{animation:none!important;filter:none!important}
+</style>
 </head>
 <body>
 <!-- v59: opening on phones (about 3 seconds, green, logo only) -->
@@ -2144,6 +2163,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=3931ef7805';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=3931ef7805&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=558fc14191';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=558fc14191&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
