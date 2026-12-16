@@ -9574,7 +9574,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-16e';
+const TZ_BUILD = 'tangaza-2026-12-16f';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -11328,28 +11328,83 @@ setLang(LANG);
   document.addEventListener('keydown', e => { if (e.key === 'Escape'){ const m = document.getElementById('tzHelp'); if (m && !m.hidden) close(); } });
   window.tzHelpOpen = open;
 })();
-/* v104: Pro cursor = a small paintbrush (art) in many colours, with a clear soft shadow in the theme colour; a colourful hand over buttons and a colourful cross on the poster */
+/* v105: Pro cursor (computers) = a shiny two-sided arrowhead, one design per theme, with a soft glow that slowly moves through the theme's own colours and a thin dark edge so it shows on every colour.
+   Over buttons, links and the poster the SAME arrow fades smoothly to its second colours (no hand, no cross).
+   Tangaza draws it itself (a small picture that follows the mouse) so the colour can fade.
+   Text boxes keep the normal text cursor; the drawing tools in the editor keep their own cursor; light mode gets a still cursor. */
 (function(){
-  const enc = svg => `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
-  const defs = (a, g, sh) => `<defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="#B57BFF"/><stop offset=".75" stop-color="#FF7AB6"/><stop offset="1" stop-color="${g}"/></linearGradient>
-    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4D4D"/><stop offset=".35" stop-color="${g}"/><stop offset=".7" stop-color="#16A877"/><stop offset="1" stop-color="#3BA7FF"/></linearGradient>
-    <filter id="s" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="1" dy="2" stdDeviation="1.6" flood-color="${sh}" flood-opacity=".85"/></filter></defs>`;
-  const brush = (a, g, sh) => enc(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">${defs(a, g, sh)}<g filter="url(#s)">
-    <path d="M17.5 14.5 L28.5 25.5 a2.4 2.4 0 0 1 -3.4 3.4 L14.1 17.9 Z" fill="url(#h)" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
-    <path d="M13.2 11.2 l5.6 5.6 -3 3 -5.6 -5.6 Z" fill="#D9DEE3" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>
-    <path d="M3 3 C7 3.6 11.5 6.5 13.6 10.8 L10.6 13.8 C6.4 11.6 3.6 7.2 3 3 Z" fill="url(#b)" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
-    <circle cx="25" cy="7" r="1.6" fill="#FF7AB6"/><circle cx="28.5" cy="11" r="1.1" fill="#7CF5FF"/><circle cx="21" cy="4" r="1" fill="${g}"/></g></svg>`) + ' 3 3';
-  const hand = (a, g, sh) => enc(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">${defs(a, g, sh)}<g filter="url(#s)"><path d="M11 14V5.8a2 2 0 0 1 4 0V13l.1-1.8a2 2 0 0 1 3.9.3v1.8a2 2 0 0 1 3.9.2v1.5a2 2 0 0 1 3.6 1.1V21a7.2 7.2 0 0 1-7.2 7.2h-1.8a7.2 7.2 0 0 1-5.8-2.9L6.2 19a2.1 2.1 0 0 1 3.1-2.8L11 18Z" fill="url(#h)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="26" cy="5" r="1.7" fill="${g}"/><circle cx="29" cy="9" r="1.1" fill="#FF7AB6"/></g></svg>`) + ' 12 3';
-  const cross = (a, g, sh) => enc(`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">${defs(a, g, sh)}<g filter="url(#s)" stroke-linecap="round"><path d="M16 4v8M16 20v8M4 16h8M20 16h8" stroke="#fff" stroke-width="4.4"/><path d="M16 4v8M16 20v8M4 16h8M20 16h8" stroke="url(#b)" stroke-width="2.6"/><circle cx="16" cy="16" r="2.4" fill="url(#h)" stroke="#fff" stroke-width="1.2"/></g></svg>`) + ' 16 16';
+  if (!window.matchMedia || !matchMedia('(pointer:fine)').matches) return;
+  const root = document.documentElement;
+  // theme: [light side, dark side, accent, ornament, hover: light, dark, accent, glow]
+  const TH = {
+    green:   ['#16A877','#0B6E4F','#F2B705','zig',  '#F2B705','#0B6E4F','#16A877','#16A877','#06271D',['#16A877','#F2B705','#7CE0B8']],
+    sunset:  ['#E0571F','#B93A12','#FBBF24','sun',  '#FBBF24','#B93A12','#E0571F','#E0571F','#5A1A0C',['#E0571F','#FBBF24','#FF8A4C']],
+    kivu:    ['#4FC3E0','#0E6E8C','#FDE047','wave', '#FDE047','#0E6E8C','#4FC3E0','#4FC3E0','#08394A',['#4FC3E0','#FDE047','#1593B8']],
+    imigongo:['#3A332F','#1C1917','#C2582E','imi',  '#C2582E','#7E3519','#ffffff','#C2582E','#0C0A09',['#C2582E','#F4EDE4','#7E3519']],
+    coffee:  ['#8A5A3E','#4A2C1D','#E9B44C','bean', '#E9B44C','#4A2C1D','#8A5A3E','#8A5A3E','#24140C',['#8A5A3E','#E9B44C','#C98B5A']],
+    hills:   ['#7BAA2E','#3F6212','#F59E0B','hill', '#F59E0B','#3F6212','#7BAA2E','#7BAA2E','#1E3008',['#7BAA2E','#F59E0B','#A3D45A']],
+    dark:    ['#16A877','#0A3D2D','#2BD47D','glow', '#2BD47D','#0A3D2D','#16A877','#2BD47D','#000000',['#2BD47D','#16A877','#7CF5C0']]};
+  const still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+  const orn = (k, a, d) => ({
+    zig: `<path d="M13 13 L22 22" stroke="${d}" stroke-width="4" stroke-linecap="round"/><path d="M14.5 16 l2 -1 1 2 2 -1 1 2" fill="none" stroke="${a}" stroke-width="1.3"/><circle cx="23" cy="23" r="2" fill="${a}" stroke="#fff" stroke-width=".8"/>`,
+    sun: `<path d="M13 13 L20 20" stroke="${d}" stroke-width="3.6" stroke-linecap="round"/><g stroke="${a}" stroke-width="1.2" stroke-linecap="round"><path d="M23 18.5v-1.6M23 27.5v1.6M18.5 23h-1.6M27.5 23h1.6M19.8 19.8l-1.1-1.1M26.2 26.2l1.1 1.1M26.2 19.8l1.1-1.1M19.8 26.2l-1.1 1.1"/></g><circle cx="23" cy="23" r="3.2" fill="${a}" stroke="#fff" stroke-width=".9"/>`,
+    wave: `<path d="M13 13 L21 21" stroke="${d}" stroke-width="3.4" stroke-linecap="round"/><path d="M17 25 q2 -2 4 0 t4 0" fill="none" stroke="${a}" stroke-width="1.6" stroke-linecap="round"/>`,
+    imi: `<path d="M13 13 L21 21" stroke="${d}" stroke-width="3.6" stroke-linecap="round"/><path d="M22 19.5 L25 22.5 L22 25.5 L19 22.5 Z" fill="${a}" stroke="#fff" stroke-width=".9"/>`,
+    bean: `<path d="M13 13 L19 19" stroke="${d}" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="22.5" cy="22.5" rx="3" ry="4.3" transform="rotate(-45 22.5 22.5)" fill="${a}" stroke="#fff" stroke-width=".9"/><path d="M20.6 24.4 q2.4 -0.6 3.8 -3.8" fill="none" stroke="${d}" stroke-width="1"/>`,
+    hill: `<path d="M10 10 L26 17 L19 19 L17 26 Z" fill="${d}" stroke="#fff" stroke-width="1"/><path d="M17 19 L22 23" stroke="${a}" stroke-width="2" stroke-linecap="round"/>`,
+    glow: `<path d="M13 13 L21 21" stroke="${d}" stroke-width="3.4" stroke-linecap="round"/><circle cx="22" cy="22" r="1.8" fill="${a}"/>`}[k]);
+  const extra = (k, a) => k === 'imi' ? `<path d="M6.5 6.5 L15 10.5 M6.5 6.5 L10.5 15" stroke="#fff" stroke-width="1"/><path d="M8.5 8.5 L14 11.3 L11.3 14 Z" fill="none" stroke="${a}" stroke-width="1.1"/>`
+    : k === 'zig' ? `<path d="M7 7 l3 0 0 3 3 0 0 3" fill="none" stroke="${a}" stroke-width="1" opacity=".9"/>` : '';
+  // 40 x 40 picture; the arrow's tip is at pixel (7,7)
+  // the glow slowly moves through the theme's own colours (one round in 9 s); still when the computer asks for less motion
+  const anim = (cs, move) => move && !still ? `<animate attributeName="flood-color" values="${cs.concat(cs[0]).join(';')}" dur="9s" repeatCount="indefinite"/>` : '';
+  const svg = (L, D, A, k, G, id, E, cs, move) => `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="-4 -4 40 40"><defs><filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="1.6" flood-color="${cs[0]}" flood-opacity=".95">${anim(cs, move)}</feDropShadow><feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="${cs[0]}" flood-opacity=".6">${anim(cs, move)}</feDropShadow></filter></defs><g filter="url(#${id})"><path d="M3 3 L22 11 L13 13 L11 22 Z" fill="${E}" stroke="${E}" stroke-width="3.2" stroke-linejoin="round"/>${orn(k, A, D)}<path d="M3 3 L22 11 L13 13 Z" fill="${L}"/><path d="M3 3 L13 13 L11 22 Z" fill="${D}"/>${extra(k, A)}<path d="M3 3 L22 11 L13 13 L11 22 Z" fill="none" stroke="${k === 'glow' ? A : '#fff'}" stroke-width="${k === 'glow' ? 1.4 : 1.1}" stroke-linejoin="round"/><path d="M4.5 4.5 L12 8" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".7"/></g></svg>`;
+  const theme = () => { const t = root.getAttribute('data-theme'); return TH[t] ? t : 'green'; };
+  const HOV = 'a,button,[role=button],summary,label,select,.design,.st-tile,[data-tm],[data-help],[data-acshow],#poster,canvas';
+  const TXT = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]),textarea,[contenteditable=""],[contenteditable=true]';
+  const css = document.createElement('style'); css.textContent = `
+  #tzCur{position:fixed;left:0;top:0;width:40px;height:40px;pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .15s;will-change:transform}
+  #tzCur img{position:absolute;inset:0;width:40px;height:40px;transition:opacity .28s ease}
+  #tzCur .h{opacity:0} #tzCur.hov .h{opacity:1} #tzCur.hov .n{opacity:0}
+  html.tzCurOn.tzIsPro #tzCur.on{opacity:1}
+  html.tzCurOn.tzIsPro body, html.tzCurOn.tzIsPro body :is(${HOV}){cursor:none}
+  html.tzCurOn.tzIsPro body :is(${TXT}){cursor:text}
+  html.tzLite.tzIsPro body{cursor:var(--tzCurStill),auto}
+  html.tzLite.tzIsPro body :is(${HOV}){cursor:var(--tzCurStill),pointer}
+  html.tzLite.tzIsPro body :is(${TXT}){cursor:text}
+  @media (prefers-reduced-motion:reduce){#tzCur img{transition:none}}`;
+  document.head.appendChild(css);
+  const el = document.createElement('div'); el.id = 'tzCur'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = '<img class="n" alt=""><img class="h" alt="">';
+  const url = s => 'data:image/svg+xml;utf8,' + encodeURIComponent(s);
+  let last = '';
   function paint(){
-    const cs = getComputedStyle(document.documentElement);
-    const a = (cs.getPropertyValue('--brand') || '#0B6E4F').trim() || '#0B6E4F', g = (cs.getPropertyValue('--brand2') || '#F2B705').trim() || '#F2B705';
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const sh = dark ? '#000000' : a;   // the shadow takes the theme colour (deep black on the dark theme)
-    const st = document.documentElement.style;
-    st.setProperty('--tzCurArrow', brush(a, g, sh)); st.setProperty('--tzCurHand', hand(a, g, sh)); st.setProperty('--tzCurCanvas', cross(a, g, sh));
+    const k = theme(); if (k === last) return; last = k; const c = TH[k];
+    const n = svg(c[0], c[1], c[2], c[3], c[7], 'g1', c[8], c[9], true), h = svg(c[4], c[5], c[6], c[3], c[7], 'g2', c[8], c[9], true);
+    el.children[0].src = url(n); el.children[1].src = url(h);
+    root.style.setProperty('--tzCurStill', `url("${url(svg(c[0], c[1], c[2], c[3], c[7], 'g3', c[8], c[9], false))}") 7 7`);
   }
-  paint(); new MutationObserver(paint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme', 'class']});
+  let x = -100, y = -100, raf = 0, shown = false;
+  const draw = () => { raf = 0; el.style.transform = `translate(${x - 7}px,${y - 7}px)`; };
+  function move(e){
+    if (e.pointerType && e.pointerType !== 'mouse') { hide(); return; }
+    if (root.classList.contains('tzLite')) { root.classList.remove('tzCurOn'); return; }
+    x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(draw);
+    const t = e.target instanceof Element ? e.target : null;
+    // native cursor where it is needed: text boxes, the editor's own drawing cursors, the "busy" cursor
+    const own = !t || t.closest(TXT) || (t.closest('canvas') && t.closest('canvas').dataset.cur) || document.body.classList.contains('ai-busy');
+    root.classList.toggle('tzCurOn', !own);
+    el.classList.toggle('on', !own);
+    el.classList.toggle('hov', !!(t && t.closest(HOV)));
+    shown = true;
+  }
+  function hide(){ el.classList.remove('on'); root.classList.remove('tzCurOn'); shown = false; }
+  function start(){ document.body.appendChild(el); paint();
+    addEventListener('pointermove', move, {passive:true}); addEventListener('pointerdown', move, {passive:true});
+    addEventListener('pointerover', move, {passive:true});
+    document.addEventListener('mouseleave', hide); addEventListener('blur', hide);
+    new MutationObserver(paint).observe(root, {attributes:true, attributeFilter:['data-theme']}); }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 /* v96: a small red dot on an admin's profile picture when something waits in the admin page (new Help messages, Pro requests) */
 (function(){

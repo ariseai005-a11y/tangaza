@@ -1810,13 +1810,6 @@ header .tzMeBtn:hover{transform:scale(1.06)}
 header .tzMeBtn:hover .tzRing .av,header .tzMeBtn.isPro:hover .tzRing .av{outline-color:rgba(255,255,255,.95);outline-offset:3px;box-shadow:none!important}
 header .tzMeBtn:hover .tzRing{transform:none!important}
 html.tzLite header .tzMeBtn .tzRing .av,html.tzLite #tzMenu .tzRing .av{animation:none!important;filter:none!important}
-/* Pro cursor on computers: its colour follows the theme and changes over buttons, links and the poster; a soft shadow in the theme colour */
-@media (pointer:fine){
-  html.tzIsPro body{cursor:var(--tzCurArrow),auto}
-  html.tzIsPro :is(a,button,[role=button],summary,label,select,.design,.st-tile,[data-tm],[data-help],[data-acshow]){cursor:var(--tzCurHand),pointer}
-  html.tzIsPro :is(input:not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true]){cursor:text}
-  html.tzIsPro :is(#poster,canvas){cursor:var(--tzCurCanvas),crosshair}
-}
 </style>
 <style>/* v104: the picture's OWN edge line (it was dark) is now colourful and the colours keep moving round (Pro and admins).
    The wobbly shape stays. Hover: the line turns white, smoothly. */
@@ -2163,6 +2156,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=91d772d9d4';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=91d772d9d4&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=365582a2ea';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=365582a2ea&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
