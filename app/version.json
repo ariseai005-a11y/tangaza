@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "cc4c513667a8",
+ "pack": "0705fb8b69f2",
  "packUrl": "app/pack.zip",
  "packMB": 1.57,
  "packMinCode": 6,
- "build": "tangaza-2026-12-16d",
+ "build": "tangaza-2026-12-16e",
  "apkDate": "2026-12-14",
- "notes": "Art cursor, colourful picture edge"
+ "notes": "Correct WhatsApp Status tip for computers"
 }
