@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "836bbe97149b",
+ "pack": "106c657e859c",
  "packUrl": "app/pack.zip",
  "packMB": 1.57,
  "packMinCode": 6,
- "build": "tangaza-2026-12-16f",
+ "build": "tangaza-2026-12-16g",
  "apkDate": "2026-12-16",
- "notes": "New Pro cursor for each theme"
+ "notes": "Smoother Pro cursor"
 }

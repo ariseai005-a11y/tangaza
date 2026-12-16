@@ -9574,7 +9574,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-16f';
+const TZ_BUILD = 'tangaza-2026-12-16g';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -11328,7 +11328,7 @@ setLang(LANG);
   document.addEventListener('keydown', e => { if (e.key === 'Escape'){ const m = document.getElementById('tzHelp'); if (m && !m.hidden) close(); } });
   window.tzHelpOpen = open;
 })();
-/* v105: Pro cursor (computers) = a shiny two-sided arrowhead, one design per theme, with a soft glow that slowly moves through the theme's own colours and a thin dark edge so it shows on every colour.
+/* v105-106: Pro cursor (computers) = a shiny two-sided arrowhead, one design per theme, with a soft glow that slowly moves through the theme's own colours and a thin dark edge so it shows on every colour.
    Over buttons, links and the poster the SAME arrow fades smoothly to its second colours (no hand, no cross).
    Tangaza draws it itself (a small picture that follows the mouse) so the colour can fade.
    Text boxes keep the normal text cursor; the drawing tools in the editor keep their own cursor; light mode gets a still cursor. */
@@ -11356,53 +11356,71 @@ setLang(LANG);
   const extra = (k, a) => k === 'imi' ? `<path d="M6.5 6.5 L15 10.5 M6.5 6.5 L10.5 15" stroke="#fff" stroke-width="1"/><path d="M8.5 8.5 L14 11.3 L11.3 14 Z" fill="none" stroke="${a}" stroke-width="1.1"/>`
     : k === 'zig' ? `<path d="M7 7 l3 0 0 3 3 0 0 3" fill="none" stroke="${a}" stroke-width="1" opacity=".9"/>` : '';
   // 40 x 40 picture; the arrow's tip is at pixel (7,7)
-  // the glow slowly moves through the theme's own colours (one round in 9 s); still when the computer asks for less motion
-  const anim = (cs, move) => move && !still ? `<animate attributeName="flood-color" values="${cs.concat(cs[0]).join(';')}" dur="9s" repeatCount="indefinite"/>` : '';
-  const svg = (L, D, A, k, G, id, E, cs, move) => `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="-4 -4 40 40"><defs><filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="0" stdDeviation="1.6" flood-color="${cs[0]}" flood-opacity=".95">${anim(cs, move)}</feDropShadow><feDropShadow dx="0" dy="0" stdDeviation="2.6" flood-color="${cs[0]}" flood-opacity=".6">${anim(cs, move)}</feDropShadow></filter></defs><g filter="url(#${id})"><path d="M3 3 L22 11 L13 13 L11 22 Z" fill="${E}" stroke="${E}" stroke-width="3.2" stroke-linejoin="round"/>${orn(k, A, D)}<path d="M3 3 L22 11 L13 13 Z" fill="${L}"/><path d="M3 3 L13 13 L11 22 Z" fill="${D}"/>${extra(k, A)}<path d="M3 3 L22 11 L13 13 L11 22 Z" fill="none" stroke="${k === 'glow' ? A : '#fff'}" stroke-width="${k === 'glow' ? 1.4 : 1.1}" stroke-linejoin="round"/><path d="M4.5 4.5 L12 8" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".7"/></g></svg>`;
+  // v106 smooth: ONE glow layer (shared by every state, so it never jumps), slow eased colour changes (about 14 s a round),
+  // arrow layers on top that cross-fade: normal / over buttons / pressed (click)
+  const ease = n => Array(n).fill('.45 0 .55 1').join(';');
+  const anim = (cs, move) => { if (!move || still) return ''; const v = cs.concat(cs[0]);
+    return `<animate attributeName="flood-color" values="${v.join(';')}" keyTimes="${v.map((_, i) => (i / (v.length - 1)).toFixed(3)).join(';')}" calcMode="spline" keySplines="${ease(v.length - 1)}" dur="14s" repeatCount="indefinite"/>`; };
+  const arrow = (L, D, A, k, E) => `<path d="M3 3 L22 11 L13 13 L11 22 Z" fill="${E}" stroke="${E}" stroke-width="3.2" stroke-linejoin="round"/>${orn(k, A, D)}<path d="M3 3 L22 11 L13 13 Z" fill="${L}"/><path d="M3 3 L13 13 L11 22 Z" fill="${D}"/>${extra(k, A)}<path d="M3 3 L22 11 L13 13 L11 22 Z" fill="none" stroke="${k === 'glow' ? A : '#fff'}" stroke-width="${k === 'glow' ? 1.4 : 1.1}" stroke-linejoin="round"/><path d="M4.5 4.5 L12 8" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".7"/>`;
+  const glowF = (cs, move) => `<filter id="tg" x="-50%" y="-50%" width="200%" height="200%"><feFlood flood-color="${cs[0]}" result="c">${anim(cs, move)}</feFlood><feComposite in="c" in2="SourceAlpha" operator="in" result="s"/><feGaussianBlur in="s" stdDeviation="1.6" result="b1"/><feGaussianBlur in="s" stdDeviation="2.6" result="b2"/><feComponentTransfer in="b2" result="b3"><feFuncA type="linear" slope=".6"/></feComponentTransfer><feMerge><feMergeNode in="b3"/><feMergeNode in="b1"/><feMergeNode in="b1"/></feMerge></filter>`;
+  const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="-4 -4 40 40">${body}</svg>`;
+  const glowOnly = (c, move) => wrap(`<defs>${glowF(c[9], move)}</defs><g filter="url(#tg)">${arrow(c[0], c[1], c[2], c[3], c[8])}</g>`);
   const theme = () => { const t = root.getAttribute('data-theme'); return TH[t] ? t : 'green'; };
   const HOV = 'a,button,[role=button],summary,label,select,.design,.st-tile,[data-tm],[data-help],[data-acshow],#poster,canvas';
   const TXT = 'input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]),textarea,[contenteditable=""],[contenteditable=true]';
   const css = document.createElement('style'); css.textContent = `
-  #tzCur{position:fixed;left:0;top:0;width:40px;height:40px;pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .15s;will-change:transform}
-  #tzCur img{position:absolute;inset:0;width:40px;height:40px;transition:opacity .28s ease}
-  #tzCur .h{opacity:0} #tzCur.hov .h{opacity:1} #tzCur.hov .n{opacity:0}
+  #tzCur{position:fixed;left:0;top:0;width:40px;height:40px;pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .22s ease;will-change:transform,opacity;contain:strict}
+  #tzCur img{position:absolute;inset:0;width:40px;height:40px;transition:opacity .45s cubic-bezier(.4,0,.2,1)}
+  #tzCur .h,#tzCur .c{opacity:0} #tzCur.hov .h{opacity:1} #tzCur.hov .n{opacity:0}
+  #tzCur.down .c{opacity:1;transition-duration:.18s} #tzCur.down .n,#tzCur.down .h{opacity:0;transition-duration:.18s}
   html.tzCurOn.tzIsPro #tzCur.on{opacity:1}
   html.tzCurOn.tzIsPro body, html.tzCurOn.tzIsPro body :is(${HOV}){cursor:none}
   html.tzCurOn.tzIsPro body :is(${TXT}){cursor:text}
   html.tzLite.tzIsPro body{cursor:var(--tzCurStill),auto}
   html.tzLite.tzIsPro body :is(${HOV}){cursor:var(--tzCurStill),pointer}
   html.tzLite.tzIsPro body :is(${TXT}){cursor:text}
-  @media (prefers-reduced-motion:reduce){#tzCur img{transition:none}}`;
+  @media (prefers-reduced-motion:reduce){#tzCur,#tzCur img{transition-duration:.01s!important}}`;
   document.head.appendChild(css);
   const el = document.createElement('div'); el.id = 'tzCur'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = '<img class="n" alt=""><img class="h" alt="">';
+  el.innerHTML = '<img class="g" alt=""><img class="n" alt=""><img class="h" alt=""><img class="c" alt="">';
   const url = s => 'data:image/svg+xml;utf8,' + encodeURIComponent(s);
   let last = '';
   function paint(){
-    const k = theme(); if (k === last) return; last = k; const c = TH[k];
-    const n = svg(c[0], c[1], c[2], c[3], c[7], 'g1', c[8], c[9], true), h = svg(c[4], c[5], c[6], c[3], c[7], 'g2', c[8], c[9], true);
-    el.children[0].src = url(n); el.children[1].src = url(h);
-    root.style.setProperty('--tzCurStill', `url("${url(svg(c[0], c[1], c[2], c[3], c[7], 'g3', c[8], c[9], false))}") 7 7`);
+    const k = theme(); if (k === last) return; last = k; const c = TH[k], im = el.children;
+    im[0].src = url(glowOnly(c, true));
+    im[1].src = url(wrap(arrow(c[0], c[1], c[2], c[3], c[8])));
+    im[2].src = url(wrap(arrow(c[4], c[5], c[6], c[3], c[8])));
+    // pressed (click): the third glow colour on the light side, white ornament
+    im[3].src = url(wrap(arrow(c[9][2], c[1], '#ffffff', c[3], c[8])));
+    root.style.setProperty('--tzCurStill', `url("${url(wrap(`<defs>${glowF(c[9], false)}</defs><g filter="url(#tg)">${arrow(c[0], c[1], c[2], c[3], c[8])}</g>` + arrow(c[0], c[1], c[2], c[3], c[8])))}") 7 7`);
   }
-  let x = -100, y = -100, raf = 0, shown = false;
-  const draw = () => { raf = 0; el.style.transform = `translate(${x - 7}px,${y - 7}px)`; };
+  // moving: the arrow is placed in the same moment as the mouse event (no waiting for the next frame);
+  // the page is only checked when the mouse goes onto a new thing, not on every tiny move
+  let x = -100, y = -100, own = true, on = false;
+  const place = () => { el.style.transform = `translate3d(${x - 7}px,${y - 7}px,0)`; };
+  function look(t){
+    const cv = t && t.closest('canvas');
+    own = !t || !!t.closest(TXT) || !!(cv && cv.dataset.cur) || document.body.classList.contains('ai-busy');
+    el.classList.toggle('hov', !!(t && t.closest(HOV)));
+  }
+  function show(){ const want = !own && !root.classList.contains('tzLite');
+    if (want === on) return; on = want; root.classList.toggle('tzCurOn', on); el.classList.toggle('on', on); }
   function move(e){
     if (e.pointerType && e.pointerType !== 'mouse') { hide(); return; }
-    if (root.classList.contains('tzLite')) { root.classList.remove('tzCurOn'); return; }
-    x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(draw);
-    const t = e.target instanceof Element ? e.target : null;
-    // native cursor where it is needed: text boxes, the editor's own drawing cursors, the "busy" cursor
-    const own = !t || t.closest(TXT) || (t.closest('canvas') && t.closest('canvas').dataset.cur) || document.body.classList.contains('ai-busy');
-    root.classList.toggle('tzCurOn', !own);
-    el.classList.toggle('on', !own);
-    el.classList.toggle('hov', !!(t && t.closest(HOV)));
-    shown = true;
+    x = e.clientX; y = e.clientY; place(); show();
   }
-  function hide(){ el.classList.remove('on'); root.classList.remove('tzCurOn'); shown = false; }
+  function over(e){ if (e.pointerType && e.pointerType !== 'mouse') return; look(e.target instanceof Element ? e.target : null); x = e.clientX; y = e.clientY; place(); show(); }
+  function hide(){ on = false; el.classList.remove('on', 'down'); root.classList.remove('tzCurOn'); }
   function start(){ document.body.appendChild(el); paint();
-    addEventListener('pointermove', move, {passive:true}); addEventListener('pointerdown', move, {passive:true});
-    addEventListener('pointerover', move, {passive:true});
+    const raw = 'onpointerrawupdate' in window;
+    addEventListener(raw ? 'pointerrawupdate' : 'pointermove', move, {passive:true});
+    addEventListener('pointerover', over, {passive:true});
+    addEventListener('pointerdown', e => { over(e); if (e.pointerType === 'mouse') el.classList.add('down'); }, {passive:true});
+    addEventListener('pointerup', () => el.classList.remove('down'), {passive:true});
+    addEventListener('pointercancel', () => el.classList.remove('down'), {passive:true});
     document.addEventListener('mouseleave', hide); addEventListener('blur', hide);
+    // the editor turns its drawing cursor on/off without the mouse moving: check again then
+    new MutationObserver(() => { const t = document.elementFromPoint(x, y); look(t); show(); }).observe(document.body, {attributes:true, attributeFilter:['class']});
     new MutationObserver(paint).observe(root, {attributes:true, attributeFilter:['data-theme']}); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
