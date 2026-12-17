@@ -4636,7 +4636,12 @@ function renderDrawer(){
          <button class="st-tile" data-addtext="price"><img src="${tileCanvas({type:'badge', ...BADGES.pct, shape:'tag', fill:'#111', color:'#fff', text:'15,000 Frw', text2:'', fam:'head', w:380, h:150})}" alt="" style="aspect-ratio:auto">Price tag</button>
        </div>`;
   } else if (k === 'elements'){
-    h = head('Elements', 'Stickers, icons, arrows, frames and emojis. Tap to add.') +
+    h = head('Elements', 'QR codes, stickers, icons, arrows, frames and emojis. Tap to add.') +
+      /* v108: the QR code comes first, as a clear card (sellers could not find it at the bottom). Same in the Photo Studio. */
+      (() => { const has = edit.scene && edit.scene.els.some(x => x.type === 'qr' && !x.hidden);
+        return `<h4>QR code</h4><div class="qrTop"><svg class="qrTopI" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h3v3h-3zm3 3h2v2h-2zm2-3h3v3h-3zm-5 5h3v3h-3zm5 0h3v3h-3zm-2-2h2v2h-2z"/></svg><div class="qrTopT">
+          ${has ? `<button class="st-add" data-qrchg="1">✏️ Change QR</button>` : `<button class="st-add" data-qrmk="new">▦ Add a QR code (WhatsApp, MoMo, website, Wi-Fi…)</button>`}
+          <small>People scan it with the phone camera to open your WhatsApp, MoMo, website, map or Wi-Fi.</small></div></div>`; })() +
       (() => { const se = tzSeason(), tile = b => `<button class="st-tile" data-badge="${b}"><img src="${tileCanvas({type:'badge', fam:'head', ...tzBadge(b)})}" alt=""></button>`;
         const hol = Object.keys(BADGES).filter(b => BADGES[b].xs && (!se || BADGES[b].xs === se)), rest = Object.keys(BADGES).filter(b => !BADGES[b].xs);
         const hh = `<h4>${se === 'newyear' ? '🎆 New Year' : se === 'xmas' ? '🎄 Christmas' : '🎄 Holidays'}</h4><div class="st-grid3">${hol.map(tile).join('')}</div>`;
@@ -4658,7 +4663,6 @@ function renderDrawer(){
          ['frame','<rect x="8" y="8" width="44" height="44" fill="none" stroke="#0B6E4F" stroke-width="4"/>'],['frameRound','<rect x="8" y="14" width="44" height="32" rx="8" fill="none" stroke="#111" stroke-width="3"/>'],
          ['ring','<circle cx="30" cy="30" r="20" fill="none" stroke="#0B6E4F" stroke-width="4"/>'],['frameDash','<rect x="8" y="14" width="44" height="32" rx="6" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="6 4"/>']
        ].map(([k2, svg]) => `<button class="st-tile" data-addshape="${k2}"><svg viewBox="0 0 60 60" style="width:100%;height:40px">${svg}</svg></button>`).join('')}</div>
-       <h4>QR code</h4><button class="st-add" data-qrmk="new">▦ Add a QR code (WhatsApp, MoMo, website, Wi-Fi…)</button>
        <h4>Emojis</h4><div class="st-emojis">${(tzSeason() === 'xmas' ? ['🎄','🎅','🤶','⛄','❄️','🔔','🎁','🌟','🕯️'] : tzSeason() === 'newyear' ? ['🎆','🎇','🥂','🎊','🎉','🕛','✨','🍾','🌟'] : []).concat(EMOJIS).map(e => `<button data-emoji="${e}">${e}</button>`).join('')}</div>`;
   } else if (k === 'photos'){
     const order = [state.tpl, ...Object.keys(TEMPLATES).filter(x => x !== state.tpl && x !== 'blank')];
@@ -4880,8 +4884,8 @@ function toolClick(tool){
   else if (tool === 'drawdone'){ edit.tool = null; }
   else if (tool === 'bgremove'){ snapshot(); sc.bg = {color:null, img:null, none:true}; }
   else if (tool === 'bgmove'){ edit.tool = edit.tool === 'bgmove' ? null : 'bgmove'; edit.sel = null; setTimeout(drawCursor, 0); }
-  else if (tool === 'undo') undo();
-  else if (tool === 'redo') redo();
+  else if (tool === 'undo'){ undo(); afterUndo(); return; }   // v110: fast, like Ctrl + Z
+  else if (tool === 'redo'){ redo(); afterUndo(); return; }
   renderDrawer(); renderPanel(); render();
 }
 function actClick(act){
@@ -8296,12 +8300,18 @@ document.addEventListener('change', e => {
   });
 });
 
+/* v110: only real typing boxes block the shortcuts (a slider, tick box or colour picker that still has the focus does not),
+   and undo / redo no longer rebuild the whole side panel (that made Ctrl + Z wait, most of all with Designs open) */
+function isTypingBox(a){ if (!a || a === document.body) return false; if (a.isContentEditable || a.tagName === 'TEXTAREA') return true;
+  if (a.tagName === 'INPUT') return !/^(range|checkbox|radio|color|button|submit|reset|file|image)$/i.test(a.type || 'text');
+  return false; }
+function afterUndo(){ if (edit.drawer === 'layers') renderDrawer(); renderPanel(); render(); }   // only the Layers list shows the poster's items
 document.addEventListener('keydown', e => {
   if (!edit.on || !studioOpen()) return;
-  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement && document.activeElement.tagName);
+  const typing = isTypingBox(document.activeElement);
   const mod = e.ctrlKey || e.metaKey;
-  if (mod && e.key.toLowerCase() === 'z' && !e.shiftKey){ if (typing) return; e.preventDefault(); undo(); renderDrawer(); renderPanel(); render(); return; }
-  if (mod && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))){ if (typing) return; e.preventDefault(); redo(); renderDrawer(); renderPanel(); render(); return; }
+  if (mod && e.key.toLowerCase() === 'z' && !e.shiftKey){ if (typing) return; e.preventDefault(); undo(); afterUndo(); return; }
+  if (mod && (e.key.toLowerCase() === 'y' || (e.key.toLowerCase() === 'z' && e.shiftKey))){ if (typing) return; e.preventDefault(); redo(); afterUndo(); return; }
   if (mod && e.key.toLowerCase() === 'v' && !typing && edit.clip){ e.preventDefault(); const c = cloneEl(edit.clip); if (edit.clip.img) c.img = edit.clip.img;
     moveEl(c, cloneEl(c), 40*edit.scene.s, 40*edit.scene.s); edit.clip = cloneEl(c); if (c.img) edit.clip.img = c.img; addEl(c); renderPanel(); render(); return; }
   if (typing || !edit.sel) return;
@@ -8313,6 +8323,8 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Delete' || e.key === 'Backspace'){ e.preventDefault(); actClick('delete'); return; }
   if (e.key === 'Escape'){ edit.sel = null; renderPanel(); render(); return; }
   const step = (e.shiftKey ? 25 : 5)*edit.scene.s, mv = {ArrowLeft:[-step,0], ArrowRight:[step,0], ArrowUp:[0,-step], ArrowDown:[0,step]}[e.key];
+  const fa = document.activeElement;   // a focused slider or list keeps its own arrow keys
+  if (mv && fa && (fa.tagName === 'SELECT' || (fa.tagName === 'INPUT' && fa.type === 'range'))) return;
   if (mv){ e.preventDefault(); snapshot(); moveEl(edit.sel, cloneEl(edit.sel), mv[0], mv[1]); render(); }
 });
 
@@ -9244,7 +9256,7 @@ function layerAll(act){   // forward / backward for one item or a whole group
   rest.splice(i, 0, ...G); edit.scene.els = rest; renderPanel(); render();
 }
 /* v94: drag a box to choose many items at once (like a computer desktop).
-   Mouse: press on an empty part of the poster and drag. Finger: switch on ☑ Select many, then drag.
+   Mouse: press on an empty part of the poster, or on the green space around it (v109), and drag. Finger: switch on ☑ Select many, then drag.
    Then drag any chosen item and they all move; Delete removes them; Ctrl + A chooses everything. */
 let BAND = null; edit.band = null;
 const bandRect = () => BAND ? {x:Math.min(BAND.p.x, BAND.q.x), y:Math.min(BAND.p.y, BAND.q.y), w:Math.abs(BAND.q.x - BAND.p.x), h:Math.abs(BAND.q.y - BAND.p.y)} : null;
@@ -9278,8 +9290,29 @@ const bandUp = e => { if (!BAND) return; e.stopImmediatePropagation(); const r =
     return ix*iy >= 0.5*b[2]*b[3]; });   // at least half of the item inside the box
   chooseMany(inside, add); };
 cv.addEventListener('pointerup', bandUp, true); cv.addEventListener('pointercancel', bandUp, true);
+/* v109: the select box can also start on the green space around the poster (mouse), not only on the poster.
+   A box drawn on top of the page shows it, also over the green part; items at least half inside are chosen. */
+(() => {
+  const area = $('stCanvas'); if (!area) return;
+  const ov = document.createElement('div'); ov.id = 'tzBand'; ov.hidden = true; document.body.appendChild(ov);
+  const st = document.createElement('style'); st.textContent = '#tzBand{position:fixed;z-index:2147483000;pointer-events:none;border:1.5px dashed var(--brand2,#F2B705);background:color-mix(in srgb,var(--brand2,#F2B705) 14%,transparent);border-radius:2px}';
+  document.head.appendChild(st);
+  let start = null;
+  const show = e => { const x = Math.min(start.x, e.clientX), y = Math.min(start.y, e.clientY);
+    Object.assign(ov.style, {left:x + 'px', top:y + 'px', width:Math.abs(e.clientX - start.x) + 'px', height:Math.abs(e.clientY - start.y) + 'px'}); ov.hidden = false; };
+  area.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || (e.button || 0) > 0 || !edit.on || !studioOpen() || edit.tool || GDRAG || edit.drawing || BAND) return;
+    if (e.target === cv || e.target.closest('button,input,textarea,select,a,label,[contenteditable],.st-zoom,.st-toolbar')) return;
+    if (e.offsetX > area.clientWidth || e.offsetY > area.clientHeight) return;   // the scroll bars
+    e.preventDefault();
+    start = {x:e.clientX, y:e.clientY}; BAND = {p:toPt(e), q:toPt(e), add:e.shiftKey || edit.multiOn, id:e.pointerId};
+  });
+  addEventListener('pointermove', e => { if (!start || !BAND) return; BAND.q = toPt(e); show(e); edit.band = null; render(); });
+  const up = e => { if (!start) return; start = null; ov.hidden = true; if (BAND) bandUp(e); };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('blur', () => { start = null; ov.hidden = true; BAND = null; });
+})();
 document.addEventListener('keydown', e => {
-  if (!edit.on || !studioOpen() || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName) || (document.activeElement && document.activeElement.isContentEditable)) return;
+  if (!edit.on || !studioOpen() || isTypingBox(document.activeElement)) return;
   if ((e.ctrlKey || e.metaKey) && (e.key === 'a' || e.key === 'A')){ e.preventDefault(); e.stopImmediatePropagation(); chooseMany(edit.scene.els.filter(pickable), false); return; }
   if (edit.multi.length < 2) return;
   if (e.key === 'Delete' || e.key === 'Backspace'){ e.preventDefault(); e.stopImmediatePropagation(); snapshot(); const M = edit.multi; edit.scene.els = edit.scene.els.filter(x => !M.includes(x)); edit.multi = []; edit.sel = null; edit.multiOn = false; renderPanel(); render(); flash(trText('Deleted')); return; }
@@ -9546,7 +9579,8 @@ document.addEventListener('click', e => {
     else if (ds.qak === 'skip'){ if (edit.on) qrRemoveEmpty(false); else { state.qr = ''; state.qrOff = '1'; saveDetails(); qrUI(); renderDesigns(); render(); }
       setTimeout(() => { QR_PASS = true; try { $(box._btn).click(); } finally { QR_PASS = false; } }, 80); }
     return; }
-  if (ds.qrmk === 'new' && edit.on){ const sc = edit.scene, z = 260*sc.s; addEl({type:'qr', data:'', x:sc.W - z - 60*sc.s, y:sc.H*0.55, w:z, h:z}); renderPanel(); render(); qrMakerOpen('el', edit.sel); return; }
+  if (ds.qrchg && edit.on){ const q = edit.scene.els.find(x => x.type === 'qr' && !x.hidden); if (q){ edit.sel = q; renderPanel(); render(); qrMakerOpen('el', q); } return; }
+  if (ds.qrmk === 'new' && edit.on){ const sc = edit.scene, z = 260*sc.s; addEl({type:'qr', data:'', x:sc.W - z - 60*sc.s, y:sc.H*0.55, w:z, h:z}); renderPanel(); render(); if (edit.drawer === 'elements') renderDrawer(); qrMakerOpen('el', edit.sel); return; }
   if (ds.qrmk){ qrMakerOpen(ds.qrmk === 'form' ? 'form' : ds.qrmk === 'new' ? 'new' : 'el', ds.qrmk === 'el' ? edit.sel : null); return; }
   if (ds.qrdel){ state.qr = ''; state.qrOff = '1'; saveDetails(); qrUI(); renderDesigns(); render(); return; }
   if (!$('qrMaker') || $('qrMaker').hidden) return; const c = QRM.cfg;
@@ -9574,7 +9608,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-17a';
+const TZ_BUILD = 'tangaza-2026-12-17b';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -9732,7 +9766,8 @@ loadDetails(); fillDetails(); renderChips(); renderForm(); renderDesigns(); rend
   try { const v = localStorage.getItem('tangaza.simple'); if (v === '0') simple = false; if (v === '1') simple = true; } catch(e){}
   const sizes = new Set(S.simpleSizes && S.simpleSizes.length ? S.simpleSizes : ['status','square','portrait','a4']);
   const firstN = S.simpleDesigns == null ? 8 : +S.simpleDesigns;
-  const ADV_RAIL = ['elements','magic','looks','aimake','draw','layers'];
+  // v108: Elements (with the QR code at its top) is a main tool, also in simple mode and in the Photo Studio
+  const ADV_RAIL = ['magic','looks','aimake','draw','layers'];
   document.querySelectorAll('#fmtChips [data-fmt]').forEach(b => { if (!sizes.has(b.dataset.fmt)) b.classList.add('adv'); });
   ['a5Btn','a3Btn'].forEach(id => { const b = $(id); if (b) b.classList.add('adv'); });
   const fc = $('fmtChips'); if (fc) fc.insertAdjacentHTML('beforeend', '<button type="button" class="chip simpleMore" data-allsizes="1">➕ More sizes</button>');
