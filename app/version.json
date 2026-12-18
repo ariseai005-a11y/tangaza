@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "b1582a0dd2be",
+ "pack": "72c2f0fecc6f",
  "packUrl": "app/pack.zip",
  "packMB": 1.59,
  "packMinCode": 6,
- "build": "tangaza-2026-12-18c",
+ "build": "tangaza-2026-12-18d",
  "apkDate": "2026-12-16",
- "notes": "Studio header: File word, glass buttons, Pro profile picture"
+ "notes": "Canva-style select box"
 }
