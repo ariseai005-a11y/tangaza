@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "72c2f0fecc6f",
+ "pack": "a1654a22c955",
  "packUrl": "app/pack.zip",
  "packMB": 1.59,
  "packMinCode": 6,
- "build": "tangaza-2026-12-18d",
+ "build": "tangaza-2026-12-18e",
  "apkDate": "2026-12-16",
- "notes": "Canva-style select box"
+ "notes": "Phone Studio header like the computer"
 }
