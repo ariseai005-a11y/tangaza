@@ -685,6 +685,10 @@ body:has(#studio:not([hidden])) #tzProg{display:none}
 [data-theme=dark] .chip,[data-theme=dark] .design,[data-theme=dark] .tzBiz .tzMiniP,[data-theme=dark] details,[data-theme=dark] .artPick button,[data-theme=dark] #saleBtns button,[data-theme=dark] .moreDesigns{background:#18241F;color:var(--ink);border-color:#2A3D34}
 [data-theme=dark] .hint,[data-theme=dark] label,[data-theme=dark] .tzD,[data-theme=dark] small{color:var(--muted)}
 [data-theme=dark] h2,[data-theme=dark] .tzS,[data-theme=dark] b{color:var(--ink)}
+/* v113: in the night theme, words on white cards stay dark, and the Studio panel titles are light */
+[data-theme=dark] .ps-card b,[data-theme=dark] .ps-card,[data-theme=dark] .mp-card b,[data-theme=dark] .mp-card h2,[data-theme=dark] .mp-card h3,[data-theme=dark] #stMe b{color:#18191B}
+[data-theme=dark] .ps-card small{color:#57534E}[data-theme=dark] .mp-card .mp-pic b{color:#fff}[data-theme=dark] .mp-look .bst{color:#111}
+[data-theme=dark] #stDrawer .st-dh h3{color:var(--ink)}[data-theme=dark] #stDrawer .st-sub{color:var(--muted)}
 [data-theme=dark] .tzHowTo-t{color:var(--brandLight)}
 [data-theme=dark] .learnBar{background:#16211C;border-color:#2A3D34;color:var(--ink)}
 [data-theme=dark] .learnBar .lb-all{background:#22332B;color:var(--ink)}
@@ -2159,6 +2163,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=b0549e9f60';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=b0549e9f60&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=7f2354816d';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=7f2354816d&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>

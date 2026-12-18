@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "dba5e8d6818a",
+ "pack": "f86739bcbd02",
  "packUrl": "app/pack.zip",
  "packMB": 1.59,
  "packMinCode": 6,
- "build": "tangaza-2026-12-18a",
+ "build": "tangaza-2026-12-18b",
  "apkDate": "2026-12-16",
- "notes": "Many posts and Magic Post"
+ "notes": "Tidier Studio header"
 }
