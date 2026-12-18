@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "237fa5072096",
+ "pack": "dba5e8d6818a",
  "packUrl": "app/pack.zip",
- "packMB": 1.57,
+ "packMB": 1.59,
  "packMinCode": 6,
- "build": "tangaza-2026-12-17b",
+ "build": "tangaza-2026-12-18a",
  "apkDate": "2026-12-16",
- "notes": "QR code first in Elements, select box from the green space, faster shortcuts"
+ "notes": "Many posts and Magic Post"
 }
