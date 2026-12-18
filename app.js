@@ -9613,7 +9613,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-18b';
+const TZ_BUILD = 'tangaza-2026-12-18c';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -10849,16 +10849,41 @@ document.addEventListener('change', e => { if (e.target.classList && e.target.cl
     #studio .st-top>.aiTopBtn{order:8;margin-left:auto}#studio .st-top>#stDownload{order:9}#studio .st-top>#stNext{order:10}#studio .st-top>#stShare{order:11}#studio .st-top>.acctChip{order:12}
     #studio .st-top>.acctChip::before{content:"";order:3}
     /* v113b: File and Download are icon buttons (name shown when the mouse rests on them); the account is only the round profile picture */
-    #studio .st-top>#stFile,#studio .st-top>#stDownload{width:42px;height:42px;padding:0!important;justify-content:center;border-radius:12px;background:#E8F5EE!important;color:var(--brand,#0B6E4F)!important;border:0}
-    #studio .st-top>#stFile>span,#studio .st-top>#stDownload>span{display:none!important}
-    #studio .st-top>#stFile svg,#studio .st-top>#stDownload svg{width:22px;height:22px}
-    #studio .st-top>#stFile:hover,#studio .st-top>#stDownload:hover{background:#D3EEDF!important}
+    /* v113d: File and Download look like glass on the green header (Mardochee: the flat mint was boring) */
+    #studio .st-top>#stFile,#studio .st-top>#stDownload{position:relative;overflow:hidden;height:42px;justify-content:center;border-radius:12px;color:#fff!important;
+      background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.07))!important;border:1px solid rgba(255,255,255,.38)!important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px -6px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+      transition:transform .2s ease,background .2s ease,border-color .2s ease}
+    #studio .st-top>#stFile::after,#studio .st-top>#stDownload::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
+      background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:left .6s ease}
+    #studio .st-top>#stFile:hover::after,#studio .st-top>#stDownload:hover::after{left:130%}
+    #studio .st-top>#stDownload{width:42px;padding:0!important}
+    #studio .st-top>#stFile{padding:0 16px!important;font-weight:800}
+    /* v113c: File shows its word (Mardochee, 18 Dec); Download stays an icon */
+    #studio .st-top>#stFile>svg,#studio .st-top>#stDownload>span{display:none!important}
+    #studio .st-top>#stDownload svg{width:22px;height:22px}
+    #studio .st-top>#stFile:hover,#studio .st-top>#stDownload:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.7)!important;
+      background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.12))!important}
     #studio .st-top>.acctChip{width:42px;height:42px;padding:0!important;border-radius:50%!important;justify-content:center;gap:0;font-size:20px;background:rgba(255,255,255,.16)!important;color:#fff!important}
     #studio .st-top>.acctChip>span,#studio .st-top>.acctChip .tzMeCaret{display:none!important}
     #studio .st-top>.acctChip img,#studio .st-top>.acctChip .av{width:36px!important;height:36px!important}
     #studio .st-top>.acctChip:hover{box-shadow:0 0 0 2px rgba(255,255,255,.6)}
     #studio .st-top>.acctChip:not(.in){background:#fff!important;font-size:19px}
+    /* the profile picture alone, no circle behind it; Pro users and admins get the same Pro picture as on the main page:
+       its own edge wobbles, a colourful edge line keeps moving, a small dance; on hover a white edge fades in */
+    #studio .st-top>.acctChip.in{background:none!important;box-shadow:none!important;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+    #studio .st-top>.acctChip.in::after{content:none!important}
+    #studio .st-top>.acctChip.in .av{outline:2px solid transparent;outline-offset:1px;transition:outline-color .35s ease,outline-offset .35s ease}
+    #studio .st-top>.acctChip.in:hover{transform:scale(1.06);box-shadow:none!important}
+    #studio .st-top>.acctChip.in:hover .av{outline-color:rgba(255,255,255,.95);outline-offset:3px}
+    html.tzIsPro #studio .st-top>.acctChip.in{animation:tzRingDanceTop 2s ease-in-out infinite}
+    html.tzIsPro #studio .st-top>.acctChip.in .av{border:2.5px solid transparent!important;box-sizing:border-box;box-shadow:none!important;overflow:hidden;
+      background:linear-gradient(var(--brand2,#F2B705),var(--brand2,#F2B705)) padding-box,conic-gradient(from var(--tzA),#F2B705,#FF7AB6,#B57BFF,#7CF5FF,#16A877,#FFF3B0,#F2B705) border-box!important;
+      animation:tzBlob 3.2s ease-in-out infinite,tzEdgeSpin 2.4s linear infinite,tzAvColor 4.8s linear infinite!important}
+    html.tzIsPro #studio .st-top>.acctChip.in img.av{background:conic-gradient(from var(--tzA),#F2B705,#FF7AB6,#B57BFF,#7CF5FF,#16A877,#FFF3B0,#F2B705) border-box!important}
+    html.tzLite #studio .st-top>.acctChip.in,html.tzLite #studio .st-top>.acctChip.in .av{animation:none!important;filter:none!important}
   }
+  @media (prefers-reduced-motion:reduce){#studio .st-top>.acctChip.in,#studio .st-top>.acctChip.in .av,#studio .st-top>#stFile::after,#studio .st-top>#stDownload::after{animation:none!important;transition:none!important}}
   @media(max-width:760px){#studio .st-top>#stFile>svg{display:none!important}}
   .stSaved{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;color:#D1FAE5;padding:0 4px;white-space:nowrap}
   .stSaved .projState.bad{color:#FDE68A}
