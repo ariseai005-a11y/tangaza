@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "a1654a22c955",
+ "pack": "e308042c2ed7",
  "packUrl": "app/pack.zip",
- "packMB": 1.59,
+ "packMB": 1.61,
  "packMinCode": 6,
- "build": "tangaza-2026-12-18e",
+ "build": "tangaza-2026-12-20a",
  "apkDate": "2026-12-16",
- "notes": "Phone Studio header like the computer"
+ "notes": "144 new Photo Studio templates: 12 Real-photo and 12 AI-art designs in every group, each with its own photos"
 }
