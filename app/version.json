@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "e308042c2ed7",
+ "pack": "c747c397256b",
  "packUrl": "app/pack.zip",
- "packMB": 1.61,
+ "packMB": 1.63,
  "packMinCode": 6,
- "build": "tangaza-2026-12-20a",
+ "build": "tangaza-2026-12-20b",
  "apkDate": "2026-12-16",
- "notes": "144 new Photo Studio templates: 12 Real-photo and 12 AI-art designs in every group, each with its own photos"
+ "notes": "Photo Studio header clear in every theme; Many posts: QR box + question, shop details box; free-login line; translated names; night theme fixes; scroll fade in and out every time"
 }

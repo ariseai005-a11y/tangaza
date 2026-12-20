@@ -460,6 +460,7 @@ header{position:relative}.hdrBtns{position:absolute;right:14px;top:50%;transform
 
 #qrMaker,#qrAsk{position:fixed;inset:0;z-index:420;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
 #qrMaker[hidden],#qrAsk[hidden]{display:none}
+#qrMaker{z-index:9600}   /* v117: also above the Many posts window */
 .qm-card{background:#fff;border-radius:18px;max-width:720px;width:100%;padding:18px;font-family:TzUI,system-ui,sans-serif;box-sizing:border-box;color:#18191B;margin:auto 0}
 .qm-card h3{margin:0 0 6px;font-size:20px}
 .qm-kinds{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin:6px 0 10px}
@@ -648,6 +649,7 @@ h2.tzDone span::after{content:"✓";font-size:14px;font-weight:900;color:#17211C
 .tzR{opacity:0}
 .tzR.tzIn{animation:tzRise .45s cubic-bezier(.2,.8,.2,1) var(--tzd,0ms) both}
 .tzR.tzIn.tzFromTop{animation-name:tzDrop}
+.tzR.tzIn.tzOut{animation:tzFadeOut .35s ease both!important}@keyframes tzFadeOut{from{opacity:1}to{opacity:0}}   /* v117: fade out when leaving the screen */
 @keyframes tzDrop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
 .tzHi{margin-left:2px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:var(--onBrandSoft);font:600 13px TzUI,system-ui,sans-serif;white-space:nowrap}
 @media(max-width:600px){.tzHi{display:none}}
@@ -687,7 +689,7 @@ body:has(#studio:not([hidden])) #tzProg{display:none}
 [data-theme=dark] h2,[data-theme=dark] .tzS,[data-theme=dark] b{color:var(--ink)}
 /* v113: in the night theme, words on white cards stay dark, and the Studio panel titles are light */
 [data-theme=dark] .ps-card b,[data-theme=dark] .ps-card,[data-theme=dark] .mp-card b,[data-theme=dark] .mp-card h2,[data-theme=dark] .mp-card h3,[data-theme=dark] #stMe b{color:#18191B}
-[data-theme=dark] .ps-card small{color:#57534E}[data-theme=dark] .mp-card .mp-pic b{color:#fff}[data-theme=dark] .mp-look .bst{color:#111}
+[data-theme=dark] .ps-card small{color:#57534E}[data-theme=dark] .cloud b{color:#17211C}[data-theme=dark] .cloud span{color:#3F4B45}[data-theme=dark] .mp-card .mp-pic b{color:#fff}[data-theme=dark] .mp-look .bst{color:#111}
 [data-theme=dark] #stDrawer .st-dh h3{color:var(--ink)}[data-theme=dark] #stDrawer .st-sub{color:var(--muted)}
 [data-theme=dark] .tzHowTo-t{color:var(--brandLight)}
 [data-theme=dark] .learnBar{background:#16211C;border-color:#2A3D34;color:var(--ink)}
@@ -814,6 +816,7 @@ body{background:transparent!important}html{background:var(--bg)}
 .tzHero > .tzSl.ready ~ .tzHeroBg{opacity:0!important}.tzHero > .tzSl{z-index:-1}
 .psBar{position:relative;isolation:isolate;overflow:hidden}.psBar > .tzSl{z-index:-1}.psBar > .tzSl::after,.psg-h > .tzSl::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(11,10,31,.92),rgba(59,13,79,.72) 55%,rgba(122,29,58,.55))}
 .psg-h{position:relative;isolation:isolate;overflow:hidden}.psg-h > .tzSl{z-index:-1}.psg-h{color:#fff}.psg-h span{color:rgba(255,255,255,.85)!important}
+#psGallery .psg-h{background:linear-gradient(110deg,#0B0A1F,#3B0D4F 55%,#7A1D3A);border-radius:16px;padding:14px 14px 14px 16px}#psGallery .psg-h b{color:#fff!important}   /* v117: words stay clear in every theme, even before the pictures load */
 .tzVidBtn em{font-style:normal;font-size:10px;font-weight:900;background:linear-gradient(135deg,#F2B705,#E8890C);color:#17211C;border-radius:999px;padding:2px 6px;margin-left:4px;vertical-align:middle}
 .tzCutBtn{background:linear-gradient(135deg,#0EA5E9,#2563EB)}.tzCutBtn.on{background:linear-gradient(135deg,#475569,#1E293B)}
 .tzPlan{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#F3F6F4;border:1px solid #DCE5E0;display:grid;gap:6px}
@@ -2163,6 +2166,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=ef8f8f6b0a';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=ef8f8f6b0a&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=ab76b9a8e1';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=ab76b9a8e1&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
