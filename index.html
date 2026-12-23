@@ -1839,6 +1839,17 @@ header .tzMeBtn.isPro .tzRing img.av,#tzMenu .tzRing.on img.av{background:conic-
 header .tzMeBtn .tzRing .av{outline:2.5px solid transparent;outline-offset:-2.5px;transition:outline-color .4s ease}
 header .tzMeBtn:hover .tzRing .av,header .tzMeBtn.isPro:hover .tzRing .av{outline-color:#fff;outline-offset:-2.5px}
 html.tzLite header .tzMeBtn .tzRing .av,html.tzLite #tzMenu .tzRing .av{animation:none!important;filter:none!important}
+
+/* v120: one smooth, calm fade for the whole app (Mardochee asked): soft rise, no flash, gentle fade out */
+@keyframes tzRevUp{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+@keyframes tzRevDown{from{opacity:0;transform:translate3d(0,-14px,0)}to{opacity:1;transform:none}}
+@keyframes tzRevOut{from{opacity:1}to{opacity:0}}
+.tzR{opacity:0}
+.tzR.tzIn{animation:tzRevUp .7s cubic-bezier(.22,1,.36,1) var(--tzd,0ms) both!important}
+.tzR.tzIn.tzFromTop{animation-name:tzRevDown!important}
+.tzR.tzIn.tzOut{animation:tzRevOut .3s ease-out both!important}
+.tzHero.tzPre .tzHero-h .tzL1,.tzHero.tzPre .tzHero-h .tzL2,.tzHero.tzPre .tzHero-p,.tzHero.tzPre .tzHero-btns,.tzHero.tzPre .tzCard,.tzHero.tzPre .tzSt{opacity:0!important}
+@media (prefers-reduced-motion:reduce){.tzR{opacity:1!important;animation:none!important}.tzHero.tzPre *{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -2168,6 +2179,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=8c0fca2e55';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=8c0fca2e55&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=99bd8d3f96';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=99bd8d3f96&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>

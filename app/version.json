@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "c75c782ed441",
+ "pack": "b08ec88a9ece",
  "packUrl": "app/pack.zip",
  "packMB": 1.63,
  "packMinCode": 6,
- "build": "tangaza-2026-12-23a",
+ "build": "tangaza-2026-12-23b",
  "apkDate": "2026-12-16",
- "notes": "The first part of the home page plays its opening animation again each time you scroll back to it."
+ "notes": "Smoother fades in the whole app; no flash when you scroll back."
 }

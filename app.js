@@ -9913,7 +9913,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-23a';
+const TZ_BUILD = 'tangaza-2026-12-23b';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -10363,6 +10363,11 @@ loadDetails(); fillDetails(); renderChips(); renderForm(); renderDesigns(); rend
     document.querySelectorAll('#tplChips .chip').forEach((el, i) => watch(el, (i % 6)*45));
   };
   all(); setInterval(all, 1500);   // v118: parts added later (bottom of the home page) get the fade too
+  /* v120: new parts get the fade the moment they are added, before the screen shows them, so nothing flashes and then disappears */
+  const projCards = () => document.querySelectorAll('#projModal .proj-card').forEach((el, i) => watch(el, (i % 2)*70));
+  let moQ = false;
+  new MutationObserver(() => { if (moQ) return; moQ = true; queueMicrotask(() => { moQ = false; all(); projCards(); }); }).observe(document.body, {childList:true, subtree:true});
+  projCards();
   const psCards = g => g.querySelectorAll('.ps-card').forEach((el, i) => watch(el, (i % 4)*60));
   const psWatch = () => { const g = $('psGallery'); if (!g || g.__tzW) return; g.__tzW = 1; psCards(g); new MutationObserver(() => psCards(g)).observe(g, {childList:true, subtree:true}); };
   psWatch(); document.addEventListener('click', () => setTimeout(psWatch, 60), true);
@@ -12527,8 +12532,8 @@ window.addEventListener('click', e => {
   if (h && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     let away = false;
     new IntersectionObserver(es => es.forEach(en => {
-      if (!en.isIntersecting){ away = true; h.classList.remove('tzPlay'); }   // v119: the first section plays again each time it comes back (Mardochee asked)
-      else if (en.isIntersecting && away){ away = false; void h.offsetWidth; h.classList.add('tzPlay'); }
+      if (!en.isIntersecting){ away = true; h.classList.remove('tzPlay'); h.classList.add('tzPre'); }   // v119: the first section plays again each time it comes back (Mardochee asked)
+      else if (en.isIntersecting && away){ away = false; void h.offsetWidth; h.classList.add('tzPlay'); h.classList.remove('tzPre'); }   // v120: it waits hidden (tzPre), so nothing flashes before the animation
     }), {threshold:0}).observe(h); } }
 
 
