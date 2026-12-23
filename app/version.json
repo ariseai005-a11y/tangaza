@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "0b5d86d6138e",
+ "pack": "c75c782ed441",
  "packUrl": "app/pack.zip",
  "packMB": 1.63,
  "packMinCode": 6,
- "build": "tangaza-2026-12-21a",
+ "build": "tangaza-2026-12-23a",
  "apkDate": "2026-12-16",
- "notes": "Log in before download/share/print; Pro request at download (0 Frw, admin approves or code); QR code on home example posters; fade on the bottom home parts"
+ "notes": "The first part of the home page plays its opening animation again each time you scroll back to it."
 }
