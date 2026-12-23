@@ -1363,8 +1363,15 @@ function renderDesigns(){
   sec.hidden = false;
   const F = FORMATS[state.format], tw = 240, th = Math.round(tw*F.h/F.w), cur = styleOf(state.tpl);
   document.querySelectorAll('#artSwitch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.art === state.art));
-  $('designs').innerHTML = shownStyles().map(([st,i]) =>
-    `<button type="button" class="design" data-style="${i}" aria-pressed="${i === cur}"><canvas width="${tw}" height="${th}"></canvas>${st.name}${st.ai ? ' <em class="aiTag">AI</em>' : ''}${tzNewB('s', i)}</button>`).join('');
+  /* v122: if the same designs are already showing, keep them and only redraw the small posters (no blank list that comes back) */
+  { const list = shownStyles(), host = $('designs'), old = [...host.children];
+    const lbl = (st, i) => `${st.name}${st.ai ? ' <em class="aiTag">AI</em>' : ''}${tzNewB('s', i)}`;
+    const same = old.length === list.length && old.every((b, k) => { const c = b.querySelector('canvas'); return b.dataset.style === String(list[k][1]) && c && c.width === tw && c.height === th; });
+    if (same) old.forEach((b, k) => { const [st, i] = list[k], h = lbl(st, i); b.setAttribute('aria-pressed', i === cur);
+      if (b.__tzLbl !== h){ [...b.childNodes].forEach(n => { if (n.nodeName !== 'CANVAS') n.remove(); }); b.insertAdjacentHTML('beforeend', h); b.__tzLbl = h; } });
+    else { host.innerHTML = list.map(([st,i]) =>
+      `<button type="button" class="design" data-style="${i}" aria-pressed="${i === cur}"><canvas width="${tw}" height="${th}"></canvas>${lbl(st, i)}</button>`).join('');
+      [...host.children].forEach((b, k) => b.__tzLbl = lbl(list[k][0], list[k][1])); } }
   /* draw the small posters a few at a time (the ones on screen first), so the page never freezes; a newer redraw cancels this one */
   const gen = renderDesigns.gen = (renderDesigns.gen || 0) + 1, cvs = [...document.querySelectorAll('#designs canvas')];
   const vh = innerHeight, vw = innerWidth, onScreen = c => { const r = c.getBoundingClientRect(); return r.bottom > -200 && r.top < vh + 200 && r.right > -200 && r.left < vw + 200; };
@@ -9913,7 +9920,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-23c';
+const TZ_BUILD = 'tangaza-2026-12-23d';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -10350,8 +10357,12 @@ loadDetails(); fillDetails(); renderChips(); renderForm(); renderDesigns(); rend
      (without the moving), and use a wide gap between "come in" and "go out", so a part can never bounce between the two. */
   const realVis = el => { const r = el.getBoundingClientRect(); let ty = 0;
     try { const m = getComputedStyle(el).transform; if (m && m !== 'none'){ const v = m.match(/-?[\d.]+/g); if (v) ty = +(v.length === 16 ? v[13] : v[5]) || 0; } } catch(e){}
-    const top = r.top - ty, bot = r.bottom - ty, vh = innerHeight - 24;
-    return {top, h: r.height, vis: Math.max(0, Math.min(bot, vh) - Math.max(top, 0))}; };
+    let top = r.top - ty, bot = r.bottom - ty, lo = 0, hi = innerHeight - 24, L = 0, R = innerWidth;
+    /* v122: parts inside a panel that scrolls on its own (design list, Photo Studio) count only where the panel shows them */
+    if (!el.__tzClip){ el.__tzClip = []; for (let p = el.parentElement; p && p !== document.body; p = p.parentElement){ const cs = getComputedStyle(p); if (/(auto|scroll|hidden)/.test(cs.overflowY + cs.overflowX)) el.__tzClip.push(p); } }
+    for (const p of el.__tzClip){ const q = p.getBoundingClientRect(); if (!q.height) continue; lo = Math.max(lo, q.top); hi = Math.min(hi, q.bottom); L = Math.max(L, q.left); R = Math.min(R, q.right); }
+    if (r.right <= L || r.left >= R) return {top, h: r.height, vis: 0};
+    return {top: top - lo, h: r.height, vis: Math.max(0, Math.min(bot, hi) - Math.max(top, lo))}; };
   const decide = el => {
     if (!el.classList.contains('tzR')) return;
     const {top, h, vis} = realVis(el), ratio = h ? vis / h : 0, now = performance.now();
@@ -10371,6 +10382,8 @@ loadDetails(); fillDetails(); renderChips(); renderForm(); renderDesigns(); rend
     document.querySelectorAll('#tzShow .ts-r').forEach((el, i) => watch(el, (i % 2)*90));   // v118: the bottom home parts fade too
     document.querySelectorAll('.tzHowTo li').forEach((el, i) => watch(el, i*110));
     document.querySelectorAll('#tplChips .chip').forEach((el, i) => watch(el, (i % 6)*45));
+    document.querySelectorAll('#designs .design').forEach((el, i) => { if (!el.__tzR) el.classList.add('tzQuick'); watch(el, (i % 3)*35); });   // v122: design list, quicker
+    document.querySelectorAll('.ps-card').forEach((el, i) => { if (!el.__tzR) el.classList.add('tzQuick'); watch(el, (i % 4)*35); });   // v122: Photo Studio cards, however the gallery opens
   };
   all(); setInterval(all, 1500);   // v118: parts added later (bottom of the home page) get the fade too
   /* v120: new parts get the fade the moment they are added, before the screen shows them, so nothing flashes and then disappears */
@@ -10378,7 +10391,7 @@ loadDetails(); fillDetails(); renderChips(); renderForm(); renderDesigns(); rend
   let moQ = false;
   new MutationObserver(() => { if (moQ) return; moQ = true; queueMicrotask(() => { moQ = false; all(); projCards(); }); }).observe(document.body, {childList:true, subtree:true});
   projCards();
-  const psCards = g => g.querySelectorAll('.ps-card').forEach((el, i) => watch(el, (i % 4)*60));
+  const psCards = g => g.querySelectorAll('.ps-card').forEach((el, i) => { if (!el.__tzR) el.classList.add('tzQuick'); watch(el, (i % 4)*35); });   // v122: quicker
   const psWatch = () => { const g = $('psGallery'); if (!g || g.__tzW) return; g.__tzW = 1; psCards(g); new MutationObserver(() => psCards(g)).observe(g, {childList:true, subtree:true}); };
   psWatch(); document.addEventListener('click', () => setTimeout(psWatch, 60), true);
   // the sticky poster column on big screens never hides

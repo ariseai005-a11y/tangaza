@@ -1850,6 +1850,13 @@ html.tzLite header .tzMeBtn .tzRing .av,html.tzLite #tzMenu .tzRing .av{animatio
 .tzR.tzIn.tzOut{animation:tzRevOut .3s ease-out both!important}
 .tzHero.tzPre .tzHero-h .tzL1,.tzHero.tzPre .tzHero-h .tzL2,.tzHero.tzPre .tzHero-p,.tzHero.tzPre .tzHero-btns,.tzHero.tzPre .tzCard,.tzHero.tzPre .tzSt{opacity:0!important}
 @media (prefers-reduced-motion:reduce){.tzR{opacity:1!important;animation:none!important}.tzHero.tzPre *{opacity:1!important}}
+
+/* v122: quicker fade for the design list and Photo Studio cards */
+@keyframes tzRevUpQ{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@keyframes tzRevDownQ{from{opacity:0;transform:translate3d(0,-8px,0)}to{opacity:1;transform:none}}
+.tzR.tzQuick.tzIn{animation:tzRevUpQ .38s cubic-bezier(.22,1,.36,1) var(--tzd,0ms) both!important}
+.tzR.tzQuick.tzIn.tzFromTop{animation-name:tzRevDownQ!important}
+.tzR.tzQuick.tzIn.tzOut{animation:tzRevOut .2s ease-out both!important}
 </style>
 </head>
 <body>
@@ -2179,6 +2186,6 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=e5e0127511';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=e5e0127511&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=6777cfcb2f';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=6777cfcb2f&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 </body>
 </html>
