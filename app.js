@@ -9913,7 +9913,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-23b';
+const TZ_BUILD = 'tangaza-2026-12-23c';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -10346,15 +10346,25 @@ loadDetails(); fillDetails(); renderChips(); renderForm(); renderDesigns(); rend
   if (reduce || !('IntersectionObserver' in window)) return;
   let ioSeen = 0;
   /* v117 (Mardochee): fade in EVERY time a part comes into view, scrolling down or up, and fade out as it leaves */
-  const io = new IntersectionObserver(es => es.forEach(en => { ioSeen++;
-    const el = en.target, r = en.boundingClientRect, vis = en.intersectionRect.height, big = vis >= 60 || en.intersectionRatio >= 0.25;
-    if (!en.isIntersecting){ el.classList.remove('tzIn', 'tzOut'); return; }   // fully gone: ready to fade in again
-    if (big){ if (!el.classList.contains('tzIn') || el.classList.contains('tzOut')){ el.classList.remove('tzOut'); el.classList.toggle('tzFromTop', r.top < 0); el.classList.add('tzIn'); } }
-    else if (el.classList.contains('tzIn')) el.classList.add('tzOut');   // leaving the screen: fade out
-  }), {threshold:[0, 0.02, 0.1, 0.25], rootMargin:'0px 0px -24px 0px'});
+  /* v121: no more blinking at the edge of the screen. The fade moves a part 18px, so the app must measure where the part really is
+     (without the moving), and use a wide gap between "come in" and "go out", so a part can never bounce between the two. */
+  const realVis = el => { const r = el.getBoundingClientRect(); let ty = 0;
+    try { const m = getComputedStyle(el).transform; if (m && m !== 'none'){ const v = m.match(/-?[\d.]+/g); if (v) ty = +(v.length === 16 ? v[13] : v[5]) || 0; } } catch(e){}
+    const top = r.top - ty, bot = r.bottom - ty, vh = innerHeight - 24;
+    return {top, h: r.height, vis: Math.max(0, Math.min(bot, vh) - Math.max(top, 0))}; };
+  const decide = el => {
+    if (!el.classList.contains('tzR')) return;
+    const {top, h, vis} = realVis(el), ratio = h ? vis / h : 0, now = performance.now();
+    const isIn = el.classList.contains('tzIn') && !el.classList.contains('tzOut');
+    if (vis <= 0){ if (el.classList.contains('tzIn')) el.classList.remove('tzIn', 'tzOut'); return; }   // fully gone: ready to fade in again
+    if (!isIn && (vis >= 80 || ratio >= 0.3)){ el.classList.remove('tzOut'); el.classList.toggle('tzFromTop', top < 0); el.classList.add('tzIn'); el.__tzT = now; }
+    else if (isIn && vis < 20 && ratio < 0.06 && now - (el.__tzT || 0) > 900) el.classList.add('tzOut');   // leaving the screen: fade out
+  };
+  const io = new IntersectionObserver(es => es.forEach(en => { ioSeen++; decide(en.target); }), {threshold:[0, 0.02, 0.06, 0.1, 0.2, 0.3, 0.5, 1], rootMargin:'0px 0px -24px 0px'});
+  let dq = false; addEventListener('scroll', () => { if (dq) return; dq = true; requestAnimationFrame(() => { dq = false; document.querySelectorAll('.tzR').forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom > -40 && r.top < innerHeight + 40) decide(el); }); }); }, {passive:true, capture:true});
   // safety: nothing may stay invisible (if the phone's browser does not report, show everything)
   setTimeout(() => { if (!ioSeen) document.querySelectorAll('.tzR').forEach(el => { el.classList.remove('tzR'); io.unobserve(el); }); }, 1500);
-  setInterval(() => document.querySelectorAll('.tzR:not(.tzIn)').forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight - 24 && r.height) el.classList.add('tzIn'); }), 1200);
+  setInterval(() => document.querySelectorAll('.tzR').forEach(decide), 1200);   // v121: the same rule as above, so the safety check never fights it
   const watch = (el, d) => { if (!el || el.__tzR) return; el.__tzR = 1; el.classList.add('tzR'); if (d != null) el.style.setProperty('--tzd', d + 'ms'); io.observe(el); };
   const all = () => {
     document.querySelectorAll('main > div > section, .learnBar, .psBar, .tzBiz, .tzHowTo-t, footer, .helpWa, .teamNotice, #tzShow .ts-head, #tzShow .ts-track').forEach(el => watch(el));

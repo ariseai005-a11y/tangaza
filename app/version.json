@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "b08ec88a9ece",
+ "pack": "048df310dbf7",
  "packUrl": "app/pack.zip",
  "packMB": 1.63,
  "packMinCode": 6,
- "build": "tangaza-2026-12-23b",
+ "build": "tangaza-2026-12-23c",
  "apkDate": "2026-12-16",
- "notes": "Smoother fades in the whole app; no flash when you scroll back."
+ "notes": "No more blinking at the edge of the screen: a calm fade in and out everywhere."
 }
