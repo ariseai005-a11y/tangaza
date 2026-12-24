@@ -2186,6 +2186,54 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=6777cfcb2f';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=6777cfcb2f&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=4ca8a43937';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=4ca8a43937&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+
+<script>
+/* v123: short words under the editor icons, so everyone knows what each button does (Mardochee asked).
+   Works in the poster editor and in Photo Studio: every icon-only tool button gets one short, familiar word. */
+(function(){
+  const SHORT = {'Flip sideways':'Flip', 'Position, rotate, flip, layers':'Position', 'Shadow — left, right, up or down':'Shadow',
+    'Transparency':'Transparency', 'Bring to front':'To front', 'Bring forward':'Forward', 'Send backward':'Backward', 'Send to back':'To back',
+    'Duplicate (Ctrl+D)':'Copy', 'Lock':'Lock', 'Unlock':'Unlock', 'Delete':'Delete', 'Align left':'Left', 'Centre':'Centre', 'Align right':'Right',
+    'Show all the tools':'All tools', 'Clear the choice':'Deselect', 'Join them so they move together':'Group',
+    'Erase a logo, change a colour, remove background':'Fix photo', 'Remove the background: keep only the person or product':'Remove BG',
+    'Filters, brightness, crop, border':'Adjust', 'Film looks, light and colour':'Looks', 'Outline, shadow, glow, spacing, curve':'Effects',
+    'Square':'Square', 'Circle':'Circle', 'Arch':'Arch', 'Fill':'Fill', 'Filled':'Filled', 'No fill (outline only)':'Outline',
+    'Circle behind':'Circle', 'Remove circle':'No circle', 'Colour':'Colour', 'Any colour':'Colour', 'Text colour':'Colour', 'Undo':'Undo', 'Redo':'Redo'};
+  const TT = w => { try { return trText(w); } catch(e){ return w; } };
+  /* the titles may already be translated (Kinyarwanda, French, Swahili): find the English key from the translated title too */
+  let REV = null, revLang = '';
+  const keyOf = t => { const lg = document.documentElement.lang || '';
+    if (!REV || revLang !== lg){ REV = {}; revLang = lg; Object.keys(SHORT).forEach(k => { const tr = TT(k); if (tr && tr !== k) REV[tr] = k; REV[tr.replace(/\s*\(.*\)$/, '')] = REV[tr.replace(/\s*\(.*\)$/, '')] || k; }); }
+    return SHORT[t] ? t : SHORT[t.replace(/\s*\(.*\)$/, '')] ? t.replace(/\s*\(.*\)$/, '') : REV[t] || REV[t.replace(/\s*\(.*\)$/, '')] || null; };
+  const textOf = b => { let t = ''; b.childNodes.forEach(n => { if (n.nodeType === 3) t += n.textContent; else if (n.nodeType === 1 && !/^(svg|input|select|span)$/i.test(n.nodeName)) t += n.textContent; }); return t.trim(); };
+  const label = () => {
+    document.querySelectorAll('button.tb, label.tb, #stUndo, #stRedo').forEach(b => {
+      if (b.querySelector(':scope > .tbL')) return;
+      const title = b.getAttribute('title') || b.getAttribute('aria-label') || (b.id === 'stUndo' ? 'Undo' : b.id === 'stRedo' ? 'Redo' : '');
+      const tx = textOf(b), glyph = tx.length === 1 && !/[\p{L}\p{N}+\-−]/u.test(tx);   // ▢ ◯ ⌓: a drawn symbol, not a word
+      if (!title || !(b.querySelector(':scope > svg') || b.classList.contains('col') || glyph)) return;   // only icon buttons (and colour boxes)
+      if (tx && !glyph) return;   // it already shows a word or a letter (B, I, U, Aa, −, +)
+      const k = keyOf(title); let w = k ? SHORT[k] : null; if (!w && title.length <= 12) w = title; if (!w) return;
+      const sp = document.createElement('span'); sp.className = 'tbL'; sp.textContent = TT(w); b.appendChild(sp); b.classList.add('tbHasL');
+      if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', TT(title)); });
+  };
+  let q = false; new MutationObserver(() => { if (q) return; q = true; queueMicrotask(() => { q = false; label(); }); }).observe(document.body, {childList:true, subtree:true});
+  label();
+})();
+</script>
+<style>
+/* v123: icon + one short word, calm and tidy (like Canva on phones) */
+button.tb.tbHasL,label.tb.tbHasL,#stUndo.tbHasL,#stRedo.tbHasL{flex-direction:column;gap:1px;min-width:48px;height:auto;min-height:44px;padding:3px 5px}
+button.tb.tbHasL > svg,label.tb.tbHasL > svg{width:18px;height:18px;flex:0 0 auto}
+button.tb.tbHasL{font-size:17px;line-height:1}
+.tbL{display:block;font-size:10.5px;line-height:1.15;font-weight:600;letter-spacing:.01em;white-space:nowrap;opacity:.82;pointer-events:none;max-width:104px;overflow:hidden;text-overflow:ellipsis}
+.tb[aria-pressed=true] .tbL{opacity:1}
+label.tb.op.tbHasL{flex-direction:row;gap:6px}
+label.tb.op.tbHasL .tbL{order:-1}
+label.tb.col.tbHasL > span:not(.tbL){width:20px;height:20px}
+label.tb.col.tbHasL{width:auto!important;min-width:48px}
+label.tb.col span.tbL,.st-toolbar label.tb.col span.tbL{width:auto!important;height:auto!important;box-shadow:none!important;border-radius:0!important;background:none!important}
+</style>
 </body>
 </html>
