@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "18cf17186df4",
+ "pack": "ac2aa52ad30f",
  "packUrl": "app/pack.zip",
- "packMB": 1.65,
+ "packMB": 1.66,
  "packMinCode": 6,
- "build": "tangaza-2026-12-24d",
+ "build": "tangaza-2026-12-24e",
  "apkDate": "2026-12-16",
- "notes": "Smooth fade mask with no line, more fade sides (top+bottom, left+right, bottom+sides, all edges), round fits the photo, Strength slider"
+ "notes": "3 top picks first in Designs, Photo Studio and Magic Post, with See all"
 }
