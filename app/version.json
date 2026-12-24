@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "990ba6767a05",
+ "pack": "458435edf83e",
  "packUrl": "app/pack.zip",
  "packMB": 1.65,
  "packMinCode": 6,
- "build": "tangaza-2026-12-24b",
+ "build": "tangaza-2026-12-24c",
  "apkDate": "2026-12-16",
- "notes": "Shadow (3 shadows, any angle, inside, more looks), many Paint pens, photo search + uploads in Photos, Designs AI button + other types, real retouch tools, safer project opening"
+ "notes": "8 new Magic Post looks, price never covers the Tangaza mark, see-through photos stay see-through"
 }
