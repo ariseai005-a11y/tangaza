@@ -2269,7 +2269,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=1d6e132691';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=1d6e132691&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=8f8f5fc2f0';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=8f8f5fc2f0&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 
 <script>
 /* v123: short words under the editor icons, so everyone knows what each button does (Mardochee asked).
@@ -2320,10 +2320,10 @@ label.tb.col span.tbL,.st-toolbar label.tb.col span.tbL{width:auto!important;hei
 /* v124g: the editor in dark mode — one calm dark look: dark tiles with a soft edge, light words, previews on a soft "paper" so dark drawings stay visible */
 [data-theme=dark] #studio{--dk0:#0F1714;--dk1:#16201C;--dk2:#1C2823;--dk3:#24332D;--dkB:#2E3D37;--dkT:#E7ECE9;--dkM:#9FB0A8;--dkP:#EEF2EF}
 [data-theme=dark] #studio .st-drawer{color:var(--dkT);border-color:var(--dkB)!important}
-[data-theme=dark] #studio .st-drawer h3,[data-theme=dark] #studio .st-drawer b{color:var(--dkT)}
+[data-theme=dark] #studio .st-drawer h3{color:var(--dkT)}
 [data-theme=dark] #studio .st-drawer h4,[data-theme=dark] #studio .st-drawer h4 *{color:var(--dkM)!important}
 [data-theme=dark] #studio .st-sub,[data-theme=dark] #studio .st-drawer small,[data-theme=dark] #studio .st-drawer p{color:var(--dkM)!important}
-[data-theme=dark] #studio .st-range span{color:var(--dkT)}
+[data-theme=dark] #studio .st-range span,[data-theme=dark] #studio .st-range > span{color:var(--dkT)!important}[data-theme=dark] #studio .st-range span b,[data-theme=dark] #studio .st-drawer .lbl b{color:#C4B5FD!important}
 /* tiles */
 [data-theme=dark] #studio .st-drawer .st-tile:not([style*="background"]),[data-theme=dark] #studio .st-drawer .pic-tool,[data-theme=dark] #studio .st-drawer .st-icons button,[data-theme=dark] #studio .st-drawer .st-emojis button{background:var(--dk2)!important;border:1px solid var(--dkB)!important;color:var(--dkT)!important;box-shadow:0 1px 0 rgba(255,255,255,.03) inset;transition:border-color .15s,transform .15s,background .15s}
 [data-theme=dark] #studio .st-drawer .st-tile:not([style*="background"]):hover,[data-theme=dark] #studio .st-drawer .pic-tool:hover,[data-theme=dark] #studio .st-drawer .st-icons button:hover,[data-theme=dark] #studio .st-drawer .st-emojis button:hover{border-color:#8B5CF6!important;background:var(--dk3)!important;transform:translateY(-1px)}
@@ -2357,6 +2357,33 @@ label.tb.col span.tbL,.st-toolbar label.tb.col span.tbL{width:auto!important;hei
 [data-theme=dark] #studio .st-toolbar .picTip{color:var(--dkT)!important}
 /* scroll bars */
 [data-theme=dark] #studio .st-drawer,[data-theme=dark] #studio .st-toolbar{scrollbar-color:#3A4B44 transparent}
+
+/* v124h: contrast fixes found by measuring every word (dark mode) */
+[data-theme=dark] #studio .st-drawer .st-tile:not([style*="background"]):has(> b),[data-theme=dark] #studio .st-drawer .st-tile:not([style*="background"]):has(> b):hover{background:var(--dkP)!important;border-color:var(--dkB)!important;color:#18191B!important}   /* text-style previews keep their real colours on paper */
+[data-theme=dark] #studio .st-drawer .st-tile:has(> b) small,[data-theme=dark] #studio .st-drawer .st-tile:has(> b) span{color:#4B5563!important}
+[data-theme=dark] #studio .st-drawer .pic-empty{background:color-mix(in srgb,#8B5CF6 16%,var(--dk1))!important;border-color:#5B3FA8!important;color:var(--dkT)!important}
+[data-theme=dark] #studio .st-drawer .pic-empty b{color:#fff}
+[data-theme=dark] #studio .st-drawer .st-upload{color:#fff!important}
+[data-theme=dark] #studio .st-drawer .col-sw em,[data-theme=dark] #studio .st-drawer .pw-meta,[data-theme=dark] #studio .st-drawer .pw-meta span{color:var(--dkM)!important}
+#studio .ps-row.on .ps-grip{color:#DCE6FF}
+[data-theme=dark] #studio .st-drawer .st-tile:has(> b) > b{color:#18191B}   /* the night theme made all bold words light; previews keep their own colours */
+[data-theme=dark] #studio .st-toolbar .tb.wide:not(.green):not(.primary),[data-theme=dark] #studio .st-toolbar .tb.pen,[data-theme=dark] #studio .st-toolbar .tb.col{background:var(--dk2)!important;color:var(--dkT)!important;border:1px solid var(--dkB)!important}
+[data-theme=dark] #studio .st-toolbar .tb.pen[aria-pressed=true],[data-theme=dark] #studio .st-toolbar .tb.wide[aria-pressed=true]:not(.green){background:color-mix(in srgb,#8B5CF6 25%,var(--dk2))!important;border-color:#A78BFA!important;color:#fff!important}
+[data-theme=dark] #studio .st-toolbar .tb.pen .tbL,[data-theme=dark] #studio .st-toolbar .tb.wide .tbL{color:var(--dkT)!important}
+[data-theme=dark] #studio .st-toolbar input:not([type=range]):not([type=color]):not([type=checkbox]){background:var(--dk0)!important;color:var(--dkT)!important;border:1px solid var(--dkB)!important}
+#studio .st-top .st-btn.green{background:#16A34A}   /* the Share button: white words were too faint on the bright green (both themes) */
+#studio .st-top .st-btn.green:hover{background:#15803D}
+
+/* v124h: contrast fixes found by measuring every word (home page and windows) */
+[data-theme=dark] #mpModal .mp-add,[data-theme=dark] #mpModal .mp-add span{color:#57534E!important}
+[data-theme=dark] .proj-empty{color:#A7B5AE!important}
+[data-theme=dark] .ps-credit{color:#A7B5AE!important}[data-theme=dark] .ps-credit a{color:#C4B5FD!important}
+[data-theme=dark] .pw-meta,[data-theme=dark] .pw-meta span{color:#A7B5AE!important}
+[data-theme=dark] .tapHint,[data-theme=dark] section button.link{color:#3DDC97!important}
+:root:not([data-theme=dark]) .ac-or span,:root:not([data-theme=dark]) .ac-guest p{color:#5F6368}
+.pw-tabs button[aria-selected=true],.pw-tabs button[aria-selected=true] span{color:#0B6E4F}
+[data-theme=dark] #studio .st-drawer .pw-tabs button[aria-selected=true],[data-theme=dark] #studio .st-drawer .pw-tabs button[aria-selected=true] span{background:color-mix(in srgb,#8B5CF6 22%,var(--dk2))!important;border-color:#A78BFA!important;color:#fff!important}
+.ps-card small,.ps-card small span{color:#5F6368}
 </style>
 </body>
 </html>

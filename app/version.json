@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "03aacaea10f5",
+ "pack": "73617c515705",
  "packUrl": "app/pack.zip",
  "packMB": 1.66,
  "packMinCode": 6,
- "build": "tangaza-2026-12-25b",
+ "build": "tangaza-2026-12-25c",
  "apkDate": "2026-12-16",
- "notes": "Dark mode look for the whole editor"
+ "notes": "Word colours fixed in dark and light (measured)"
 }
