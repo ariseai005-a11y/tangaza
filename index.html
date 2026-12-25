@@ -2269,7 +2269,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=b44352f10e';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=b44352f10e&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=1d6e132691';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=1d6e132691&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 
 <script>
 /* v123: short words under the editor icons, so everyone knows what each button does (Mardochee asked).
@@ -2317,6 +2317,46 @@ label.tb.op.tbHasL .tbL{order:-1}
 label.tb.col.tbHasL > span:not(.tbL){width:20px;height:20px}
 label.tb.col.tbHasL{width:auto!important;min-width:48px}
 label.tb.col span.tbL,.st-toolbar label.tb.col span.tbL{width:auto!important;height:auto!important;box-shadow:none!important;border-radius:0!important;background:none!important}
+/* v124g: the editor in dark mode — one calm dark look: dark tiles with a soft edge, light words, previews on a soft "paper" so dark drawings stay visible */
+[data-theme=dark] #studio{--dk0:#0F1714;--dk1:#16201C;--dk2:#1C2823;--dk3:#24332D;--dkB:#2E3D37;--dkT:#E7ECE9;--dkM:#9FB0A8;--dkP:#EEF2EF}
+[data-theme=dark] #studio .st-drawer{color:var(--dkT);border-color:var(--dkB)!important}
+[data-theme=dark] #studio .st-drawer h3,[data-theme=dark] #studio .st-drawer b{color:var(--dkT)}
+[data-theme=dark] #studio .st-drawer h4,[data-theme=dark] #studio .st-drawer h4 *{color:var(--dkM)!important}
+[data-theme=dark] #studio .st-sub,[data-theme=dark] #studio .st-drawer small,[data-theme=dark] #studio .st-drawer p{color:var(--dkM)!important}
+[data-theme=dark] #studio .st-range span{color:var(--dkT)}
+/* tiles */
+[data-theme=dark] #studio .st-drawer .st-tile:not([style*="background"]),[data-theme=dark] #studio .st-drawer .pic-tool,[data-theme=dark] #studio .st-drawer .st-icons button,[data-theme=dark] #studio .st-drawer .st-emojis button{background:var(--dk2)!important;border:1px solid var(--dkB)!important;color:var(--dkT)!important;box-shadow:0 1px 0 rgba(255,255,255,.03) inset;transition:border-color .15s,transform .15s,background .15s}
+[data-theme=dark] #studio .st-drawer .st-tile:not([style*="background"]):hover,[data-theme=dark] #studio .st-drawer .pic-tool:hover,[data-theme=dark] #studio .st-drawer .st-icons button:hover,[data-theme=dark] #studio .st-drawer .st-emojis button:hover{border-color:#8B5CF6!important;background:var(--dk3)!important;transform:translateY(-1px)}
+[data-theme=dark] #studio .st-drawer .st-tile:not([style*="background"])[aria-pressed=true],[data-theme=dark] #studio .st-drawer .pic-tool[aria-pressed=true],[data-theme=dark] #studio .st-drawer .pic-tool.on{border-color:#A78BFA!important;background:color-mix(in srgb,#8B5CF6 18%,var(--dk2))!important;box-shadow:0 0 0 3px rgba(139,92,246,.18)}
+[data-theme=dark] #studio .st-drawer .pic-tool small{color:var(--dkM)!important}
+/* previews that are drawn in dark colours (lines, frames, text styles, stickers) sit on soft paper */
+[data-theme=dark] #studio .st-drawer .st-grid3 .st-tile svg,[data-theme=dark] #studio .st-drawer .st-styles .st-tile canvas,[data-theme=dark] #studio .st-drawer .st-styles .st-tile img,[data-theme=dark] #studio .st-drawer .st-tile img[src^="data:"]{background:var(--dkP);border-radius:8px}
+[data-theme=dark] #studio .st-drawer .st-grid3 .st-tile svg{padding:4px;box-sizing:border-box;width:100%}
+[data-theme=dark] #studio .st-drawer .st-styles .st-tile{background:var(--dk2)!important}
+/* buttons, chips, rows */
+[data-theme=dark] #studio .st-drawer .st-btnrow button,[data-theme=dark] #studio .st-drawer .st-add,[data-theme=dark] #studio .st-drawer .theme-list button,[data-theme=dark] #studio .st-drawer .pw-tabs button,[data-theme=dark] #studio .st-drawer .lyr-acts button,[data-theme=dark] #studio .st-drawer .ai-chips button,[data-theme=dark] #studio .st-drawer .aic-types button,[data-theme=dark] #studio .st-drawer .ai-ideas button,[data-theme=dark] #studio .st-drawer .st-layer,[data-theme=dark] #studio .st-drawer .st-close{background:var(--dk2)!important;border:1px solid var(--dkB)!important;color:var(--dkT)!important}
+[data-theme=dark] #studio .st-drawer .st-btnrow button:hover,[data-theme=dark] #studio .st-drawer .st-add:hover,[data-theme=dark] #studio .st-drawer .theme-list button:hover,[data-theme=dark] #studio .st-drawer .pw-tabs button:hover,[data-theme=dark] #studio .st-drawer .ai-chips button:hover,[data-theme=dark] #studio .st-drawer .aic-types button:hover,[data-theme=dark] #studio .st-drawer .st-layer:hover{background:var(--dk3)!important;border-color:#8B5CF6!important}
+[data-theme=dark] #studio .st-drawer .st-btnrow button[aria-pressed=true],[data-theme=dark] #studio .st-drawer .pw-tabs button[aria-pressed=true],[data-theme=dark] #studio .st-drawer .aic-types button[aria-pressed=true],[data-theme=dark] #studio .st-drawer .st-layer.on,[data-theme=dark] #studio .st-drawer .theme-list button[aria-pressed=true]{background:color-mix(in srgb,#8B5CF6 22%,var(--dk2))!important;border-color:#A78BFA!important;color:#fff!important}
+[data-theme=dark] #studio .st-drawer .st-layer *{color:inherit}
+[data-theme=dark] #studio .st-drawer .artSwitch{background:var(--dk1)!important;border:1px solid var(--dkB)}
+[data-theme=dark] #studio .st-drawer .artSwitch button{color:var(--dkM)!important}
+[data-theme=dark] #studio .st-drawer .artSwitch button[aria-pressed=true]{background:var(--dk3)!important;color:#fff!important}
+[data-theme=dark] #studio .st-drawer .pic-tip,[data-theme=dark] #studio .st-drawer .qrTop{background:var(--dk1)!important;color:var(--dkT)!important}
+[data-theme=dark] #studio .st-drawer input[type=text],[data-theme=dark] #studio .st-drawer input[type=search],[data-theme=dark] #studio .st-drawer input:not([type]),[data-theme=dark] #studio .st-drawer textarea,[data-theme=dark] #studio .st-drawer select,[data-theme=dark] #studio .st-drawer .ai-in{background:var(--dk0)!important;border:1px solid var(--dkB)!important;color:var(--dkT)!important}
+[data-theme=dark] #studio .st-drawer input::placeholder,[data-theme=dark] #studio .st-drawer textarea::placeholder{color:#6F8279}
+[data-theme=dark] #studio .st-drawer .col-sw span{border-color:var(--dkB)!important}
+[data-theme=dark] #studio .st-drawer .st-tile[style*="background"]{border:1px solid var(--dkB)!important}
+[data-theme=dark] #studio{background:var(--dk0)}
+/* the tool bar above the poster */
+[data-theme=dark] #studio .st-toolbar{background:var(--dk1)!important;box-shadow:0 2px 10px rgba(0,0,0,.35),0 0 0 1px var(--dkB)!important;color:var(--dkT)}
+[data-theme=dark] #studio .st-toolbar .tb{color:var(--dkT)}
+[data-theme=dark] #studio .st-toolbar .tb:hover{background:var(--dk3)}
+[data-theme=dark] #studio .st-toolbar .lbl,[data-theme=dark] #studio .st-toolbar .tbL{color:var(--dkM)}
+[data-theme=dark] #studio .st-toolbar .tb[aria-pressed=true]{background:color-mix(in srgb,#8B5CF6 25%,var(--dk2));color:#fff}
+[data-theme=dark] #studio .st-toolbar select,[data-theme=dark] #studio .st-toolbar input[type=text],[data-theme=dark] #studio .st-toolbar input[type=number]{background:var(--dk0);color:var(--dkT);border-color:var(--dkB)}
+[data-theme=dark] #studio .st-toolbar .picTip{color:var(--dkT)!important}
+/* scroll bars */
+[data-theme=dark] #studio .st-drawer,[data-theme=dark] #studio .st-toolbar{scrollbar-color:#3A4B44 transparent}
 </style>
 </body>
 </html>
