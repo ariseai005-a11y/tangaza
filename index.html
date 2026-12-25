@@ -16,6 +16,33 @@ html,body,button,input,select,textarea{font-family:TzUI,sans-serif}
 .tzFew{padding-top:12px}
 .tzAll{display:block;width:100%;margin:12px 0 4px;padding:12px;border-radius:12px;border:1.5px dashed #8B3DFF;background:#f7f1ff;color:#5b1bd6;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
 .tzAll:hover{background:#efe4ff}@media(max-width:640px){.ps-grid.tzFew>:nth-child(1),.mp-few>:nth-child(1){order:0}.ps-grid.tzFew>:nth-child(2),.mp-few>:nth-child(2){order:1}}   /* two columns on phones: the top pick comes first */.tzAll[hidden]{display:none!important}
+/* v124f: Designs panel — AI card + work-type grid (strong rules so no other style can change them) */
+#studio .st-drawer .dz-ai2{all:unset;box-sizing:border-box;display:flex!important;align-items:center;gap:12px;width:100%;margin:8px 0 6px;padding:12px;border-radius:16px;cursor:pointer;color:#fff!important;background:radial-gradient(120% 140% at 0% 0%,#3B1D7A 0%,#1A1033 55%,#120B24 100%)!important;border:1px solid rgba(167,139,250,.35)!important;box-shadow:0 8px 24px rgba(91,27,214,.28),inset 0 1px 0 rgba(255,255,255,.08);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+#studio .st-drawer .dz-ai2::after{content:'';position:absolute;inset:0;border-radius:16px;padding:1.5px;background:linear-gradient(120deg,#8B3DFF,#DB2777,#F59E0B,#8B3DFF);background-size:300% 100%;animation:dzRun 6s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@keyframes dzRun{to{background-position:300% 0}}
+@media (prefers-reduced-motion:reduce){#studio .st-drawer .dz-ai2::after{animation:none}}
+#studio .st-drawer .dz-ai2:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(91,27,214,.36)}
+#studio .st-drawer .dz-ai2 .dzI{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,#8B3DFF,#DB2777);box-shadow:0 4px 12px rgba(219,39,119,.35)}
+#studio .st-drawer .dz-ai2 .dzT{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+#studio .st-drawer .dz-ai2 .dzT b{font-size:14.5px;font-weight:800;line-height:1.2;color:#fff}
+#studio .st-drawer .dz-ai2 .dzT small{font-size:12px;font-weight:500;line-height:1.3;color:#C4B5FD}
+#studio .st-drawer .dz-ai2 .dzGo{font-size:26px;line-height:1;color:#C4B5FD;flex:0 0 auto}
+#studio .st-drawer .dz-hd{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 8px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#6b6e75}
+#studio .st-drawer .dz-hd em{font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;letter-spacing:0;padding:2px 8px;border-radius:999px;background:rgba(139,61,255,.12);color:#7C3AED}
+#studio .st-drawer .dz-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#studio .st-drawer .dz-grid button{all:unset;box-sizing:border-box;display:flex!important;align-items:center;gap:8px;min-width:0;min-height:44px;padding:6px 8px 6px 6px;border-radius:12px;cursor:pointer;background:#fff!important;border:1px solid #e5e7eb!important;color:#18191B!important;font-size:12.5px;font-weight:700;transition:border-color .15s,box-shadow .15s,transform .15s}
+#studio .st-drawer .dz-grid button:hover{border-color:var(--dzc)!important;box-shadow:0 4px 12px rgba(0,0,0,.07);transform:translateY(-1px)}
+#studio .st-drawer .dz-grid .dzE{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:color-mix(in srgb,var(--dzc) 16%,transparent)}
+#studio .st-drawer .dz-grid .dzN{min-width:0;overflow:hidden;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+#studio .st-drawer .dz-grid button[aria-pressed=true]{border:1.5px solid var(--dzc)!important;background:color-mix(in srgb,var(--dzc) 9%,#fff)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--dzc) 18%,transparent)}
+#studio .st-drawer .dz-grid .dzOk{margin-left:auto;flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;color:#fff;background:var(--dzc)}
+#studio .st-drawer .dz-more{all:unset;box-sizing:border-box;display:block!important;width:100%;margin:6px 0 4px;padding:9px;border-radius:12px;text-align:center;cursor:pointer;font-size:12.5px;font-weight:800;color:#7C3AED!important;background:transparent!important;border:1px dashed rgba(124,58,237,.45)!important}
+#studio .st-drawer .dz-more:hover{background:rgba(139,61,255,.07)!important}
+[data-theme=dark] #studio .st-drawer .dz-hd{color:#9CA3AF}
+[data-theme=dark] #studio .st-drawer .dz-grid button{background:#1C2622!important;border-color:#2C3A34!important;color:#E5E7EB!important}
+[data-theme=dark] #studio .st-drawer .dz-grid button[aria-pressed=true]{background:color-mix(in srgb,var(--dzc) 16%,#1C2622)!important}
+[data-theme=dark] #studio .st-drawer .dz-more{color:#C4B5FD!important;border-color:rgba(196,181,253,.4)!important}
+[data-theme=dark] #studio .st-drawer .dz-hd em{color:#C4B5FD;background:rgba(196,181,253,.14)}
 </style>
 <style>html.tzBoot{background:#14101F}html.tzBoot[data-sv="4"]{background:#FF8E72}html.tzBoot[data-sv="2"]{background:#1B0F2E}html.tzBoot #tzSplash{display:block}html.tzBoot body{background:transparent}html.tzBoot[data-sv="4"] #tzSplash:not(.on){background:#FF8E72}html.tzBoot[data-sv="2"] #tzSplash:not(.on){background:#1B0F2E}
 /* install guide */
@@ -2242,7 +2269,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=bcfa8068b9';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=bcfa8068b9&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=b44352f10e';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=b44352f10e&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 
 <script>
 /* v123: short words under the editor icons, so everyone knows what each button does (Mardochee asked).
