@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "f1177a895779",
+ "pack": "c48102e23e71",
  "packUrl": "app/pack.zip",
  "packMB": 1.68,
  "packMinCode": 6,
- "build": "tangaza-2026-12-26a",
+ "build": "tangaza-2026-12-27a",
  "apkDate": "2026-12-16",
- "notes": "v125: cleaner people cut-outs + Smooth edges, Blur the background, Edge light, attention stickers, Small view, YouTube size in poster maker, 4 new thumbnail templates; plus v124i: faster Designs tab, freeze fix (shadow+fade), Shadow & fade for any item, Draw & paint, drawing AI helper"
+ "notes": "v125b: Photo Studio check with real photos \u2014 words no longer run under photos (circle layouts), readable small lines and neon words, magazine cover lines readable, prices and lines moved clear of the free mark, the free mark now moves to an empty corner so it never covers words, fixed overlapping titles on wide covers, outline word in front on announcement posts"
 }

@@ -4259,7 +4259,12 @@ function tzDrawMark(ctx, sc){
   const u = Math.min(sc.W, sc.H)/1080, h = Math.max(30, 50*u), fs = h*0.42, pad = h*0.34, r = h/2, m = Math.max(14, 26*u);
   ctx.save(); ctx.setTransform(ctx.getTransform());
   ctx.font = `700 ${fs}px TzUI, sans-serif`; const label = 'Made with Tangaza', tw = ctx.measureText(label).width;
-  const w = h*0.72 + pad*0.6 + tw + pad*1.6, x = sc.W - m - w, y = sc.H - m - h;
+  const w = h*0.72 + pad*0.6 + tw + pad*1.6; let x = sc.W - m - w, y = sc.H - m - h;
+  /* v125b: the mark never covers words — if a word, price or button sits in the bottom-right corner, the mark moves to a free corner */
+  try { const T = (sc.els || []).filter(e => !e.hidden && e._bb && ['text', 'mtext', 'pill', 'badge', 'qr'].includes(e.type)),
+      hit = (X, Y) => T.reduce((a, e) => { const [bx, by, bw, bh] = e._bb, ox = Math.max(0, Math.min(X + w, bx + bw) - Math.max(X, bx)), oy = Math.max(0, Math.min(Y + h, by + bh) - Math.max(Y, by)); return a + ox*oy; }, 0);
+    const C = [[sc.W - m - w, sc.H - m - h], [m, sc.H - m - h], [sc.W - m - w, m], [m, m]].map(([X, Y]) => [X, Y, hit(X, Y)]);
+    if (C[0][2] > 0){ const best = C.reduce((p, q) => q[2] < p[2] ? q : p); if (best[2] < C[0][2]*0.5){ x = best[0]; y = best[1]; } } } catch(e){}
   ctx.globalAlpha = .9; ctx.fillStyle = 'rgba(10,20,16,0.62)'; ctx.beginPath();
   if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill();
   ctx.globalAlpha = 1; const cx = x + pad*0.6 + h*0.36, cy = y + h/2, cr = h*0.33;
@@ -6222,10 +6227,10 @@ const PS_T = [
     K.T('NEW EPISODES EVERY FRIDAY', W*0.05, H*0.86, W*0.45, 34*s, '#bbbbbb', {align:'left', fam:'sans', weight:'700', ls:4*s}); }},
   {id:'cine-wide', g:'cine', n:'Ultra-wide film still', fmt:'fbcover', build:K => { const {W, H, s} = K;
     K.I({a:'harvest:1', p:'property:0'}, 0, 0, 0, W, H, {look:'teal'});
-    K.G(0, 0, W*0.55, H, 'rgba(0,0,0,0.75)', 'rgba(0,0,0,0)', {dir:'h'});
+    K.G(0, 0, W*0.62, H, 'rgba(0,0,0,0.85)', 'rgba(0,0,0,0)', {dir:'h'});
     K.R(W*0.05, H*0.2, 4*s, H*0.6, '#FFE14D');
     K.T('CHAPTER ONE', W*0.07, H*0.3, W*0.4, 28*s, '#FFE14D', {align:'left', fam:'sans', weight:'800', ls:12*s});
-    K.T('THE HILLS', W*0.07, H*0.5, W*0.45, 150*s, '#ffffff', {align:'left', fam:'head', ls:10*s});
+    K.T('THE HILLS', W*0.07, H*0.5, W*0.45, 150*s, '#ffffff', {align:'left', fam:'head', ls:10*s, tshadow:'rgba(0,0,0,0.65)'});
     K.T('1.9403° S   ·   29.8739° E', W*0.07, H*0.69, W*0.45, 30*s, '#dddddd', {align:'left', fam:'sans', weight:'600', ls:6*s}); }},
   {id:'cine-noirquote', g:'cine', n:'Noir quote', fmt:'square', build:K => { const {W, H, s} = K;
     K.bg('#0c0c0c'); K.I({a:'tailor:8', p:'tailor:8'}, 0, 0, 0, W*0.48, H, {look:'noir', grain:20});
@@ -6473,8 +6478,8 @@ const PS_T = [
     [['02', 'HRS'], ['45', 'MIN'], ['10', 'SEC']].forEach(([n, l], i) => { const x = W*0.18 + i*W*0.22;
       K.R(x, H*0.74, W*0.18, 120*s, '#ffffff', {r:14*s}); K.T(n, x + W*0.09, H*0.74 + 50*s, W*0.16, 80*s, '#111111', {fam:'anton'});
       K.T(l, x + W*0.09, H*0.74 + 102*s, W*0.16, 20*s, '#777777', {fam:'sans', weight:'800', ls:3*s}); });
-    const o = K.T('60,000 FRW', W*0.3, H*0.93, W*0.36, 40*s, '#888888', {fam:'sans', weight:'700'}); o.strike = true;
-    K.T('39,000 FRW', W*0.68, H*0.93, W*0.4, 70*s, '#FFD400', {fam:'anton'}); }},
+    const o = K.T('60,000 FRW', W*0.24, H*0.92, W*0.36, 40*s, '#888888', {fam:'sans', weight:'700'}); o.strike = true;
+    K.T('39,000 FRW', W*0.56, H*0.92, W*0.34, 70*s, '#FFD400', {fam:'anton'}); }},
   {id:'product-duo', g:'product', n:'Two-tone spec sheet', fmt:'portrait', cut:true, build:K => { const {W, H, s} = K;
     K.bg('#0F766E'); K.R(W*0.58, 0, W*0.42, H, '#F2C14E');
     K.T('BOOM', W*0.5, H*0.5, H*0.9, 330*s, '#ffffff', {fam:'anton', rot:-90, op:0.12});
@@ -6674,7 +6679,7 @@ const PS_T = [
     K.R(W*0.66, H*0.04, W*0.3, 90*s, '#111111'); K.T('JUST IN', W*0.81, H*0.04 + 45*s, W*0.26, 44*s, '#ffffff', {fam:'anton', ls:6*s});
     K.T('NEW ARRIVAL', W*0.08, H*0.81, W*0.84, 110*s, '#111111', {align:'left', fam:'anton'});
     K.T('Sequin party dress · sizes S–XL', W*0.08, H*0.88, W*0.6, 34*s, '#555555', {align:'left', fam:'sans', weight:'600'});
-    K.T('45,000 FRW', W*0.92, H*0.93, W*0.4, 52*s, '#E63946', {align:'right', fam:'anton'}); }},
+    K.T('45,000 FRW', W*0.92, H*0.875, W*0.3, 52*s, '#E63946', {align:'right', fam:'anton'}); }},
   {id:'post-moved', g:'social', c:'post', n:'We moved!', fmt:'square', build:K => { const {W, H, s} = K;
     K.bg('#0B6E4F'); K.I({a:'property:6', p:'property:9'}, 0, W*0.45, H*0.08, W*0.5, H*0.84, {r:30*s, look:'clean'});
     K.T('WE', W*0.06, H*0.22, W*0.36, 160*s, '#ffffff', {align:'left'}); K.T('MOVED!', W*0.06, H*0.4, W*0.35, 160*s, '#FFD400', {align:'left'});
@@ -6757,7 +6762,7 @@ const PS_T = [
     K.T('◀ ▶', W/2, H/2, 80*s, 34*s, '#111111', {fam:'sans', weight:'800'});
     K.R(W*0.04, H*0.04, 200*s, 60*s, 'rgba(0,0,0,0.7)', {r:8*s}); K.T('BEFORE', W*0.04 + 100*s, H*0.04 + 30*s, 180*s, 30*s, '#ffffff', {fam:'sans', weight:'800', ls:4*s});
     K.R(W*0.96 - 200*s, H*0.04, 200*s, 60*s, '#F59E0B', {r:8*s}); K.T('AFTER', W*0.96 - 100*s, H*0.04 + 30*s, 180*s, 30*s, '#111111', {fam:'sans', weight:'800', ls:4*s});
-    K.T('HOUSE MAKEOVER IN 3 WEEKS', W/2, H*0.93, W*0.9, 50*s, '#ffffff', {fam:'black', stroke:'#000000', sw:8}); }},
+    K.T('HOUSE MAKEOVER IN 3 WEEKS', W/2, H*0.88, W*0.9, 50*s, '#ffffff', {fam:'black', stroke:'#000000', sw:8}); }},
   {id:'memory-polaroids', g:'layout', c:'memory', n:'Polaroid memories', fmt:'square', build:K => { const {W, H, s} = K;
     K.bg('#3E2C23'); K.G(0, 0, W, H, '#4A3428', '#2B1E17');
     [[0.05, 0.16, -8, 'night'], [0.35, 0.08, 4, 'people'], [0.61, 0.2, -3, 'food']].forEach(([x, y, r, c], i) => { const w = W*0.34, h = w*1.18;
@@ -6817,6 +6822,11 @@ const TPAL = [
   {bg:'#FFFFFF', bg2:'#F3F4F6', acc:'#2563EB', acc2:'#F59E0B', ink:'#0F172A', txt:'#0F172A'},
   {bg:'#2B0A3D', bg2:'#7C3AED', acc:'#FDE047', acc2:'#FB7185', ink:'#2B0A3D', txt:'#ffffff'},
   {bg:'#3D1F0F', bg2:'#B5361E', acc:'#FFB703', acc2:'#FB8500', ink:'#3D1F0F', txt:'#FFF3E0'}];
+/* v125b: a colour that can be read on white (light accents become dark) */
+function tzMixW(c, t){ try { const x = parseInt(hex(c).slice(1), 16), m = v => Math.round(v + (255 - v)*t); return '#' + [x >> 16, (x >> 8) & 255, x & 255].map(v => m(v).toString(16).padStart(2, '0')).join(''); } catch(e){ return '#ffffff'; } }
+function tzInkOn(bg){ try { const x = parseInt(hex(bg).slice(1), 16), L = (0.299*(x >> 16) + 0.587*((x >> 8) & 255) + 0.114*(x & 255))/255; return L < 0.5 ? '#F3F4F6' : '#333333'; } catch(e){ return '#333333'; } }
+function tzPickInk(fg, bg){ try { const L = c => { const x = parseInt(hex(c).slice(1), 16); return (0.299*(x >> 16) + 0.587*((x >> 8) & 255) + 0.114*(x & 255))/255; }; return Math.abs(L(fg) - L(bg)) < 0.4 ? tzInkOn(bg) : fg; } catch(e){ return fg; } }   // v125b: words that can be read on their background
+function tzInkOnWhite(c){ try { const x = parseInt(hex(c).slice(1), 16), L = (0.299*(x >> 16) + 0.587*((x >> 8) & 255) + 0.114*(x & 255))/255; return L > 0.55 ? '#5B4A2E' : c; } catch(e){ return '#333333'; } }
 const TLAY = [
   /* 0 slash */ (K, c, P) => { const {W, H, s} = K; K.bg(P.bg); K.I(c.pic, 0, W*0.38, 0, W*0.62, H, {look:c.look || 'vivid'});
     K.Y([{x:0, y:0}, {x:W*0.5, y:0}, {x:W*0.4, y:H}, {x:0, y:H}], P.bg); K.Y([{x:W*0.5, y:0}, {x:W*0.52, y:0}, {x:W*0.42, y:H}, {x:W*0.4, y:H}], P.acc);
@@ -6825,13 +6835,13 @@ const TLAY = [
     if (c.s) K.T(c.s, W*0.04, H*0.9, W*0.36, 56*s, P.acc, {align:'left', fam:'caveat', weight:'700'}); },
   /* 1 outline giant */ (K, c, P) => { const {W, H, s} = K; K.I(c.pic, 0, 0, 0, W, H, {look:c.look || 'moody'}); K.G(0, H*0.35, W, H*0.65, 'rgba(0,0,0,0)', 'rgba(0,0,0,0.88)');
     K.T(c.t[0], W/2, H*0.66, W*0.94, 230*s, 'rgba(0,0,0,0)', {fam:'anton', stroke:'#ffffff', sw:5});
-    K.T(c.t[1] || '', W/2, H*0.86, W*0.9, 96*s, P.acc, {fam:'anton'});
+    K.T(c.t[1] || '', W/2, H*0.86, W*0.9, 96*s, P.acc, {fam:'anton', stroke:'#000000', sw:7, tshadow:'rgba(0,0,0,0.6)'});
     if (c.tag){ K.R(W*0.03, H*0.06, 250*s, 60*s, P.acc2, {r:6*s}); K.T(c.tag, W*0.03 + 125*s, H*0.06 + 30*s, 230*s, 36*s, '#ffffff', {fam:'sans', weight:'800', ls:3*s}); } },
   /* 2 circle face */ (K, c, P) => { const {W, H, s} = K; K.bg(P.bg); K.G(0, 0, W, H, P.bg, P.bg2, {dir:'h'}); const D = H*0.8;
     K.E(W*0.05 - 14*s, H*0.1 - 14*s, D + 28*s, D + 28*s, P.acc); K.I(c.pic, 0, W*0.05, H*0.1, D, D, {shape:'circle', look:c.look || 'clean'});
     if (c.emo) K.T(c.emo, W*0.05 + D*0.9, H*0.2, 160*s, 120*s, '#000', {fam:'sans'});
     c.t.forEach((t, i) => K.T(t, W*0.52, H*(0.22 + i*0.23), W*0.46, 135*s, i % 2 ? P.ink : P.txt, {align:'left', fam:'black', hl:i % 2 ? P.acc : undefined}));
-    if (c.s) K.T(c.s, W*0.52, H*0.92, W*0.46, 54*s, P.acc, {align:'left', fam:'sans', weight:'800'}); },
+    if (c.s) K.T(c.s, W*0.52, H*0.88, W*0.3, 54*s, P.acc, {align:'left', fam:'sans', weight:'800'}); },
   /* 3 versus */ (K, c, P) => { const {W, H, s} = K; K.bg(P.bg); K.I(c.pic, 0, 0, 0, W*0.52, H, {look:c.look || 'vivid'}); K.I(c.pic2 || c.pic, 1, W*0.48, 0, W*0.52, H, {look:c.look || 'vivid'});
     K.Y([{x:W*0.47, y:0}, {x:W*0.53, y:0}, {x:W*0.51, y:H}, {x:W*0.45, y:H}], '#ffffff');
     K.E(W/2 - 90*s, H/2 - 90*s, 180*s, 180*s, P.acc2, {shadow:20}); K.T('VS', W/2, H/2, 150*s, 96*s, '#ffffff', {fam:'anton'});
@@ -6865,8 +6875,8 @@ const TLAY = [
   /* 10 neon */ (K, c, P) => { const {W, H, s} = K; K.bg('#07010f'); K.G(0, 0, W, H, '#07010f', P.bg2 === '#F3F4F6' ? '#1E1B4B' : P.bg2, {dir:'h', op:0.6});
     K.R(W*0.05 - 10*s, H*0.12 - 10*s, W*0.42 + 20*s, H*0.76 + 20*s, 'rgba(0,0,0,0)', {stroke:P.acc, sw:5*s, glow:P.acc, r:22*s});
     K.I(c.pic, 0, W*0.05, H*0.12, W*0.42, H*0.76, {r:16*s, look:c.look || 'neon'});
-    c.t.forEach((t, i) => K.T(t, W*0.74, H*(0.28 + i*0.22), W*0.46, 150*s, i === 1 ? P.acc : '#ffffff', {glow:i === 1 ? P.acc : P.acc2, fam:'anton'}));
-    if (c.s) K.T(c.s, W*0.74, H*0.9, W*0.44, 44*s, P.acc2, {fam:'sans', weight:'800', ls:4*s}); },
+    c.t.forEach((t, i) => K.T(t, W*0.74, H*(0.28 + i*0.22), W*0.46, 150*s, i === 1 ? tzMixW(P.acc, 0.5) : '#ffffff', {glow:i === 1 ? P.acc : P.acc2, fam:'anton'}));   // v125b: neon = light core + coloured glow, so it reads
+    if (c.s) K.T(c.s, W*0.72, H*0.88, W*0.38, 44*s, '#F3F4F6', {fam:'sans', weight:'800', ls:3*s, tshadow:'rgba(0,0,0,0.6)'}); },
   /* 11 before / after */ (K, c, P) => { const {W, H, s} = K; K.bg('#111111'); K.I(c.pic, 0, 0, H*0.18, W*0.5, H*0.82, {look:'bw', fade:35}); K.I(c.pic2 || c.pic, 0, W*0.5, H*0.18, W*0.5, H*0.82, {look:c.look || 'vivid'});
     K.R(0, 0, W, H*0.18, P.acc); K.T(c.t.join(' '), W/2, H*0.09, W*0.94, 92*s, P.ink, {fam:'black'});
     K.P(c.t2 ? c.t2[0] : 'BEFORE', W*0.25, H*0.9, W*0.3, 34*s, '#555555', '#ffffff'); K.P(c.t2 ? c.t2[1] : 'AFTER', W*0.75, H*0.9, W*0.3, 34*s, P.acc2, '#ffffff');
@@ -6877,9 +6887,9 @@ const TLAY = [
     if (c.s) K.T(c.s, W*0.23, H*0.9, W*0.42, 60*s, '#111111', {fam:'black'}); },
   /* 13 minimal circle */ (K, c, P) => { const {W, H, s} = K; K.bg(P.bg2); const D = H*0.56;
     K.E(W/2 - D/2 - 10*s, H*0.2 - 10*s, D + 20*s, D + 20*s, P.acc); K.I(c.pic, 0, W/2 - D/2, H*0.2, D, D, {shape:'circle', look:c.look || 'clean'});
-    K.T(c.tag || c.s || '', W/2, H*0.1, W*0.8, 46*s, P.bg === '#FFFFFF' ? '#0F172A' : P.bg, {fam:'sans', weight:'800', ls:10*s});
-    K.T(c.t[0], W*0.2, H*0.48, W*0.34, 150*s, P.bg === '#FFFFFF' ? '#0F172A' : P.bg, {fam:'anton'}); K.T(c.t[1] || '', W*0.8, H*0.48, W*0.34, 150*s, P.bg === '#FFFFFF' ? '#0F172A' : P.bg, {fam:'anton'});
-    K.T(c.t[2] || c.s || '', W/2, H*0.9, W*0.9, 84*s, P.bg === '#FFFFFF' ? '#0F172A' : P.bg, {fam:'black'}); }];
+    K.T(c.tag || c.s || '', W/2, H*0.1, W*0.8, 46*s, tzPickInk(P.bg === '#FFFFFF' ? '#0F172A' : P.bg, P.bg2), {fam:'sans', weight:'800', ls:10*s});
+    const sw2 = (W - D)/2 - 70*s; K.T(c.t[0], (W - D)/4 - 6*s, H*0.48, sw2, 150*s, tzPickInk(P.bg === '#FFFFFF' ? '#0F172A' : P.bg, P.bg2), {fam:'anton'}); K.T(c.t[1] || '', W - (W - D)/4 + 6*s, H*0.48, sw2, 150*s, tzPickInk(P.bg === '#FFFFFF' ? '#0F172A' : P.bg, P.bg2), {fam:'anton'});
+    K.T(c.t[2] || (c.tag ? c.s : '') || '', W/2, H*0.9, W*0.9, 84*s, tzPickInk(P.bg === '#FFFFFF' ? '#0F172A' : P.bg, P.bg2), {fam:'black'}); }];
 /* content for every YouTube sub-category: [name, words, small line, tag, number, AI picture, real picture, emoji, second AI picture, second real picture] */
 const YT_FILL = {
   react:[['First time eating Isombe', ['MY FIRST', 'ISOMBE!'], 'honest reaction', 'REACTION', '', 'food:8', 'food:9', '😋'],
@@ -7006,7 +7016,7 @@ const VLAY = [
     if (c.tag){ K.R(W*0.6, H*0.04, W*0.34, 80*s, ink); K.T(c.tag, W*0.77, H*0.04 + 40*s, W*0.3, 36*s, inkOn(ink), {fam:'anton', ls:4*s}); }
     K.M(c.t.join(' '), W*0.08, H*0.72, W*0.84, 96*s, ink, {align:'left', fam:'anton', maxLines:2, lh:1.0});
     if (c.s) K.T(c.s, W*0.08, H*0.94, W*0.6, 36*s, ink, {align:'left', fam:'sans', weight:'700'});
-    if (c.price) K.T(c.price, W*0.92, H*0.94, W*0.4, 60*s, P.acc2, {align:'right', fam:'anton'}); },
+    if (c.price) K.T(c.price, W*0.92, H*0.875, W*0.4, 60*s, P.acc2, {align:'right', fam:'anton'}); },   // v125b: above the corner mark
   /* 4 giant sideways word, photo on the right */ (K, c, P) => { const {W, H, s} = K; K.bg(P.bg); K.I(c.pic, 0, W*0.3, 0, W*0.7, H, {look:c.look || 'moody'});
     K.T(c.t[0], W*0.15, H*0.5, H*0.94, Math.min(W*0.26, 260*s), P.acc, {fam:'anton', rot:-90});
     if (c.t[1]) K.T(c.t[1], W*0.65, H*0.86, W*0.62, 100*s, '#ffffff', {fam:'anton', stroke:'#000000', sw:8});
@@ -7020,12 +7030,13 @@ const VLAY = [
     if (c.s) K.T(c.s, W/2, H*0.94, W*0.86, 32*s, P.txt, {fam:'sans', weight:'700'}); },
   /* 6 giant outline word across the photo */ (K, c, P) => { const {W, H, s} = K; K.I(c.pic, 0, 0, 0, W, H, {look:c.look || 'teal'}); K.R(0, 0, W, H, 'rgba(0,0,0,0.3)');
     K.T(c.t[0], W/2, H*0.5, W*0.96, 300*s, 'rgba(0,0,0,0)', {fam:'anton', stroke:'#ffffff', sw:6});
-    if (c.t[1]) K.T(c.t[1], W/2, H*0.64, W*0.9, 90*s, P.acc, {fam:'anton', ls:6*s});
+    if (c.t[1]) K.T(c.t[1], W/2, H*0.64, W*0.9, 90*s, P.acc, {fam:'anton', ls:6*s, stroke:'#000000', sw:7, tshadow:'rgba(0,0,0,0.6)'});
     if (c.tag) K.T(c.tag, W/2, H*0.08, W*0.86, 32*s, '#ffffff', {fam:'sans', weight:'800', ls:12*s});
     if (c.s) K.T(c.s, W/2, H*0.92, W*0.86, 34*s, '#ffffff', {fam:'sans', weight:'700', ls:6*s}); },
   /* 7 magazine cover */ (K, c, P) => { const {W, H, s} = K; K.I(c.pic, 0, 0, 0, W, H, {look:c.look || 'clean'}); K.G(0, 0, W, H*0.3, 'rgba(0,0,0,0.35)', 'rgba(0,0,0,0)');
     K.T(c.tag || 'KIGALI', W/2, H*0.09, W*0.94, 220*s, '#ffffff', {fam:'dserif'});
-    (c.lines || [c.s || '', 'NEW THIS MONTH']).slice(0, 3).forEach((l, i) => K.M(l, W*0.05, H*(0.28 + i*0.15), W*0.36, 48*s, i ? '#ffffff' : P.acc, {align:'left', fam:'sans', weight:'900', maxLines:3, lh:1.1, shadow:true}));
+    K.G(0, H*0.22, W*0.55, H*0.5, 'rgba(0,0,0,0.5)', 'rgba(0,0,0,0)', {dir:'h'}); K.G(0, H*0.7, W, H*0.3, 'rgba(0,0,0,0)', 'rgba(0,0,0,0.55)');   // v125b: cover lines readable on any photo
+    (c.lines || [c.s || '', 'NEW THIS MONTH']).slice(0, 3).forEach((l, i) => K.M(l, W*0.05, H*(0.28 + i*0.15), W*0.36, 48*s, i ? '#ffffff' : P.acc, {align:'left', fam:'sans', weight:'900', maxLines:3, lh:1.1, tshadow:'rgba(0,0,0,0.75)'}));
     K.M(c.t.join(' '), W*0.05, H*0.84, W*0.7, 84*s, '#ffffff', {align:'left', fam:'dserif', maxLines:2, lh:1.0}); },
   /* 8 tilted polaroid with handwriting */ (K, c, P) => { const {W, H, s} = K; K.bg(P.bg2); for (let i = 0; i < 6; i++) K.R(0, i*H/6, W, 2*s, P.bg, {op:0.15});
     const pw = W*0.74, ph = Math.min(pw*1.15, H*0.66); K.R(W/2 - pw/2, H*0.08, pw, ph, '#ffffff', {rot:-4, shadow:26}); K.I(c.pic, 0, W/2 - pw/2 + 24*s, H*0.08 + 24*s, pw - 48*s, ph - 130*s, {rot:-4, look:c.look || 'vintage'});
@@ -7435,7 +7446,7 @@ const PS_PRO_NEW = [
     K.I('shoes:0', 0, W*0.6, H*0.19, W*0.35, H*0.345, {r:24*s, look:'bright'});
     K.I('clothes:17', 0, W*0.6, H*0.565, W*0.35, H*0.345, {r:24*s, look:'bright'});
     K.P('Dress · 18,000', W*0.31, H*0.86, W*0.4, 32*s, '#ffffff', '#1A1A1A'); K.P('Shoes · 22,000', W*0.775, H*0.48, W*0.32, 30*s, '#ffffff', '#1A1A1A'); K.P('Bag · 15,000', W*0.775, H*0.855, W*0.32, 30*s, '#ffffff', '#1A1A1A');
-    K.R(0, H*0.94, W, H*0.06, '#1A1A1A'); K.T('ALL 3 FOR 50,000 FRW · DM TO ORDER', W/2, H*0.97, W*0.9, 30*s, '#ffffff', {fam:'sans', weight:'800', ls:4*s}); }},
+    K.R(0, H*0.94, W, H*0.06, '#1A1A1A'); K.T('ALL 3 FOR 50,000 FRW · DM TO ORDER', W*0.04, H*0.97, W*0.68, 30*s, '#ffffff', {align:'left', fam:'sans', weight:'800', ls:3*s}); }},   // v125b: clear of the corner mark
   /* 5. social: new drop countdown story */
   {id:'pro-drop', g:'social', c:'story', n:'New drop countdown', fmt:'story', build:K => { const {W, H, s} = K;
     K.bg('#0F0F12'); K.I('clothes:10', 0, 0, 0, W, H*0.72, {look:'duo', duo:['#0F0F12', '#C6FF3D'], mask:'b', maskS:40, rgb:6}); psA(K, 'flow', 0, H*0.45, W, H*0.55, {cols:['#C6FF3D', '#5B21B6'], n:200, op:0.35}); psA(K, 'grain', 0, 0, W, H, {op:0.3});
@@ -7661,10 +7672,11 @@ const psNew = [];
   K.bg(P.bg); psA(K, 'mesh', 0, 0, W, H, {cols:[P.bg, P.a, P.b], n:6, op:0.5}); psA(K, 'grain', 0, 0, W, H, {op:0.2});
   psA(K, 'agaseke', W*0.05, H*0.14, H*0.42, H*0.42, {cols:['#F3D9A9', '#1C1917', P.b], n:9}); K.I(cat, 0, W*0.05 + H*0.05, H*0.19, H*0.32, H*0.32, {shape:'circle', look:'bright'});
   K.T('★★★★★', W*0.74, H*0.2, W*0.38, 54*s, '#FACC15', {fam:'sans'}); K.M(q, W*0.74, H*0.3, W*0.4, 48*s, P.ink, {fam:'dserif', lh:1.2, maxLines:5});
-  K.T(who, W*0.74, H*0.72, W*0.38, 32*s, P.a, {fam:'sans', weight:'800'}); K.R(0, H*0.86, W, H*0.14, P.a); K.T('THANK YOU FOR TRUSTING US 💛', W/2, H*0.93, W*0.9, 34*s, '#000000', {fam:'sans', weight:'900', ls:3*s}); }}));
+  K.T(who, W*0.74, H*0.72, W*0.38, 32*s, P.a, {fam:'sans', weight:'800'}); K.R(0, H*0.86, W, H*0.14, P.a); K.T('THANK YOU FOR TRUSTING US 💛', W*0.42, H*0.93, W*0.74, 34*s, '#000000', {fam:'sans', weight:'900', ls:3*s}); }}));
 [['WE ARE OPEN', 'clothes:1', 'event'], ['NOW HIRING', 'jobs:0', 'post'], ['NEW MENU', 'food:3', 'post'], ['WE MOVED', 'clothes:10', 'post'], ['THANK YOU', 'salon:1', 'tips']].forEach(([word, cat, c], n) => psNew.push({id:'pro-soc-ann' + n, g:'social', c, n:'Pro announcement: ' + word.toLowerCase(), fmt:'portrait', build:K => { const {W, H, s} = K, P = PSP[n];
   K.bg(P.bg); K.I(cat, 0, 0, 0, W, H*0.8, {look:'bright'}); K.G(0, H*0.5, W, H*0.32, 'rgba(0,0,0,0)', P.bg);
   K.T(word, W/2, H*0.2, W*0.96, 190*s, '#ffffff', {fam:'anton', tshadow:1}); psCut(K, cat, 0, 0, 0, W, H*0.8, {fadeB:0, cshadow:null, cutOnly:true});
+  K.T(word, W/2, H*0.2, W*0.96, 190*s, 'rgba(0,0,0,0)', {fam:'anton', stroke:'rgba(255,255,255,0.9)', sw:3});   // v125b: an outline in front, so the word reads even where the person covers it
   K.R(0, H*0.8, W, H*0.2, P.bg); K.T('Kimironko, KG 11 Ave · from Monday', W/2, H*0.86, W*0.9, 40*s, P.ink, {fam:'sans', weight:'800'}); K.P('DM US OR CALL 0788 123 456', W/2, H*0.93, W*0.8, 34*s, P.a, '#000000'); }}));
 /* ---------------- Product photos ---------------- */
 [['shoes:0', 'Running shoes', '35,000 Frw', 4], ['phones:2', 'Smartphone X', '320,000 Frw', 0], ['clothes:3', 'Linen dress', '28,000 Frw', 1], ['salon:0', 'Hair oil', '8,000 Frw', 2], ['food:5', 'Honey 500g', '6,500 Frw', 3]].forEach(([cat, name, price, pi], n) => psNew.push({id:'pro-prod-pod' + n, g:'product', c:'studio', n:'Pro podium: ' + name.toLowerCase(), fmt:'portrait', build:K => { const {W, H, s} = K, P = PSP[pi];
@@ -7873,7 +7885,7 @@ function aiTitle(K, P, lines, x, y, maxW, size, o){   // stacked title lines wit
   o = o || {};
   if (!o.one && lines.length < 3){ const ws = lines.join(' ').split(/\s+/).filter(Boolean), n = ws.length >= 6 ? 3 : ws.length >= 3 || (ws.length === 2 && ws.join(' ').length > 10) ? 2 : 1;
     if (n > lines.length){ const per = Math.ceil(ws.length/n); lines = []; for (let i = 0; i < ws.length; i += per) lines.push(ws.slice(i, i + per).join(' ')); } }
-  const gap = size*(o.lh || 1.0), y0 = y - gap*(lines.length - 1)/2;
+  const gap = size*(K.boost || 1)*(o.lh || 1.0), y0 = y - gap*(lines.length - 1)/2;   // v125b: bigger words on wide covers keep their spacing
   return lines.map((t, i) => K.T(aiCase(P, t), x, y0 + i*gap, maxW, size, P.txt, Object.assign({fam:P.fam, tg:i === lines.length - 1 && lines.length > 1 ? [P.acc2, P.acc] : P.tg, tgc:P.txt, depth:P.depth, dcol:P.dcol, glow:P.glow, ls:2*K.s}, o.e || {})));
 }
 const aiSub = (K, P, t, x, y, maxW, size, o) => t ? K.T(t, x, y, maxW, size, P.acc2, Object.assign({fam:P.sfam, weight:P.sfam === 'dancing' ? '700' : '700', ls:4*K.s, glow:P.glow}, o || {})) : null;
@@ -8004,23 +8016,23 @@ function aiBuild(tp, K, rb){
   const RL = [
     (K, w, P, c, i) => { const {W, H, s} = K, wd = wideOf(K); K.bg(P.bg);   // split photo + colour panel
       if (wd){ K.I(c, i, W*0.5, 0, W*0.5, H, {look:'clean'}); K.R(0, 0, W*0.52, H, P.bg);
-        K.M(T1(w), W*0.26, H*0.42, W*0.44, 120*s, P.ink, {fam:'anton'}); if (w.sub) K.T(w.sub, W*0.26, H*0.72, W*0.44, 40*s, P.ink, {fam:'sans', weight:'600'}); if (w.tag) K.P(w.tag.toUpperCase(), W*0.26, H*0.86, W*0.3, 34*s, P.acc, '#ffffff'); }
+        K.M(T1(w), W*0.26, H*0.36, W*0.44, 120*s, P.ink, {fam:'anton'}); if (w.sub) K.T(w.sub, W*0.26, H*0.76, W*0.44, 40*s, P.ink, {fam:'sans', weight:'600'}); if (w.tag) K.P(w.tag.toUpperCase(), W*0.26, H*0.86, W*0.3, 34*s, P.acc, '#ffffff'); }
       else { K.I(c, i, 0, 0, W, H*0.6, {look:'clean'}); K.M(T1(w), W/2, H*0.73, W*0.88, 130*s, P.ink, {fam:'anton'}); if (w.sub) K.T(w.sub, W/2, H*0.86, W*0.8, 42*s, P.ink, {fam:'sans', weight:'600'}); if (w.tag) K.P(w.tag.toUpperCase(), W/2, H*0.94, W*0.5, 34*s, P.acc, '#ffffff'); } },
     (K, w, P, c, i) => { const {W, H, s} = K, wd = wideOf(K); K.bg(P.bg);   // full photo + bottom band
       K.I(c, i, 0, 0, W, H, {look:'bright'}); const bh = wd ? H*0.3 : H*0.22; K.R(0, H - bh, W, bh, P.bg, {op:0.94});
       K.T(T1(w), W/2, H - bh*0.58, W*0.9, (wd ? 110 : 96)*s, P.ink, {fam:'anton'}); if (w.sub) K.T(w.sub, W/2, H - bh*0.2, W*0.85, 34*s, P.ink, {fam:'sans', weight:'600'});
       if (w.tag) K.P(w.tag.toUpperCase(), W*0.82, H*0.08, W*0.3, 34*s, P.acc, '#ffffff'); },
     (K, w, P, c, i) => { const {W, H, s} = K, wd = wideOf(K); K.bg('#FFFFFF');   // white frame, serif title
-      if (wd){ K.I(c, i, W*0.04, H*0.08, W*0.46, H*0.84, {look:'matte', bw:3*s, bc:'#111111'}); K.M(w.t, W*0.74, H*0.42, W*0.44, 96*s, '#111111', {fam:'dserif'}); if (w.sub) K.T(w.sub.toUpperCase(), W*0.74, H*0.72, W*0.44, 30*s, P.acc, {fam:'sans', weight:'700', ls:4*s}); }
-      else { K.I(c, i, W*0.08, H*0.06, W*0.84, H*0.62, {look:'matte', bw:3*s, bc:'#111111'}); K.M(w.t, W/2, H*0.79, W*0.86, 100*s, '#111111', {fam:'dserif'}); if (w.sub) K.T(w.sub.toUpperCase(), W/2, H*0.92, W*0.8, 32*s, P.acc, {fam:'sans', weight:'700', ls:5*s}); } },
+      if (wd){ K.I(c, i, W*0.04, H*0.08, W*0.46, H*0.84, {look:'matte', bw:3*s, bc:'#111111'}); K.M(w.t, W*0.74, H*0.42, W*0.44, 96*s, '#111111', {fam:'dserif'}); if (w.sub) K.T(w.sub.toUpperCase(), W*0.74, H*0.72, W*0.44, 30*s, tzInkOnWhite(P.acc), {fam:'sans', weight:'700', ls:4*s}); }
+      else { K.I(c, i, W*0.08, H*0.06, W*0.84, H*0.62, {look:'matte', bw:3*s, bc:'#111111'}); K.M(w.t, W/2, H*0.79, W*0.86, 100*s, '#111111', {fam:'dserif'}); if (w.sub) K.T(w.sub.toUpperCase(), W/2, H*0.92, W*0.8, 32*s, tzInkOnWhite(P.acc), {fam:'sans', weight:'700', ls:5*s}); } },
     (K, w, P, c, i) => { const {W, H, s} = K, wd = wideOf(K); K.bg(P.bg); K.G(0, 0, W, H, P.bg, P.soft, {op:0.25});   // circle photo
       const d = wd ? H*0.8 : Math.min(W*0.7, H*0.48); const cx = wd ? W*0.72 : W/2, cy = wd ? H/2 : H*0.36;
       K.E(cx - d/2 - 12*s, cy - d/2 - 12*s, d + 24*s, d + 24*s, P.acc); K.I(c, i, cx - d/2, cy - d/2, d, d, {shape:'circle', look:'clean'});
-      if (wd){ K.M(T1(w), W*0.3, H*0.42, W*0.5, 110*s, P.ink, {fam:'anton'}); if (w.sub) K.T(w.sub, W*0.3, H*0.72, W*0.5, 38*s, P.ink, {fam:'sans', weight:'600'}); }
+      if (wd){ const tw = Math.max(W*0.3, cx - d/2 - 12*s - 70*s), tc = 40*s + tw/2; K.M(T1(w), tc, H*0.42, tw, 110*s, P.ink, {fam:'anton'}); if (w.sub) K.T(w.sub, tc, H*0.72, tw, 38*s, P.ink, {fam:'sans', weight:'600'}); }
       else { K.M(T1(w), W/2, cy + d/2 + 150*s, W*0.88, 120*s, P.ink, {fam:'anton'}); if (w.sub) K.T(w.sub, W/2, Math.min(H*0.94, cy + d/2 + 290*s), W*0.8, 40*s, P.ink, {fam:'sans', weight:'600'}); } },
     (K, w, P, c, i) => { const {W, H, s} = K, wd = wideOf(K); K.bg('#000000');   // magazine
       K.I(c, i, 0, 0, W, H, {look:'golden'}); K.G(0, 0, W, H*0.45, 'rgba(0,0,0,0.65)', 'rgba(0,0,0,0)');
-      K.T(T1(w), W/2, H*(wd ? 0.2 : 0.12), W*0.92, (wd ? 140 : 150)*s, '#FFFFFF', {fam:'anton'}); if (w.sub) K.T(w.sub.toUpperCase(), W/2, H*(wd ? 0.36 : 0.21), W*0.8, 32*s, P.acc2, {fam:'sans', weight:'700', ls:6*s});
+      K.T(T1(w), W/2, H*(wd ? 0.2 : 0.12), W*0.92, (wd ? 140 : 150)*s, '#FFFFFF', {fam:'anton'}); if (w.sub) K.T(w.sub.toUpperCase(), W/2, H*(wd ? 0.4 : 0.21), W*0.8, 32*s, P.acc2, {fam:'sans', weight:'700', ls:6*s, stroke:'rgba(0,0,0,0.75)', sw:5, tshadow:'rgba(0,0,0,0.7)'});
       if (w.tag) K.P(w.tag, W/2, H*0.92, W*0.5, 36*s, '#FFFFFF', '#111111'); },
     (K, w, P, c, i) => { const {W, H, s} = K, wd = wideOf(K); K.bg(P.bg);   // two photos
       if (wd){ K.I(c, i, 0, 0, W*0.5, H*0.78, {look:'clean'}); K.I(c, i + 1, W*0.5, 0, W*0.5, H*0.78, {look:'clean'}); K.R(W*0.497, 0, W*0.006, H*0.78, '#FFFFFF');
@@ -8037,7 +8049,7 @@ function aiBuild(tp, K, rb){
       K.Y([{x:tx - tw/2, y:ty}, {x:tx - tw/2 + th/2, y:ty - th/2}, {x:tx + tw/2, y:ty - th/2}, {x:tx + tw/2, y:ty + th/2}, {x:tx - tw/2 + th/2, y:ty + th/2}], P.acc2, {stroke:'#ffffff', sw:4*s});
       K.T((w.tag || 'SALE').toUpperCase(), tx + th*0.2, ty, tw*0.8, (wd ? 64 : 70)*s, '#111111', {fam:'anton'});
       if (wd) K.T(T1(w), W*0.3, H*0.86, W*0.55, 70*s, '#FFFFFF', {fam:'anton', stroke:'#111111', sw:8});
-      else { K.M(T1(w), W/2, H*0.85, W*0.88, 96*s, P.bg === '#FFFFFF' ? '#111111' : P.ink === '#FFFFFF' ? '#111111' : P.ink, {fam:'anton'}); if (w.sub) K.T(w.sub, W/2, H*0.95, W*0.8, 34*s, '#333333', {fam:'sans', weight:'600'}); } },
+      else { K.M(T1(w), W/2, H*0.85, W*0.88, 96*s, P.bg === '#FFFFFF' ? '#111111' : P.ink === '#FFFFFF' ? '#111111' : P.ink, {fam:'anton'}); if (w.sub) K.T(w.sub, W/2, H*0.95, W*0.8, 34*s, tzInkOn(P.soft), {fam:'sans', weight:'600'}); } },
     (K, w, P, c, i) => { const {W, H, s} = K, wd = wideOf(K); K.bg('#F3EBDD');   // polaroid
       const pw = wd ? H*0.78 : W*0.72, ph = pw*0.92, px = wd ? W*0.62 : (W - pw)/2, py = wd ? H*0.08 : H*0.08;
       K.I(c, i, px, py, pw, ph, {bw:22*s, bc:'#FFFFFF', ishadow:30, rot:-3, look:'warm'});
@@ -8050,8 +8062,8 @@ function aiBuild(tp, K, rb){
     (K, w, P, c, i) => { const {W, H, s} = K, wd = wideOf(K); K.bg('#FFFFFF');   // minimal
       if (wd){ K.I(c, i, W*0.42, H*0.1, W*0.52, H*0.8, {look:'matte'}); K.T((w.sub || '').toUpperCase(), W*0.22, H*0.32, W*0.36, 26*s, '#888888', {fam:'sans', weight:'700', ls:6*s});
         K.M(w.t, W*0.22, H*0.52, W*0.36, 92*s, '#111111', {fam:'black'}); K.R(W*0.12, H*0.74, W*0.2, 3*s, '#111111'); }
-      else { K.I(c, i, W*0.1, H*0.08, W*0.8, H*0.66, {look:'matte'}); K.T((w.sub || '').toUpperCase(), W/2, H*0.8, W*0.8, 28*s, '#888888', {fam:'sans', weight:'700', ls:6*s});
-        K.M(w.t, W/2, H*0.88, W*0.84, 84*s, '#111111', {fam:'black'}); K.R(W*0.42, H*0.955, W*0.16, 3*s, '#111111'); } },
+      else { K.I(c, i, W*0.1, H*0.06, W*0.8, H*0.6, {look:'matte'}); K.T((w.sub || '').toUpperCase(), W/2, H*0.71, W*0.8, 28*s, '#6B6B6B', {fam:'sans', weight:'700', ls:6*s});
+        K.M(w.t, W/2, H*0.75, W*0.84, 84*s, '#111111', {fam:'black', maxLines:2}); } },   // v125b: two-line titles fit above the corner mark
     (K, w, P, c, i) => { const {W, H, s} = K, wd = wideOf(K); K.bg(P.bg);   // colour fade + call to action
       K.I(c, i, 0, 0, W, H, {look:'duo'}); if (wd) K.G(0, 0, W*0.7, H, P.bg, 'rgba(0,0,0,0)', {dir:'h'}); else K.G(0, H*0.4, W, H*0.6, 'rgba(0,0,0,0)', P.bg);
       if (wd){ K.M(T1(w), W*0.26, H*0.4, W*0.44, 116*s, P.ink, {fam:'anton', align:'center'}); if (w.sub) K.T(w.sub, W*0.26, H*0.66, W*0.44, 36*s, P.ink, {fam:'sans', weight:'600'}); if (w.tag) K.P(w.tag.toUpperCase(), W*0.26, H*0.82, W*0.34, 34*s, P.acc, '#ffffff'); }
@@ -8090,7 +8102,7 @@ function aiBuild(tp, K, rb){
       aiSub(K, P, w.sub, wd ? W*0.72 : W/2, wd ? H*0.78 : H*0.92, wd ? W*0.46 : W*0.84, 32*s); },
     (K, w, P, c, i) => { const {W, H, s} = K, wd = wideOf(K); K.bg(P.bg); K.G(0, 0, W, H, P.bg, P.bg2);   // big word behind
       const word = String(w.big || w.t || '').split(/\s|\|/)[0].toUpperCase(); K.T(word, W/2, H*(wd ? 0.5 : 0.36), W*0.98, (wd ? 330 : 300)*s, P.acc, {fam:'anton', op:0.9, glow:P.glow});
-      K.I(c, i, wd ? W*0.3 : W*0.14, wd ? H*0.08 : H*0.1, wd ? W*0.4 : W*0.72, wd ? H*0.84 : H*0.56, {look:P.look, cutout:true});
+      K.I(c, i, wd ? W*0.3 : W*0.14, wd ? H*0.08 : H*0.1, wd ? W*0.4 : W*0.72, wd ? H*0.84 : H*0.56, {look:P.look, cutout:true, mask:'bs', maskS:28});   // v125b: soft edges, so the big word shows even when the photo is not cut out
       if (wd) aiSub(K, P, w.t, W/2, H*0.92, W*0.6, 40*s); else { AT(K, P, w, W/2, H*0.79, W*0.9, 118*s); aiSub(K, P, w.sub, W/2, H*0.92, W*0.84, 34*s); } },
     (K, w, P, c, i) => { const {W, H, s} = K, wd = wideOf(K); K.bg(P.bg); aiFx(K, 0, 0, W, H, 'mesh', P.acc, P.bg2, {op:0.6});   // tilted glow frame
       const fx = wd ? W*0.52 : W*0.16, fy = wd ? H*0.12 : H*0.08, fw = wd ? W*0.4 : W*0.68, fh = wd ? H*0.76 : H*0.54;
@@ -8222,7 +8234,7 @@ function aiBuild(tp, K, rb){
       const t = {id, g, c:w.sub, n:w.n, fmt, only:kind === 'ai' ? 'ai' : 'photo', pro:kind === 'real' ? k % 3 === 2 : k % 2 === 1,
         build:K => { const w2 = {t:w.t, sub:w.line, tag:w.tag, big:w.big, ba:w.sub === 'ba'}, cat = w.cat;
           const ar = K.W/K.H, boost = ar > 2.2 ? 1.4 : ar > 1.6 ? 1.12 : 1;   // very wide covers and thumbnails: bigger words
-          if (boost > 1){ const T0 = K.T, M0 = K.M; K.T = (a, b, c2, d, e, f, o) => T0(a, b, c2, d, e*boost, f, o); K.M = (a, b, c2, d, e, f, o) => M0(a, b, c2, d, e*boost, f, o); }
+          if (boost > 1){ K.boost = boost; const T0 = K.T, M0 = K.M; K.T = (a, b, c2, d, e, f, o) => T0(a, b, c2, d, e*boost, f, o); K.M = (a, b, c2, d, e, f, o) => M0(a, b, c2, d, e*boost, f, o); }
           if (fmt === 'banner' && k === 9){ if (kind === 'ai') AL[1](K, w2, AIT_STYLE[AP[k % AP.length]], cat, slot); else RL[4](K, w2, RP[k % RP.length], cat, slot); return; }   // YouTube banners: words in the middle (phones show only the middle)
           if (g === 'layout'){ const [n, st] = (kind === 'ai' ? COL_A : COL_R)[k]; collage(K, w2, cat, slot, n, st, kind === 'ai', kind === 'ai' ? AIT_STYLE[AP[k % AP.length]] : null); return; }
           if (kind === 'ai') AL[k](K, w2, AIT_STYLE[AP[k % AP.length]], cat, slot); else RL[k](K, w2, RP[k % RP.length], cat, slot); }};
@@ -10546,7 +10558,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-26a';
+const TZ_BUILD = 'tangaza-2026-12-27a';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
