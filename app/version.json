@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "c48102e23e71",
+ "pack": "040d6f35f115",
  "packUrl": "app/pack.zip",
  "packMB": 1.68,
  "packMinCode": 6,
- "build": "tangaza-2026-12-27a",
+ "build": "tangaza-2026-12-27b",
  "apkDate": "2026-12-16",
- "notes": "v125b: Photo Studio check with real photos \u2014 words no longer run under photos (circle layouts), readable small lines and neon words, magazine cover lines readable, prices and lines moved clear of the free mark, the free mark now moves to an empty corner so it never covers words, fixed overlapping titles on wide covers, outline word in front on announcement posts"
+ "notes": "v125c: tapping a photo picks the photo (not the colour shade on top of it); 6 more YouTube templates for News, Church & sermons, Sports"
 }
