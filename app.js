@@ -10599,7 +10599,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-27b';
+const TZ_BUILD = 'tangaza-2026-12-27c';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -11614,6 +11614,7 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
   const priceT = p => { p = String(p || '').trim(); if (!p) return ''; try { return fmtPrice(p); } catch(e){ return p; } };
   function footer(K, y, h, fg, pb, pf, w, band){
     const {W, s} = K, S = shop(), cy = y + h/2, pr = priceT(w.price), l2 = [S.phone && ('📞 ' + S.phone), S.loc && ('📍 ' + S.loc)].filter(Boolean).join('   ');
+    if (!pr && !S.biz && !l2 && !S.momo) return;   // v125b: nothing to show → no empty band
     if (band) K.R(0, y, W, h, band);
     const right = pr || S.momo, lw = right ? W*0.56 : W - 100*s, lx = right ? 50*s : W/2, al = right ? 'left' : 'center';
     if (S.biz) K.T(S.biz, lx, l2 ? cy - 22*s : cy, lw, 46*s, fg, {align:al, weight:'800'});
@@ -11626,6 +11627,7 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
      and the bottom-right corner stays free for the small "Made with Tangaza" mark */
   function foot2(K, y, h, c){
     const {W, s} = K, S = shop(), pr = c.noPrice ? '' : priceT(c.w.price), L = [];
+    if (!pr && !S.biz && !S.phone && !S.loc && !S.momo) return;   // v125b: nothing to show → no empty band or card
     if (c.band) K.R(0, y, W, h, c.band);
     if (c.line) K.R(50*s, y, W - 100*s, 3*s, c.line);
     if (S.biz) L.push([S.biz, 46, c.fg, '800']);
@@ -11637,7 +11639,7 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
     L.forEach(([t, z, col, wt]) => { K.T(t, 50*s, yy + z*s/2, lw, z*s, col, {align:'left', weight:wt}); yy += z*s + gap; });
     if (pr) K.P(pr, W - 50*s - 190*s, y + Math.min(h*0.38, 72*s), 380*s, 46*s, c.pb, c.pf, c.pk ? {kind:c.pk} : null);
   }
-  const FH = K => (K.tall ? 250 : 185)*K.s;
+  const FH = K => { const S = shop(), none = !S.biz && !S.phone && !S.loc && !S.momo && !String((MP.magic && MP.magic.price) || '').trim(); return (none ? 70 : (K.tall ? 250 : 185))*K.s; };   // v125b: no shop details → the photos take the space
   const sq = (c, k) => { const z = Math.min(c.w, c.h)*(k || 1); return {x:c.x + (c.w - z)/2, y:c.y + (c.h - z)/2, w:z, h:z}; };
   const LOOKS = [
     /* ---- v124c: new looks made to sell ---- */
