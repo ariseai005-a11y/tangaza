@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "73617c515705",
+ "pack": "f1177a895779",
  "packUrl": "app/pack.zip",
- "packMB": 1.66,
+ "packMB": 1.68,
  "packMinCode": 6,
- "build": "tangaza-2026-12-25c",
+ "build": "tangaza-2026-12-26a",
  "apkDate": "2026-12-16",
- "notes": "Word colours fixed in dark and light (measured)"
+ "notes": "v125: cleaner people cut-outs + Smooth edges, Blur the background, Edge light, attention stickers, Small view, YouTube size in poster maker, 4 new thumbnail templates; plus v124i: faster Designs tab, freeze fix (shadow+fade), Shadow & fade for any item, Draw & paint, drawing AI helper"
 }

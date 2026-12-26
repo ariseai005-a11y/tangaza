@@ -2174,6 +2174,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
         <button class="chip" data-fmt="portrait" aria-pressed="false">Facebook / Instagram portrait</button>
         <button class="chip" data-fmt="fbpost" aria-pressed="false">Facebook post</button>
         <button class="chip" data-fmt="fbcover" aria-pressed="false">Facebook cover</button>
+        <button class="chip" data-fmt="thumb" aria-pressed="false">YouTube thumbnail</button>
         <button class="chip" data-fmt="profile" aria-pressed="false">WhatsApp profile</button>
         <button class="chip" data-fmt="banner" aria-pressed="false">Banner</button>
         <button class="chip" data-fmt="card" aria-pressed="false">Business card</button>
@@ -2211,6 +2212,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
     <div class="st-title"><span class="st-logo">T</span><span>Tanga<i>za</i> <b class="st-hide-m">Studio</b></span><span class="st-size st-hide-m" id="stSize"></span></div>
     <button class="st-ic" data-tool="undo" id="stUndo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5 M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
     <button class="st-ic" data-tool="redo" id="stRedo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5 M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+    <button class="st-ic" id="stSmall" type="button" title="Small view: see it as small as people see it on YouTube and WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
     <button class="st-btn aiTopBtn" data-drawer="aimake" title="Write what you want — the free AI makes it">✨<span class="lgT">AI creator</span><span class="smT">AI</span></button>
     <button class="st-btn light" id="stFile" type="button" title="File: save, copy, download in any format">📄<span>File</span></button>
     <button class="st-btn light projTop" data-projshow="1" title="My projects — saved by themselves">📁<span class="st-hide-m">Projects</span><span class="projState st-hide-m"></span></button>
@@ -2232,7 +2234,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
       <button data-drawer="aimake"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>AI picture</button>
       <button data-drawer="colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-1.1-1-1.4-1-2.4 0-.9.7-1.5 1.6-1.5H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z M7.5 11h.01 M10 7h.01 M15 7h.01"/></svg>Colours</button>
       <button data-drawer="bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-1.1-1-1.4-1-2.4 0-.9.7-1.5 1.6-1.5H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3z M7.5 11h.01 M10 7h.01 M15 7h.01"/></svg>Background</button>
-      <button data-drawer="draw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg>Draw</button>
+      <button data-drawer="draw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg>Draw &amp; paint</button>
       <button data-drawer="post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H8l-4 4z M8 9h8 M8 12h5"/></svg>Post</button>
       <button data-drawer="layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 6-10 6L2 8z M2 16l10 6 10-6 M2 12l10 6 10-6"/></svg>Layers</button>
     </nav>
@@ -2269,13 +2271,13 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=8f8f5fc2f0';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=8f8f5fc2f0&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=fea03be79e';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=fea03be79e&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 
 <script>
 /* v123: short words under the editor icons, so everyone knows what each button does (Mardochee asked).
    Works in the poster editor and in Photo Studio: every icon-only tool button gets one short, familiar word. */
 (function(){
-  const SHORT = {'Flip sideways':'Flip', 'Position, rotate, flip, layers':'Position', 'Shadow — left, right, up or down':'Shadow',
+  const SHORT = {'Flip sideways':'Flip', 'Position, rotate, flip, layers':'Position', 'Shadow — left, right, up or down':'Shadow', 'Shadow & fade — for anything you select':'Shadow & fade',
     'Transparency':'Transparency', 'Bring to front':'To front', 'Bring forward':'Forward', 'Send backward':'Backward', 'Send to back':'To back',
     'Duplicate (Ctrl+D)':'Copy', 'Lock':'Lock', 'Unlock':'Unlock', 'Delete':'Delete', 'Align left':'Left', 'Centre':'Centre', 'Align right':'Right',
     'Show all the tools':'All tools', 'Clear the choice':'Deselect', 'Join them so they move together':'Group',
@@ -2359,14 +2361,14 @@ label.tb.col span.tbL,.st-toolbar label.tb.col span.tbL{width:auto!important;hei
 [data-theme=dark] #studio .st-drawer,[data-theme=dark] #studio .st-toolbar{scrollbar-color:#3A4B44 transparent}
 
 /* v124h: contrast fixes found by measuring every word (dark mode) */
-[data-theme=dark] #studio .st-drawer .st-tile:not([style*="background"]):has(> b),[data-theme=dark] #studio .st-drawer .st-tile:not([style*="background"]):has(> b):hover{background:var(--dkP)!important;border-color:var(--dkB)!important;color:#18191B!important}   /* text-style previews keep their real colours on paper */
-[data-theme=dark] #studio .st-drawer .st-tile:has(> b) small,[data-theme=dark] #studio .st-drawer .st-tile:has(> b) span{color:#4B5563!important}
+[data-theme=dark] #studio .st-drawer .st-styles .st-tile:not([style*="background"]),[data-theme=dark] #studio .st-drawer .st-styles .st-tile:not([style*="background"]):hover,[data-theme=dark] #studio .st-drawer .st-grid2 > .st-tile:has(> b):not([style*="background"]){background:var(--dkP)!important;border-color:var(--dkB)!important;color:#18191B!important}   /* text-style previews keep their real colours on paper */
+[data-theme=dark] #studio .st-drawer .st-styles .st-tile small,[data-theme=dark] #studio .st-drawer .st-styles .st-tile span{color:#4B5563!important}
 [data-theme=dark] #studio .st-drawer .pic-empty{background:color-mix(in srgb,#8B5CF6 16%,var(--dk1))!important;border-color:#5B3FA8!important;color:var(--dkT)!important}
 [data-theme=dark] #studio .st-drawer .pic-empty b{color:#fff}
 [data-theme=dark] #studio .st-drawer .st-upload{color:#fff!important}
 [data-theme=dark] #studio .st-drawer .col-sw em,[data-theme=dark] #studio .st-drawer .pw-meta,[data-theme=dark] #studio .st-drawer .pw-meta span{color:var(--dkM)!important}
 #studio .ps-row.on .ps-grip{color:#DCE6FF}
-[data-theme=dark] #studio .st-drawer .st-tile:has(> b) > b{color:#18191B}   /* the night theme made all bold words light; previews keep their own colours */
+[data-theme=dark] #studio .st-drawer .st-styles .st-tile > b,[data-theme=dark] #studio .st-drawer .st-grid2 > .st-tile:not([style*="background"]) > b{color:#18191B}   /* the night theme made all bold words light; previews keep their own colours */
 [data-theme=dark] #studio .st-toolbar .tb.wide:not(.green):not(.primary),[data-theme=dark] #studio .st-toolbar .tb.pen,[data-theme=dark] #studio .st-toolbar .tb.col{background:var(--dk2)!important;color:var(--dkT)!important;border:1px solid var(--dkB)!important}
 [data-theme=dark] #studio .st-toolbar .tb.pen[aria-pressed=true],[data-theme=dark] #studio .st-toolbar .tb.wide[aria-pressed=true]:not(.green){background:color-mix(in srgb,#8B5CF6 25%,var(--dk2))!important;border-color:#A78BFA!important;color:#fff!important}
 [data-theme=dark] #studio .st-toolbar .tb.pen .tbL,[data-theme=dark] #studio .st-toolbar .tb.wide .tbL{color:var(--dkT)!important}
@@ -2384,6 +2386,62 @@ label.tb.col span.tbL,.st-toolbar label.tb.col span.tbL{width:auto!important;hei
 .pw-tabs button[aria-selected=true],.pw-tabs button[aria-selected=true] span{color:#0B6E4F}
 [data-theme=dark] #studio .st-drawer .pw-tabs button[aria-selected=true],[data-theme=dark] #studio .st-drawer .pw-tabs button[aria-selected=true] span{background:color-mix(in srgb,#8B5CF6 22%,var(--dk2))!important;border-color:#A78BFA!important;color:#fff!important}
 .ps-card small,.ps-card small span{color:#5F6368}
+
+/* v124i: dark look for the Shadow & fade panel (tabs, direction pad, dial, ready-made looks) */
+[data-theme=dark] #studio .st-drawer .sh-tabs button,[data-theme=dark] #studio .st-drawer .sh-pad button,[data-theme=dark] #studio .st-drawer .sh-looks button{background:var(--dk2)!important;border:1px solid var(--dkB)!important;color:var(--dkT)!important}
+[data-theme=dark] #studio .st-drawer .sh-tabs button:hover,[data-theme=dark] #studio .st-drawer .sh-pad button:hover,[data-theme=dark] #studio .st-drawer .sh-looks button:hover{border-color:#8B5CF6!important;background:var(--dk3)!important}
+[data-theme=dark] #studio .st-drawer .sh-tabs button[aria-pressed=true],[data-theme=dark] #studio .st-drawer .sh-pad button[aria-pressed=true]{background:#8B5CF6!important;border-color:#A78BFA!important;color:#fff!important}
+[data-theme=dark] #studio .st-drawer .sh-dial{background:radial-gradient(circle,var(--dk2) 55%,#2A2250 56%)!important;box-shadow:inset 0 0 0 2px #5B3FA8!important}
+
+[data-theme=dark] #studio .st-drawer .learn-list button{background:var(--dk2)!important;border:1px solid var(--dkB)!important;color:var(--dkT)!important}
+[data-theme=dark] #studio .st-drawer .learn-list button b{color:var(--dkT)!important}[data-theme=dark] #studio .st-drawer .learn-list button small{color:var(--dkM)!important}
+[data-theme=dark] #studio .st-drawer .learn-list button:hover{border-color:#8B5CF6!important;background:var(--dk3)!important}
+.learn-list button small{color:#5F6368}
+
+/* v124i: Draw & paint — mode switch, AI helper card and the helper bar over the poster */
+#studio .st-drawer .dr-mode{margin:4px 0 10px}
+#studio .st-drawer .dai-card{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:0 0 10px;border-radius:14px;border:1px solid #DDD6FE;background:linear-gradient(135deg,#F5F3FF,#FDF4FF)}
+#studio .st-drawer .dai-card b{display:block;font-size:14px;color:#4C1D95}
+#studio .st-drawer .dai-card small{display:block;font-size:12px;line-height:1.35;color:#5B4B7A;margin-top:2px}
+#studio .st-drawer .dai-tog{flex:0 0 auto;min-width:58px;padding:8px 12px;border-radius:999px;border:1.5px solid #C4B5FD;background:#fff;color:#5B21B6;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+#studio .st-drawer .dai-tog[aria-pressed=true]{background:#7C3AED;border-color:#7C3AED;color:#fff}
+#studio .st-main{position:relative}
+#daiBar{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:min(680px,calc(100% - 24px));padding:10px 12px;border-radius:16px;background:#fff;color:#18191B;box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 1px rgba(124,58,237,.25)}
+#daiBar[hidden]{display:none}
+#daiBar b{font-size:13px;color:#5B21B6;margin-right:2px}
+#daiBar .dai-q,#daiBar .dai-wait{font-size:13px;color:#44403C}
+#daiBar button{font:inherit;font-size:13px;font-weight:700;padding:7px 11px;border-radius:999px;border:1px solid #E5E7EB;background:#F9FAFB;color:#18191B;cursor:pointer}
+#daiBar button[aria-pressed=true]{border-color:#7C3AED;background:#EDE9FE;color:#4C1D95}
+#daiBar .dai-shape{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+#daiBar .dai-go{background:#7C3AED;border-color:#7C3AED;color:#fff}
+#daiBar .dai-in{font:inherit;font-size:13px;padding:7px 10px;border-radius:999px;border:1px solid #D1D5DB;min-width:130px;flex:1;color:#18191B;background:#fff}
+#daiBar .dai-x{margin-left:auto;background:transparent;border-color:transparent;color:#6B7280;padding:6px 8px}
+[data-theme=dark] #studio .st-drawer .dai-card{background:linear-gradient(135deg,#221A3D,#2A1733);border-color:#4C3A8A}
+[data-theme=dark] #studio .st-drawer .dai-card b{color:#E9D5FF}[data-theme=dark] #studio .st-drawer .dai-card small{color:#C9BEDF!important}
+[data-theme=dark] #studio .st-drawer .dai-tog{background:var(--dk2);color:#E9D5FF;border-color:#6D5BB0}
+[data-theme=dark] #studio .st-drawer .dai-tog[aria-pressed=true]{background:#7C3AED;color:#fff;border-color:#7C3AED}
+[data-theme=dark] #daiBar{background:#16201C;color:#E7ECE9;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 1px #4C3A8A}
+[data-theme=dark] #daiBar b{color:#D8B4FE}[data-theme=dark] #daiBar .dai-q,[data-theme=dark] #daiBar .dai-wait{color:#C8D3CD}
+[data-theme=dark] #daiBar button{background:#1C2823;border-color:#2E3D37;color:#E7ECE9}
+[data-theme=dark] #daiBar button[aria-pressed=true]{background:#3B2A6B;border-color:#A78BFA;color:#fff}
+[data-theme=dark] #daiBar .dai-shape{background:#123227;border-color:#1F6B4F;color:#A7F3D0}
+[data-theme=dark] #daiBar .dai-go{background:#7C3AED;border-color:#7C3AED;color:#fff}
+[data-theme=dark] #daiBar .dai-in{background:#0F1714;border-color:#2E3D37;color:#E7ECE9}
+[data-theme=dark] #daiBar .dai-x{background:transparent;color:#9FB0A8}
+@media(max-width:760px){#daiBar{bottom:12px;padding:8px 10px}#daiBar .dai-in{min-width:100px}}
+
+/* v125: small view, attention stickers */
+#tzSmall{position:fixed;inset:0;z-index:420;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:14px}#tzSmall[hidden]{display:none}
+#tzSmall .tzs-card{position:relative;background:#fff;color:#18191B;border-radius:18px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:18px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#tzSmall h3{margin:0 0 6px;font:800 19px system-ui,sans-serif}#tzSmall .tzs-p{margin:0 0 12px;color:#4B5563;font:500 14px/1.45 system-ui,sans-serif}
+#tzSmall .tzs-x{position:absolute;right:10px;top:8px;border:0;background:#F3F4F6;color:#18191B;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+#tzSmall .tzs-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;padding:12px;border-radius:12px;background:#F9FAFB;margin-bottom:10px}
+#tzSmall .tzs-dark{background:#0F0F0F}#tzSmall figure{margin:0;display:flex;flex-direction:column;gap:5px}#tzSmall figure img{border-radius:8px;display:block}
+#tzSmall figcaption{font:600 11.5px system-ui,sans-serif;color:#4B5563;max-width:230px}#tzSmall .tzs-dark figcaption{color:#D1D5DB}
+.st-tile.tz-stk img{width:100%;height:56px;object-fit:contain;background:repeating-conic-gradient(#e9e9e9 0 25%,#fff 0 50%) 0 0/14px 14px;border-radius:8px}
+[data-theme=dark] #tzSmall .tzs-card{background:#16201C;color:#E7ECE9}[data-theme=dark] #tzSmall .tzs-p{color:#B9C6C0}[data-theme=dark] #tzSmall .tzs-row:not(.tzs-dark){background:#24332D}
+[data-theme=dark] #tzSmall .tzs-row:not(.tzs-dark) figcaption{color:#C9D3CE}[data-theme=dark] #tzSmall .tzs-x{background:#24332D;color:#E7ECE9}
+@media(max-width:899px){[data-theme=dark] #studio .st-dh{background:var(--dk1,#16201C)}}   /* v125: phone panel title stayed white in dark mode */
 </style>
 </body>
 </html>
