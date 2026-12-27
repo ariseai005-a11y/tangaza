@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "b41878c5564d",
+ "pack": "9ac9dd2a7a85",
  "packUrl": "app/pack.zip",
  "packMB": 1.7,
  "packMinCode": 6,
- "build": "/mnt/user-data/outputs/Tangaza.html",
+ "build": "tangaza-2026-12-27e",
  "apkDate": "2026-12-16",
  "notes": "v127: Tangaza logo first (home), Back closes every window, Every size redrawn by the design, zip of all sizes, YouTube channel banner, safe-area guides, YouTube 2 MB rule, readable words, layout fixes"
 }
