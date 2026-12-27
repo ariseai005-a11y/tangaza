@@ -2213,6 +2213,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
     <button class="st-ic" data-tool="undo" id="stUndo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5 M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
     <button class="st-ic" data-tool="redo" id="stRedo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5 M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
     <button class="st-ic" id="stSmall" type="button" title="Small view: see it as small as people see it on YouTube and WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button class="st-ic" id="stAll" type="button" title="Every size: post, status, cover, thumbnail and banner from this design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/></svg></button>
     <button class="st-btn aiTopBtn" data-drawer="aimake" title="Write what you want — the free AI makes it">✨<span class="lgT">AI creator</span><span class="smT">AI</span></button>
     <button class="st-btn light" id="stFile" type="button" title="File: save, copy, download in any format">📄<span>File</span></button>
     <button class="st-btn light projTop" data-projshow="1" title="My projects — saved by themselves">📁<span class="st-hide-m">Projects</span><span class="projState st-hide-m"></span></button>
@@ -2271,7 +2272,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=f762693acd';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=f762693acd&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=976286d5f1';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=976286d5f1&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 
 <script>
 /* v123: short words under the editor icons, so everyone knows what each button does (Mardochee asked).
@@ -2442,6 +2443,26 @@ label.tb.col span.tbL,.st-toolbar label.tb.col span.tbL{width:auto!important;hei
 [data-theme=dark] #tzSmall .tzs-card{background:#16201C;color:#E7ECE9}[data-theme=dark] #tzSmall .tzs-p{color:#B9C6C0}[data-theme=dark] #tzSmall .tzs-row:not(.tzs-dark){background:#24332D}
 [data-theme=dark] #tzSmall .tzs-row:not(.tzs-dark) figcaption{color:#C9D3CE}[data-theme=dark] #tzSmall .tzs-x{background:#24332D;color:#E7ECE9}
 @media(max-width:899px){[data-theme=dark] #studio .st-dh{background:var(--dk1,#16201C)}}   /* v125: phone panel title stayed white in dark mode */
+
+/* v126: windows for Every size and Series maker; words warning; small internet note on phones */
+.tzm{position:fixed;inset:0;z-index:420;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px}.tzm[hidden]{display:none}
+.tzm .tzm-card{position:relative;background:#fff;color:#18191B;border-radius:18px;max-width:980px;width:100%;max-height:92vh;overflow:auto;padding:18px 16px 16px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.tzm h3{margin:0 0 6px;font:800 19px system-ui,sans-serif}.tzm .tzs-p{margin:0 0 12px;color:#4B5563;font:500 14px/1.45 system-ui,sans-serif}
+.tzm .tzs-x{position:absolute;right:10px;top:8px;border:0;background:#F3F4F6;color:#18191B;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
+.tzm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.tzm-fig{margin:0;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.tzm-fig img{width:100%;height:170px;object-fit:contain;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:8px}
+.tzm-fig figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font:700 13.5px system-ui,sans-serif}.tzm-fig small{color:#5F6368;font-weight:600}
+.tzm-btns{display:flex;gap:6px}.tzm-b{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #D1D5DB;background:#fff;color:#18191B;border-radius:10px;padding:9px 6px;font:700 13px system-ui,sans-serif;cursor:pointer;min-height:40px}
+.tzm-b.tzm-g{background:#0B6E4F;border-color:#0B6E4F;color:#fff}.tzm-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}
+.tzm-row label{display:flex;flex-direction:column;gap:4px;font:700 12.5px system-ui,sans-serif;color:#374151}.tzm-row select,.tzm-row input{min-height:40px;border:1px solid #D1D5DB;border-radius:10px;padding:6px 10px;font:600 14px system-ui,sans-serif;background:#fff;color:#18191B;max-width:200px}
+.tzm-row .tzm-b{flex:0 0 auto;padding:9px 16px}
+[data-theme=dark] .tzm .tzm-card{background:#16201C;color:#E7ECE9}[data-theme=dark] .tzm .tzs-p{color:#B9C6C0}[data-theme=dark] .tzm-fig{background:#1C2823;border-color:#2E3D37}
+[data-theme=dark] .tzm-fig small{color:#B9C6C0}[data-theme=dark] .tzm-b:not(.tzm-g){background:#24332D;border-color:#2E3D37;color:#E7ECE9}[data-theme=dark] .tzm .tzs-x{background:#24332D;color:#E7ECE9}
+[data-theme=dark] .tzm-row label{color:#C9D3CE}[data-theme=dark] .tzm-row select,[data-theme=dark] .tzm-row input{background:#24332D;border-color:#2E3D37;color:#E7ECE9}
+#tzRead{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:8px;background:#FFF7E0;color:#3B2A00;border:2px solid #F59E0B;border-radius:999px;padding:6px 6px 6px 14px;font:700 13px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);white-space:nowrap;max-width:94%}
+#tzRead[hidden]{display:none}#tzRead button{border:0;border-radius:999px;background:#0B6E4F;color:#fff;font:800 13px system-ui,sans-serif;padding:7px 12px;cursor:pointer}#tzRead button.x{background:transparent;color:#3B2A00;font-size:18px;padding:2px 8px}
+#tzRead span{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){#pixNote{bottom:70px;padding:8px 34px 8px 12px;font-size:12.5px;border-radius:12px;display:flex;align-items:center;gap:8px}#pixNote span{display:none}#pixNote b{display:inline;margin:0;flex:1;font-size:12.5px}#pixNote button:not(.x){padding:6px 10px;font-size:12.5px;margin:0;white-space:nowrap}}
 </style>
 </body>
 </html>

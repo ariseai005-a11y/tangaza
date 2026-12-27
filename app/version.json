@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "67e230702714",
+ "pack": "6a24e9f8ce31",
  "packUrl": "app/pack.zip",
- "packMB": 1.68,
+ "packMB": 1.69,
  "packMinCode": 6,
- "build": "tangaza-2026-12-27c",
+ "build": "tangaza-2026-12-27d",
  "apkDate": "2026-12-16",
- "notes": "v125d: Magic Post \u2014 when there are no shop details, no empty footer band; the photos use the space"
+ "notes": "v126: smart crop by face (own photos keep faces in the frame), Every size (post, status, cover, thumbnail, banner from one design), Series maker (EPISODE 1 \u2192 2, 3, 4 with own photo each), hard-to-read words warning with one-tap fix, sticker colours; event designs keep their art on wide sizes; small internet message on phones; no empty Showroom card; cut-out AI gets ready sooner on Wi-Fi"
 }
