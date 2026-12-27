@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "9ac9dd2a7a85",
+ "pack": "e8e86a550f65",
  "packUrl": "app/pack.zip",
  "packMB": 1.7,
  "packMinCode": 6,
- "build": "tangaza-2026-12-27e",
+ "build": "tangaza-2026-12-27f",
  "apkDate": "2026-12-16",
- "notes": "v127: Tangaza logo first (home), Back closes every window, Every size redrawn by the design, zip of all sizes, YouTube channel banner, safe-area guides, YouTube 2 MB rule, readable words, layout fixes"
+ "notes": "v128: clear start (no AI panel by itself, tip at the bottom), Your words form, names under View and Sizes icons, small internet message, file names from the title, guide names inside boxes, Love & Drama label out of YouTube time"
 }

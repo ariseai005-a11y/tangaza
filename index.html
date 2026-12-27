@@ -2272,7 +2272,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=3606b18432';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=3606b18432&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=a74e4f870c';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=a74e4f870c&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 
 <script>
 /* v123: short words under the editor icons, so everyone knows what each button does (Mardochee asked).
@@ -2285,7 +2285,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
     'Erase a logo, change a colour, remove background':'Fix photo', 'Remove the background: keep only the person or product':'Remove BG',
     'Filters, brightness, crop, border':'Adjust', 'Film looks, light and colour':'Looks', 'Outline, shadow, glow, spacing, curve':'Effects',
     'Square':'Square', 'Circle':'Circle', 'Arch':'Arch', 'Fill':'Fill', 'Filled':'Filled', 'No fill (outline only)':'Outline',
-    'Circle behind':'Circle', 'Remove circle':'No circle', 'Colour':'Colour', 'Any colour':'Colour', 'Text colour':'Colour', 'Undo':'Undo', 'Redo':'Redo'};
+    'Circle behind':'Circle', 'Remove circle':'No circle', 'Colour':'Colour', 'Any colour':'Colour', 'Text colour':'Colour', 'Undo':'Undo', 'Redo':'Redo', 'Small view':'View', 'Every size':'Sizes'};
   const TT = w => { try { return trText(w); } catch(e){ return w; } };
   /* the titles may already be translated (Kinyarwanda, French, Swahili): find the English key from the translated title too */
   let REV = null, revLang = '';
@@ -2294,13 +2294,14 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
     return SHORT[t] ? t : SHORT[t.replace(/\s*\(.*\)$/, '')] ? t.replace(/\s*\(.*\)$/, '') : REV[t] || REV[t.replace(/\s*\(.*\)$/, '')] || null; };
   const textOf = b => { let t = ''; b.childNodes.forEach(n => { if (n.nodeType === 3) t += n.textContent; else if (n.nodeType === 1 && !/^(svg|input|select|span)$/i.test(n.nodeName)) t += n.textContent; }); return t.trim(); };
   const label = () => {
-    document.querySelectorAll('button.tb, label.tb, #stUndo, #stRedo').forEach(b => {
+    document.querySelectorAll('button.tb, label.tb, #stUndo, #stRedo, #stSmall, #stAll').forEach(b => {
       if (b.querySelector(':scope > .tbL')) return;
       const title = b.getAttribute('title') || b.getAttribute('aria-label') || (b.id === 'stUndo' ? 'Undo' : b.id === 'stRedo' ? 'Redo' : '');
+      const t2 = b.id === 'stSmall' ? 'Small view' : b.id === 'stAll' ? 'Every size' : title;
       const tx = textOf(b), glyph = tx.length === 1 && !/[\p{L}\p{N}+\-−]/u.test(tx);   // ▢ ◯ ⌓: a drawn symbol, not a word
       if (!title || !(b.querySelector(':scope > svg') || b.classList.contains('col') || glyph)) return;   // only icon buttons (and colour boxes)
       if (tx && !glyph) return;   // it already shows a word or a letter (B, I, U, Aa, −, +)
-      const k = keyOf(title); let w = k ? SHORT[k] : null; if (!w && title.length <= 12) w = title; if (!w) return;
+      const k = keyOf(t2); let w = k ? SHORT[k] : null; if (!w && t2.length <= 12) w = t2; if (!w) return;
       const sp = document.createElement('span'); sp.className = 'tbL'; sp.textContent = TT(w); b.appendChild(sp); b.classList.add('tbHasL');
       if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', TT(title)); });
   };
@@ -2310,7 +2311,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
 </script>
 <style>
 /* v123: icon + one short word, calm and tidy (like Canva on phones) */
-button.tb.tbHasL,label.tb.tbHasL,#stUndo.tbHasL,#stRedo.tbHasL{flex-direction:column;gap:1px;min-width:48px;height:auto;min-height:44px;padding:3px 5px}
+button.tb.tbHasL,label.tb.tbHasL,#stUndo.tbHasL,#stRedo.tbHasL,#stSmall.tbHasL,#stAll.tbHasL{flex-direction:column;gap:1px;min-width:48px;height:auto;min-height:44px;padding:3px 5px}
 button.tb.tbHasL > svg,label.tb.tbHasL > svg{width:18px;height:18px;flex:0 0 auto}
 button.tb.tbHasL{font-size:17px;line-height:1}
 .tbL{display:block;font-size:10.5px;line-height:1.15;font-weight:600;letter-spacing:.01em;white-space:nowrap;opacity:.82;pointer-events:none;max-width:104px;overflow:hidden;text-overflow:ellipsis}
@@ -2450,7 +2451,7 @@ label.tb.col span.tbL,.st-toolbar label.tb.col span.tbL{width:auto!important;hei
 .tzm h3{margin:0 0 6px;font:800 19px TzUI,sans-serif}.tzm .tzs-p{margin:0 0 12px;color:#4B5563;font:500 14px/1.45 TzUI,sans-serif}
 .tzm .tzs-x{position:absolute;right:10px;top:8px;border:0;background:#F3F4F6;color:#18191B;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}
 .tzm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.tzm-fig{margin:0;background:#F9FAFB;border:1px solid #E5E7EB;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
-.tzm-fig img{width:100%;height:230px;object-fit:contain;background:#E9EDEB;border-radius:8px}.tzm-fig.wide img{height:auto;max-height:230px}.tzm-zip{width:100%;margin:0 0 12px;min-height:44px}#studio .st-top>.st-title{cursor:pointer;flex:0 0 auto;order:-1!important}@media(max-width:760px){#studio .st-top>#stBack{order:0!important}#studio .st-top>#stSmall{order:4!important}#studio .st-top>#stAll{order:5!important}}#studio .st-top>.st-title:active .st-logo{transform:scale(.92)}@media(min-width:761px){#studio .st-top>#stAll{margin-right:auto}}[data-theme=dark] .tzm-fig img{background:#0F1714}
+.tzm-fig img{width:100%;height:230px;object-fit:contain;background:#E9EDEB;border-radius:8px}.tzm-fig.wide img{height:auto;max-height:230px}.tzm-zip{width:100%;margin:0 0 12px;min-height:44px}@media(max-width:760px){body.tzStOpen #pixNote{top:calc(132px + env(safe-area-inset-top));bottom:auto}}#stFlash.low{top:auto;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:min(86vw,460px)}@media(min-width:900px){#stFlash.low{bottom:70px}}#tzWordsM .tzm-card{max-width:560px}.tzw-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}.tzw-r{display:flex;flex-direction:column;gap:4px;font:700 12.5px TzUI,sans-serif;color:#5F6368}.tzw-r input,.tzw-r textarea{font:600 16px TzUI,sans-serif;padding:11px 12px;border:1.5px solid #D5DBD8;border-radius:12px;background:#fff;color:#18191B;resize:vertical;width:100%;box-sizing:border-box}.tzw-r input:focus,.tzw-r textarea:focus{outline:none;border-color:#0F7A52;box-shadow:0 0 0 3px rgba(15,122,82,.18)}.tzw-done{width:100%;min-height:46px;position:sticky;bottom:0}[data-theme=dark] .tzw-r{color:#B9C6C0}[data-theme=dark] .tzw-r input,[data-theme=dark] .tzw-r textarea{background:#0F1714;border-color:#2E3D37;color:#E7ECE9}#studio .st-top>.st-title{cursor:pointer;flex:0 0 auto;order:-1!important}@media(max-width:760px){#studio .st-top>#stBack{order:0!important}#studio .st-top>#stSmall{order:4!important}#studio .st-top>#stAll{order:5!important}}#studio .st-top>.st-title:active .st-logo{transform:scale(.92)}@media(min-width:761px){#studio .st-top>#stBack{margin-right:auto}}[data-theme=dark] .tzm-fig img{background:#0F1714}
 .tzm-fig figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font:700 13.5px TzUI,sans-serif}.tzm-fig small{color:#5F6368;font-weight:600}
 .tzm-btns{display:flex;gap:6px}.tzm-b{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #D1D5DB;background:#fff;color:#18191B;border-radius:10px;padding:9px 6px;font:700 13px TzUI,sans-serif;cursor:pointer;min-height:40px}
 .tzm-b.tzm-g{background:#0B6E4F;border-color:#0B6E4F;color:#fff}.tzm-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}
@@ -2462,7 +2463,7 @@ label.tb.col span.tbL,.st-toolbar label.tb.col span.tbL{width:auto!important;hei
 #tzRead{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:8px;background:#FFF7E0;color:#3B2A00;border:2px solid #F59E0B;border-radius:999px;padding:6px 6px 6px 14px;font:700 13px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);white-space:nowrap;max-width:94%}
 #tzRead[hidden]{display:none}#tzRead button{border:0;border-radius:999px;background:#0B6E4F;color:#fff;font:800 13px system-ui,sans-serif;padding:7px 12px;cursor:pointer}#tzRead button.x{background:transparent;color:#3B2A00;font-size:18px;padding:2px 8px}
 #tzRead span{overflow:hidden;text-overflow:ellipsis}
-@media(max-width:760px){#pixNote{bottom:70px;padding:8px 34px 8px 12px;font-size:12.5px;border-radius:12px;display:flex;align-items:center;gap:8px}#pixNote span{display:none}#pixNote b{display:inline;margin:0;flex:1;font-size:12.5px}#pixNote button:not(.x){padding:6px 10px;font-size:12.5px;margin:0;white-space:nowrap}}
+@media(max-width:760px){#pixNote{bottom:70px;padding:8px 34px 8px 12px;font-size:12.5px;border-radius:12px;display:flex;align-items:center;gap:8px}#pixNote span{display:none}#pixNote b{display:inline;margin:0;flex:1;font-size:12.5px}#pixNote button:not(.x){padding:6px 10px;font-size:12.5px;margin:0;white-space:nowrap}}@media(min-width:761px){#pixNote{bottom:16px;left:16px;right:auto;max-width:430px;padding:8px 36px 8px 12px;font-size:13px;border-radius:12px;display:flex;align-items:center;gap:8px;border-width:1.5px}#pixNote span{display:none}#pixNote b{display:inline;margin:0;flex:1;font-size:13px}#pixNote button:not(.x){padding:6px 12px;font-size:13px;margin:0;white-space:nowrap}}
 </style>
 </body>
 </html>
