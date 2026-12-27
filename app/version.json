@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "6a24e9f8ce31",
+ "pack": "b41878c5564d",
  "packUrl": "app/pack.zip",
- "packMB": 1.69,
+ "packMB": 1.7,
  "packMinCode": 6,
- "build": "tangaza-2026-12-27d",
+ "build": "/mnt/user-data/outputs/Tangaza.html",
  "apkDate": "2026-12-16",
- "notes": "v126: smart crop by face (own photos keep faces in the frame), Every size (post, status, cover, thumbnail, banner from one design), Series maker (EPISODE 1 \u2192 2, 3, 4 with own photo each), hard-to-read words warning with one-tap fix, sticker colours; event designs keep their art on wide sizes; small internet message on phones; no empty Showroom card; cut-out AI gets ready sooner on Wi-Fi"
+ "notes": "v127: Tangaza logo first (home), Back closes every window, Every size redrawn by the design, zip of all sizes, YouTube channel banner, safe-area guides, YouTube 2 MB rule, readable words, layout fixes"
 }
