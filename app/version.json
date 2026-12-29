@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "89d591dfe4a6",
+ "pack": "921ca256487e",
  "packUrl": "app/pack.zip",
  "packMB": 1.71,
  "packMinCode": 6,
- "build": "tangaza-2026-12-27g",
+ "build": "tangaza-2026-12-29a",
  "apkDate": "2026-12-16",
- "notes": "v129: Moods for the whole design \u2014 16 moods (6 free): colour grade, light and rim light on the person, fog/rays/rain/sparks/bokeh/lightning effects under the words, strength, AI background for the mood; Mood button in the editor, in Magic Post, kept in Every size; Undo always on"
+ "notes": "v130: Photo Studio gallery redesign \u2014 one full row of top picks (6 on computer, 2 on phone, best marked), same frame for every card, clean badges, groups in one row, filter bar with Real/AI switch, solid See all button, credits at the bottom, dark mode"
 }
