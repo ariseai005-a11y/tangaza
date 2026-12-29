@@ -2272,7 +2272,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=16b1af9dc4';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=16b1af9dc4&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=06977dc52c';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=06977dc52c&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 
 <script>
 /* v123: short words under the editor icons, so everyone knows what each button does (Mardochee asked).
@@ -2464,6 +2464,27 @@ label.tb.col span.tbL,.st-toolbar label.tb.col span.tbL{width:auto!important;hei
 #tzRead[hidden]{display:none}#tzRead button{border:0;border-radius:999px;background:#0B6E4F;color:#fff;font:800 13px system-ui,sans-serif;padding:7px 12px;cursor:pointer}#tzRead button.x{background:transparent;color:#3B2A00;font-size:18px;padding:2px 8px}
 #tzRead span{overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){#pixNote{bottom:70px;padding:8px 34px 8px 12px;font-size:12.5px;border-radius:12px;display:flex;align-items:center;gap:8px}#pixNote span{display:none}#pixNote b{display:inline;margin:0;flex:1;font-size:12.5px}#pixNote button:not(.x){padding:6px 10px;font-size:12.5px;margin:0;white-space:nowrap}}@media(min-width:761px){#pixNote{bottom:16px;left:16px;right:auto;max-width:430px;padding:8px 36px 8px 12px;font-size:13px;border-radius:12px;display:flex;align-items:center;gap:8px;border-width:1.5px}#pixNote span{display:none}#pixNote b{display:inline;margin:0;flex:1;font-size:13px}#pixNote button:not(.x){padding:6px 12px;font-size:13px;margin:0;white-space:nowrap}}
+
+/* v132: one calm colour flow for the whole app — the theme's own colours change slowly, in buttons, the headline and borders */
+@property --tzFlowH{syntax:'<color>';inherits:true;initial-value:#F2B705}
+@property --tzFlowB{syntax:'<color>';inherits:true;initial-value:#0B6E4F}
+:root{--flB1:var(--brand);--flB2:var(--brandLight);--flB3:var(--brand2Dark)}
+[data-theme=dark]{--flB1:var(--hc1);--flB2:var(--hc4);--flB3:var(--hc3)}
+[data-theme=imigongo]{--flB1:var(--brand2);--flB2:var(--brand2Dark);--flB3:#E9B44C}
+:root{--fh1:var(--hc1);--fh2:var(--hc2);--fh3:var(--hc3);--fh4:var(--hc4)}[data-theme=sunset]{--fh4:#FF8A5B}[data-theme=kivu]{--fh3:#7DD3FC}[data-theme=hills]{--fh4:#86EFAC}[data-theme=coffee]{--fh4:#E9B44C}
+@keyframes tzFlowH{0%,100%{--tzFlowH:var(--fh1)}25%{--tzFlowH:var(--fh2)}50%{--tzFlowH:var(--fh3)}75%{--tzFlowH:var(--fh4)}}
+@keyframes tzFlowB{0%,100%{--tzFlowB:var(--flB1)}33%{--tzFlowB:var(--flB2)}66%{--tzFlowB:var(--flB3)}}
+html{animation:tzFlowH 12s ease-in-out infinite,tzFlowB 12s ease-in-out infinite}
+.tzGo{background-color:var(--tzFlowH)!important}
+.tzFree{background-color:var(--tzFlowH)!important}
+.tzHero-h .tzL2{color:var(--tzFlowH)!important}
+.chip[aria-pressed=true],.design[aria-pressed=true],.tools button[aria-pressed=true],.qm-kinds button[aria-pressed="true"],.pw-tabs button[aria-selected=true],
+.ps130 .ps-best,.tzMood-t.on,#tzFile .tf-chips button.on,.mp-look.best,.tzw-r input:focus,.tzw-r textarea:focus,.pw-text:focus{border-color:var(--tzFlowB)!important}
+.tzw-r input:focus,.tzw-r textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--tzFlowB) 22%,transparent)!important}
+.ps130 .ps-best{box-shadow:0 0 0 4px color-mix(in srgb,var(--tzFlowB) 18%,transparent)!important}
+.st-rail button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--tzFlowH)!important}
+#studio .st-resize:hover::after,#studio .st-resize.on::after{background:var(--tzFlowB)!important}
+@media(prefers-reduced-motion:reduce){html{animation:none}}
 </style>
 </body>
 </html>
