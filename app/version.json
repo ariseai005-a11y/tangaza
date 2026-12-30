@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "de10cc4ee165",
+ "pack": "7b89c352e256",
  "packUrl": "app/pack.zip",
  "packMB": 1.71,
  "packMinCode": 6,
- "build": "tangaza-2026-12-30a",
+ "build": "tangaza-2026-12-30b",
  "apkDate": "2026-12-16",
- "notes": "v133: new Many photos banner \u2014 clear headline, 3 steps, two picture cards (Many posts / Magic Post) with small moving posters, theme colours and dark mode; Magic Post See all looks button matches Photo Studio"
+ "notes": "v133b: event designs no longer print DATE \u2022 TIME when the date is empty; no stray dot before SPECIAL EDITION"
 }

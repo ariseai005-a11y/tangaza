@@ -1772,7 +1772,7 @@ function buildScene(fk, styleIdx, sample){
   if (hero && d.discount){ const pc = String(d.discount).replace(/[^\d]/g, ''); if (pc){ hero.big = '-' + pc + '% OFF'; hero.eyebrow = 'SAVE ' + pc + '%'; } }
   if (hero && fmtPrice(d.oldPrice)) hero.small = fmtPrice(d.oldPrice);   // shown crossed out
   if (!hero && t.mode === 'event' && d.hero){
-    hero = {photo: d.hero, eyebrow: ([d.date, d.time].filter(Boolean).join('  •  ') || 'DATE  •  TIME').toUpperCase(), big: null,
+    hero = {photo: d.hero, eyebrow: [d.date, d.time].filter(Boolean).join('  •  ').toUpperCase(),   /* v133: no 'DATE • TIME' words on a poster when the date is empty */ big: null,
             name: d.title || 'Your title', note: d.message, price: d.delivery || null, small: '', label: 'Photo'};
   }
 
@@ -2442,7 +2442,7 @@ function buildScene(fk, styleIdx, sample){
     const Fy = footer({footLine:'#111111', momoBg:'#111111', momoFg:'#F1EDE3', footText:'#333333', kind:'box'}), B = cta(Fy, {ctaBg:'#111111', ctaFg:'#F1EDE3', kind:'box'});
     T('THE ' + BIZ + ' TIMES', W/2, 96*s, bw, 76*s, 30*s, '#111111', 'center', '400', 'dserif');
     R(pad, 150*s, bw, 4*s, 0, '#111111'); R(pad, 160*s, bw, 1.5*s, 0, '#111111');
-    T((h.eyebrow || '').toUpperCase() + '   •   SPECIAL EDITION', W/2, 184*s, bw, 22*s, 10*s, '#333333', 'center', '700', 'sans', 3*s);
+    T((h.eyebrow ? h.eyebrow.toUpperCase() + '   •   ' : '') + 'SPECIAL EDITION', W/2, 184*s, bw, 22*s, 10*s, '#333333', 'center', '700', 'sans', 3*s);
     R(pad, 206*s, bw, 1.5*s, 0, '#111111');
     const f = fitLines(h.name, bw, 104*s*q, '700', 'serif', 2, 48*s), nameH = f.ns*1.08*f.nl;
     let y = 236*s; M(h.name, W/2, y, bw, f.ns, '700', '#111111', 2, 1.08, 'serif', 'center'); y += nameH + 20*s;
@@ -11244,7 +11244,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-30a';
+const TZ_BUILD = 'tangaza-2026-12-30b';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
