@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "7b89c352e256",
+ "pack": "3cb24bc305df",
  "packUrl": "app/pack.zip",
- "packMB": 1.71,
+ "packMB": 1.72,
  "packMinCode": 6,
  "build": "tangaza-2026-12-30b",
  "apkDate": "2026-12-16",
- "notes": "v133b: event designs no longer print DATE \u2022 TIME when the date is empty; no stray dot before SPECIAL EDITION"
+ "notes": "v133b: long titles (like film names) shrink to fit instead of being cut with dots; Fresh market title gets the full width; the word ONLY only shows next to a real price"
 }

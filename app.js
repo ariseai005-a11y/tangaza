@@ -1762,7 +1762,7 @@ function buildScene(fk, styleIdx, sample){
   if (t.mode === 'single'){
     const it = d.items[0];
     hero = {photo: it.img || it.photo, eyebrow: d.eyebrow || EYEBROW[state.tpl] || 'NEW ARRIVAL', big: d.big || bigWord(state.tpl, styleIdx),
-            name: it.name || 'Product name', note: d.note, price: fmtPrice(it.price) || 'Price', small: t.priceSuffix ? 'PER MONTH' : 'ONLY', label: 'Product photo'};
+            name: it.name || 'Product name', note: d.note, price: fmtPrice(it.price) || 'Price', small: t.priceSuffix ? 'PER MONTH' : (/episode|season|part\b|chapter/i.test(String(it.price || '')) ? '' : 'ONLY'), label: 'Product photo'};
   } else if (t.mode === 'harvest'){
     const it = d.items[0];
     hero = {photo: it.img || it.photo, eyebrow: 'FRESH HARVEST', big: 'FRESH HARVEST', name: it.name || 'Crop',
@@ -10638,7 +10638,14 @@ async function tzAllZip(){
 
 
 /* v127: words in a ready design are always easy to read, and the same small label is never written twice */
-function tzDedupe(sc){ const T = sc.els.filter(e => /^(text|mtext)$/.test(e.type) && !e.hidden && typeof e.text === 'string'), seen = new Map();
+function tzFitWords(sc){   // v133: a long word (like a film title) is made smaller to fit, never cut with "…"
+  try { sc.els.forEach(e => { if (e.hidden || !e.maxW || !e.size || typeof e.text !== 'string' || !e.text.trim()) return;
+    if (e.type === 'mtext'){ mctx.font = font(e.size, e.weight, e.fam); const lw = Math.max(...e.text.split(/\s+/).filter(Boolean).map(w => mctx.measureText(w).width));
+      if (lw > e.maxW) e.size = e.size*Math.max(0.45, e.maxW/lw*0.97); }
+    else if (e.type === 'text' && !e.curve){ const mn = e.min || e.size; mctx.font = font(mn, e.weight, e.fam); const w = mctx.measureText(e.text).width;
+      if (w > e.maxW) e.min = Math.max(e.size*0.3, mn*e.maxW/w*0.97); } }); } catch(er){}
+  return sc; }
+function tzDedupe(sc){ tzFitWords(sc); const T = sc.els.filter(e => /^(text|mtext)$/.test(e.type) && !e.hidden && typeof e.text === 'string'), seen = new Map();
   const key = t => t.replace(/[\s·•★✦*—–\-]+/g, ' ').trim().toUpperCase();
   T.forEach(e => { const k = key(e.text); if (k.length < 3 || k.length > 32 || /FRW|RWF|\d{3}/.test(k)) return; const o = seen.get(k);
     if (!o){ seen.set(k, e); return; } const small = (e.size || 0) < (o.size || 0) ? e : o; small.hidden = true; small._dupe = true; if (small === o) seen.set(k, e); });
@@ -12258,6 +12265,7 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
   }
   const shop = () => ({biz:(state.business || '').trim(), phone:(state.phone || '').trim(), loc:(state.location || '').trim(), momo:(state.momo || '').trim()});
   const priceT = p => { p = String(p || '').trim(); if (!p) return ''; try { return fmtPrice(p); } catch(e){ return p; } };
+  const onlyW = p => /\d[\d,. ]{2,}|frw|rwf|\$|€|ksh|ugx/i.test(String(p || '')) && !/episode|ep\.|part|season|chapter/i.test(String(p || '')) ? 'ONLY' : '';   // v133: 'ONLY' only goes with a real price
   function footer(K, y, h, fg, pb, pf, w, band){
     const {W, s} = K, S = shop(), cy = y + h/2, pr = priceT(w.price), l2 = [S.phone && ('📞 ' + S.phone), S.loc && ('📍 ' + S.loc)].filter(Boolean).join('   ');
     if (!pr && !S.biz && !l2 && !S.momo) return;   // v125b: nothing to show → no empty band
@@ -12297,7 +12305,7 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
       K.Y([{x:0, y:by + bh + 40*s}, {x:W, y:by + bh - 40*s}, {x:W, y:by + bh - 22*s}, {x:0, y:by + bh + 58*s}], '#FFD400');
       K.T((w.title || '').toUpperCase(), W/2, by + bh*0.43, W - 120*s, (tall ? 130 : 108)*s, '#ffffff', {fam:'anton', weight:'400', rot:-4.2, tshadow:'rgba(0,0,0,.35)'});
       if (w.line) K.T(w.line, W/2, by + bh*0.8, W - 160*s, 36*s, '#FFF1C2', {weight:'700', rot:-4.2});
-      if (pr) K.B('burst', pr, 'ONLY', W - 330*s, (tall ? 70 : 40)*s, 290*s, 290*s, '#FFD400', '#111111', {rot:10});
+      if (pr) K.B('burst', pr, onlyW(pr), W - 330*s, (tall ? 70 : 40)*s, 290*s, 290*s, '#FFD400', '#111111', {rot:10});
       if (n > 1){ const top = by + bh + 80*s, m = n - 1, rows = m > 3 ? 2 : 1, cols = Math.ceil(m/rows), g = 16*s, ah = H - top - foot - 24*s, cw = (W - 80*s - g*(cols - 1))/cols, rh = (ah - g*(rows - 1))/rows;
         for (let i = 0; i < m; i++){ const r = Math.floor(i/cols), k = i % cols, inRow = r === rows - 1 ? m - cols*(rows - 1) : cols, off = (cols - inRow)*(cw + g)/2;
           K.I(P[i + 1], 40*s + off + k*(cw + g), top + r*(rh + g), cw, rh, {r:20*s, ishadow:26}); } }
@@ -12344,10 +12352,10 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
       foot2(K, H - foot, foot, {w, fg:'#ffffff', sub:'#E9D5FF', pb:'#E879F9', pf:'#ffffff', pk:'glow'}); }},
     {id:'market', n:'Fresh market', best:[], build:(K, P, w) => { const {W, H, s, tall} = K, foot = FH(K), top = (tall ? 290 : 200)*s, pr = priceT(w.price);
       K.bg('#FFFBEB'); K.E(-W*0.25, -W*0.3, W*0.8, W*0.8, '#FDE68A'); K.E(W*0.62, H*0.45, W*0.7, W*0.7, '#BBF7D0');
-      K.T(w.title, W/2, (tall ? 140 : 96)*s, W - (pr ? 540 : 120)*s, (tall ? 112 : 88)*s, '#14532D', {fam:'head', weight:'800'});
-      if (w.line) K.T(w.line, W/2, (tall ? 225 : 160)*s, W - (pr ? 540 : 120)*s, 32*s, '#B45309', {weight:'700'});
+      K.T(w.title, W/2, (tall ? 140 : 96)*s, W - 120*s, (tall ? 112 : 88)*s, '#14532D', {fam:'head', weight:'800'});   // v133: the title gets the full width; the price badge sits lower
+      if (w.line) K.T(w.line, W/2, (tall ? 225 : 160)*s, W - 120*s, 32*s, '#B45309', {weight:'700'});
       cells(P.length, 50*s, top, W - 100*s, H - top - foot - 30*s, 12*s, tall).forEach((c, i) => { const q = sq(c, 0.98); K.I(P[i], q.x, q.y, q.w, q.h, {shape:'circle', bw:12*s, bc:'#ffffff', ishadow:26, fy:0}); });
-      if (pr) K.B('burst', pr, 'ONLY', W - 250*s, 18*s, 220*s, 220*s, '#F97316', '#ffffff', {rot:-8});
+      if (pr) K.B('burst', pr, onlyW(pr), W - 250*s, top - 70*s, 220*s, 220*s, '#F97316', '#ffffff', {rot:-8});
       foot2(K, H - foot, foot, {w, fg:'#ffffff', sub:'#DCFCE7', band:'#166534', pb:'#FFD400', pf:'#111111', noPrice:!!pr}); }},
     {id:'catalogue', n:'Catalogue', best:[7, 8], build:(K, P, w) => { const {W, H, s, tall} = K, foot = FH(K), bar = (tall ? 270 : 180)*s, pad = 40*s;
       K.bg('#ffffff'); K.R(0, 0, W, bar, '#111111'); K.F('halftone', W*0.55, 0, W*0.45, bar, {c1:'rgba(255,255,255,.12)', n:30});
