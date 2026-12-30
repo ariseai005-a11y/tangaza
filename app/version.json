@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "212f780f6878",
+ "pack": "de10cc4ee165",
  "packUrl": "app/pack.zip",
  "packMB": 1.71,
  "packMinCode": 6,
- "build": "tangaza-2026-12-29c",
+ "build": "tangaza-2026-12-30a",
  "apkDate": "2026-12-16",
- "notes": "v132: calm colour flow for the whole app \u2014 the theme's own colours change slowly in Make my poster, the Free badge, the big headline, the editor's active tab and the borders of chosen items (the old colour change was cancelled by later styles); still for phones set to reduce motion"
+ "notes": "v133: new Many photos banner \u2014 clear headline, 3 steps, two picture cards (Many posts / Magic Post) with small moving posters, theme colours and dark mode; Magic Post See all looks button matches Photo Studio"
 }
