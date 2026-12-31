@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "c1e88ea546a4",
+ "pack": "86b65450d0c9",
  "packUrl": "app/pack.zip",
  "packMB": 1.73,
  "packMinCode": 6,
- "build": "tangaza-2026-12-31e",
+ "build": "tangaza-2026-12-31f",
  "apkDate": "2026-12-16",
- "notes": "v138: 20 new Magic Post looks in 6 signboard styles (Menu board, Diamonds, Circles, Slants, Honeycomb, Photo prints) with colours for every kind of business"
+ "notes": "v138 part 2: Photo Studio has a new Many photos (signboards) group with 23 templates in 5 sections: food and drinks, shops and fashion, beauty, phones and tech, events"
 }
