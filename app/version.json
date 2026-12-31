@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "c0e2cffeddb0",
+ "pack": "f96d56591935",
  "packUrl": "app/pack.zip",
  "packMB": 1.72,
  "packMinCode": 6,
- "build": "tangaza-2026-12-31c",
+ "build": "tangaza-2026-12-31d",
  "apkDate": "2026-12-16",
- "notes": "v136: optional AI arrange in Magic Post (tall photos in tall frames, products shown whole, faces kept in the frame); the mood never changes back a word colour that you chose"
+ "notes": "v137: two new Magic Post looks made from real Kigali signboards (Restaurant board with diamond photos, Menu circles), products with see-through backgrounds stand free and whole, and a new Signboard size (wide 3:2)"
 }
