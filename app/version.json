@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "f96d56591935",
+ "pack": "c1e88ea546a4",
  "packUrl": "app/pack.zip",
- "packMB": 1.72,
+ "packMB": 1.73,
  "packMinCode": 6,
- "build": "tangaza-2026-12-31d",
+ "build": "tangaza-2026-12-31e",
  "apkDate": "2026-12-16",
- "notes": "v137: two new Magic Post looks made from real Kigali signboards (Restaurant board with diamond photos, Menu circles), products with see-through backgrounds stand free and whole, and a new Signboard size (wide 3:2)"
+ "notes": "v138: 20 new Magic Post looks in 6 signboard styles (Menu board, Diamonds, Circles, Slants, Honeycomb, Photo prints) with colours for every kind of business"
 }
