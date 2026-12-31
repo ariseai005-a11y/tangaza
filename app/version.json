@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "19772dd53226",
+ "pack": "c0e2cffeddb0",
  "packUrl": "app/pack.zip",
  "packMB": 1.72,
  "packMinCode": 6,
- "build": "tangaza-2026-12-31b",
+ "build": "tangaza-2026-12-31c",
  "apkDate": "2026-12-16",
- "notes": "v135: smoother app: the moving colours run only on the items that use them, and the design row in Many posts / Magic Post draws only what is on screen and reuses unchanged pictures"
+ "notes": "v136: optional AI arrange in Magic Post (tall photos in tall frames, products shown whole, faces kept in the frame); the mood never changes back a word colour that you chose"
 }
