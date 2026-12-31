@@ -11266,7 +11266,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-31h';
+const TZ_BUILD = 'tangaza-2026-12-31i';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -12511,7 +12511,8 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
     const big = (Z.tall ? 150 : 124)*s; MT(K, t.title, pad, top + 50*s, W - 2*pad, big, P.ink, {fam:'dserif', weight:'400', lh:0.96});
     const fh = Z.hasC ? 120*s : 40*s, rest = it.slice(1, 5), th = rest.length ? H*(Z.tall ? 0.17 : 0.2) : 0, hy = top + 50*s + big*0.98*nLines(t.title, W - 2*pad, big, 'dserif', '400') + 24*s, hh = H - hy - fh - th - (th ? 20*s : 0) - 20*s;
     spot(K, it[0], pad, hy, W - 2*pad, hh, {}, P.card);
-    if (t.band) K.P(t.band, pad + Math.min(W*0.4, 300*s), hy + hh - 50*s, W*0.8, 28*s, P.acc, P.accInk || '#ffffff', {kind:'box'});
+    if (t.band){ const bz = 28*s; MCX.font = font(bz, '800', 'sans'); const bw0 = Math.min(W - 2*pad - 48*s, MCX.measureText(t.band).width + 2*bz*0.06*t.band.length + 56*s);   // v139: a label inside the photo, never past its edge
+      K.R(pad + 24*s, hy + hh - 84*s, bw0, 56*s, P.acc, {r:6*s}); K.T(t.band, pad + 24*s + 28*s, hy + hh - 56*s, bw0 - 56*s, bz, P.accInk || '#ffffff', {align:'left', weight:'800', ls:1*s}); }
     if (rest.length) grid(rest.length, pad, hy + hh + 20*s, W - 2*pad, th, 14*s, rest.length).forEach((c, i) => { spot(K, rest[i], c.x, c.y, c.w, c.h, {}, P.card); K.T('0' + (i + 2), c.x + 12*s, c.y + c.h - 20*s, 80*s, 22*s, '#ffffff', {align:'left', weight:'800', tshadow:'rgba(0,0,0,.6)'}); });
     if (Z.hasC){ const y = H - fh + 26*s; LN(K, pad, y - 10*s, W - pad, y - 10*s, P.ink, 2*s); if (contact) K.T(contact, pad, y + 30*s, W - 2*pad, 34*s, P.ink, {align:'left', weight:'800'}); if (S.loc) K.T(S.loc.toUpperCase(), pad, y + 70*s, W - 2*pad, 22*s, P.sub, {align:'left', weight:'700', ls:3*s}); } }});
 
@@ -12529,7 +12530,8 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
     let I = box(plan.I), Cb = box(plan.C); if (!hasC){ const x0 = Math.min(I.x, Cb.x), y0 = Math.min(I.y, Cb.y); I = {x:x0, y:y0, w:Math.max(I.x + I.w, Cb.x + Cb.w) - x0, h:Math.max(I.y + I.h, Cb.y + Cb.h) - y0}; }
     K.R(I.x, I.y, I.w, I.h, P.acc, {r:R}); const ip = 30*s, fs = Math.min(I.h*0.3, I.w*0.2, 92*s);
     if (t.sub) K.T(t.sub.toUpperCase(), I.x + ip, I.y + ip + 12*s, I.w - 2*ip, 22*s, P.accSub || 'rgba(255,255,255,.8)', {align:'left', weight:'800', ls:3*s});
-    MT(K, t.title, I.x + ip, I.y + ip + (t.sub ? 34*s : 0), I.w - 2*ip, fs, P.accInk || '#ffffff', {fam:'poppins', weight:'800', lh:1.0});
+    const avail = I.h - 2*ip - (t.sub ? 34*s : 0) - (pr || t.band ? Math.min(56*s, I.h*0.2) + 24*s : 0); let fz = fs; for (let k = 0; k < 14 && nLines(t.title, I.w - 2*ip, fz, 'poppins', '800') * fz*1.02 > avail; k++) fz *= 0.92;
+    MT(K, t.title, I.x + ip, I.y + ip + (t.sub ? 34*s : 0), I.w - 2*ip, fz, P.accInk || '#ffffff', {fam:'poppins', weight:'800', lh:1.0});
     if (pr) K.T(pr, I.x + ip, I.y + I.h - ip - 22*s, I.w - 2*ip, Math.min(56*s, I.h*0.2), P.accInk || '#ffffff', {align:'left', weight:'800'});
     else if (t.band) K.T(t.band, I.x + ip, I.y + I.h - ip - 14*s, I.w - 2*ip, 26*s, P.accSub || 'rgba(255,255,255,.85)', {align:'left', weight:'600'});
     if (hasC){ K.R(Cb.x, Cb.y, Cb.w, Cb.h, P.dark, {r:R}); const cp = 26*s, L = [S.phone && ['📞 ' + S.phone, 40, '800', P.darkInk], S.momo && ['MoMo ' + S.momo, 28, '700', P.darkSub], S.loc && ['📍 ' + S.loc, 24, '600', P.darkSub]].filter(Boolean);
@@ -12560,7 +12562,7 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
       MT(K, t.title, pad, H*0.55, W*0.6, 130*s, '#ffffff', {fam:P.fam || 'poppins', weight:'800', lh:1.0, tshadow:'rgba(0,0,0,.4)'});
       if (pr) K.P(pr, pad + 170*s, H - pad - 40*s, 340*s, 42*s, P.acc, P.accInk); else if (S.loc) K.T('📍 ' + S.loc, pad, H - pad - 30*s, W*0.5, 28*s, '#ffffff', {align:'left', weight:'700'}); return; }
     const big0 = (tall ? 128 : 104)*s, nl = nLines(t.title, W - 2*pad, big0, P.fam || 'poppins'), cw = k ? Math.min((W - 2*pad - 20*s*(k - 1))/k, W*0.30) : 0, chh = Math.min(cw*1.18, H*0.26);
-    const need = chh + 60*s + big0*1.02*nl + 110*s, cy = Math.min(H*(tall ? 0.52 : 0.46), H - pad - need), x0 = (W - (k*cw + 20*s*(k - 1)))/2, tilt = [-4, 3, -2, 4];
+    const need = chh + 60*s + big0*1.02*nl + 110*s, cy = Math.max(H*0.30, H - pad - need), x0 = (W - (k*cw + 20*s*(k - 1)))/2, tilt = [-4, 3, -2, 4];
     rest.forEach((it, i) => spot(K, it, x0 + i*(cw + 20*s), cy + (i % 2 ? 24*s : 0), cw, chh, {r:22*s, bw:6*s, bc:'#ffffff', ishadow:44, rot:tilt[i]}, P.card));
     const ty = (k ? cy + chh + 60*s : H*0.62), big = (tall ? 128 : 104)*s; MT(K, t.title, pad, ty, W - 2*pad, big, '#ffffff', {fam:P.fam || 'poppins', weight:'800', lh:1.0, tshadow:'rgba(0,0,0,.4)'});
     const by = Math.min(H - pad - 40*s, ty + big*1.02*nLines(t.title, W - 2*pad, big, P.fam || 'poppins') + 40*s);

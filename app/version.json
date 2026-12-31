@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "68962b6641cb",
+ "pack": "66284a2ae1dd",
  "packUrl": "app/pack.zip",
  "packMB": 1.74,
  "packMinCode": 6,
- "build": "tangaza-2026-12-31h",
+ "build": "tangaza-2026-12-31i",
  "apkDate": "2026-12-16",
- "notes": "v139: 20 premium many-photo looks in 9 new professional styles (Bento, Editorial, Luxe split, Layered, Gallery wall, Swiss grid, Frosted glass, Wave, Catalogue), shown first in Magic Post, Photo Studio and Designs; words always fit whole"
+ "notes": "v139b: Editorial label stays inside the photo, Bento title always fits above the price, Layered cards sit low so faces stay free"
 }
