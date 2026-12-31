@@ -11266,7 +11266,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-31a';
+const TZ_BUILD = 'tangaza-2026-12-31b';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -12527,7 +12527,7 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
   [data-theme=dark] #mpModal input{background:#fff;color:#1C1917;border-color:#D6D3D1}[data-theme=dark] #mpModal input::placeholder{color:#78716C}[data-theme=dark] .mp-det b,[data-theme=dark] .mp-ask b{color:#1C1917}   /* v117: the Many posts window stays light in the night theme, so its boxes and fields stay light too */`;
   document.head.appendChild(css);
   const modal = () => { let m = $('mpModal'); if (!m){ m = document.createElement('div'); m.id = 'mpModal'; m.hidden = true; document.body.appendChild(m); } return m; };
-  function open(mode){ MP.allLooks = false; MP.want = null; sampLoad().then(() => { if (!modal().hidden && !MP.pics.length) draw(); });
+  function open(mode){ MP.allLooks = false; MP.want = null; PCACHE.clear(); sampLoad().then(() => { if (!modal().hidden && !MP.pics.length) draw(); });
     if (MP.mode !== mode){ MP.mode = mode; MP.pics = []; MP.each = []; MP.posts = []; }
     MP.noQr = false; MP.ask = null; MP.qask = null; MP.detAsked = false;   // v117
     MP.fmt = MP.fmt || fmtOk(state.format); MP.mode = mode; modal().hidden = false; document.documentElement.style.overflow = 'hidden'; draw();
@@ -12583,16 +12583,30 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
     paint();
   }
   let gen = 0;
+  /* v135: smooth window — a small picture is drawn only when it is on the screen, and a picture that did not change is reused, not drawn again */
+  const PCACHE = new Map(), PIDS = new WeakMap(); let pidN = 0;
+  const pid = o => { if (!o) return 0; let v = PIDS.get(o); if (!v){ v = ++pidN; PIDS.set(o, v); } return v; };
+  const ckey = (...a) => [tplFor(), MP.fmt, state.business, state.momo, state.phone, MP.noQr ? 1 : 0, isProUser() ? 1 : 0, ...a].join('|');
+  function cached(c, key, fn){ const hit = PCACHE.get(key);
+    if (hit){ c.width = hit.width; c.height = hit.height; c.getContext('2d').drawImage(hit, 0, 0); return; }
+    fn(); try { const k = document.createElement('canvas'); k.width = c.width; k.height = c.height; k.getContext('2d').drawImage(c, 0, 0); PCACHE.set(key, k); if (PCACHE.size > 160) PCACHE.delete(PCACHE.keys().next().value); } catch(e){} }
+  let pio = null;
   function paint(){   // draw the small pictures a few at a time, so the window never freezes
-    const m = modal(), g = ++gen, jobs = [];
+    const m = modal(), g = ++gen, jobs = [], lazy = new Map();
     const sk = sampKeys(); let sj = 0;
-    m.querySelectorAll('[data-mpst] canvas').forEach(c => jobs.push(() => { const si = +c.parentNode.dataset.mpst, F = FORMATS[MP.fmt]; let p;
-      if (MP.pics.length) p = postOf(0, si); else { const k = sk[MP.design === 'one' ? 0 : (sj++ % sk.length)]; if (!SAMP[k]) return; p = samplePost(k, si); }   // v134: real sample photos before the seller adds photos
-      c.width = 150; c.height = Math.round(150*F.h/F.w); drawPost(c, p); }));
-    m.querySelectorAll('[data-mpc]').forEach(c => jobs.push(() => { const p = MP.posts[+c.dataset.mpc], F = FORMATS[p.fmt]; c.width = 300; c.height = Math.round(300*F.h/F.w); drawPost(c, p); }));
-    m.querySelectorAll('[data-mplook] canvas').forEach(c => jobs.push(() => { const l = LOOKS.find(x => x.id === c.parentNode.dataset.mplook), F = FORMATS[MP.fmt]; c.width = 260; c.height = Math.round(260*F.h/F.w); try { drawSmall(c, MP.pics.length ? magicScene(l) : magicScene(l, sampPics())); } catch(e){} }));
-    const pump = () => { if (g !== gen) return; const t0 = performance.now(); while (jobs.length && performance.now() - t0 < 16) jobs.shift()(); if (jobs.length) setTimeout(pump, 0); };
-    pump();
+    m.querySelectorAll('[data-mpst] canvas').forEach(c => { const si = +c.parentNode.dataset.mpst, k = MP.pics.length ? null : sk[MP.design === 'one' ? 0 : (sj++ % sk.length)];
+      lazy.set(c, () => { const F = FORMATS[MP.fmt]; let p, key;
+        if (MP.pics.length){ const w = wordsOf(0); p = postOf(0, si); key = ckey('st', si, pid(MP.pics[0]), w.name, w.price); }
+        else { if (!SAMP[k]) return; p = samplePost(k, si); key = ckey('ss', si, k, MP.same.name, MP.same.price); }   // v134: real sample photos before the seller adds photos
+        cached(c, key, () => { c.width = 150; c.height = Math.round(150*F.h/F.w); drawPost(c, p); }); }); });
+    m.querySelectorAll('[data-mpc]').forEach(c => lazy.set(c, () => { const p = MP.posts[+c.dataset.mpc], F = FORMATS[p.fmt]; cached(c, ckey('po', p.si, pid(p.img), p.name, p.price, p.fmt), () => { c.width = 300; c.height = Math.round(300*F.h/F.w); drawPost(c, p); }); }));
+    m.querySelectorAll('[data-mplook] canvas').forEach(c => lazy.set(c, () => { const id = c.parentNode.dataset.mplook, l = LOOKS.find(x => x.id === id), F = FORMATS[MP.fmt], w = MP.magic;
+      cached(c, ckey('lk', id, MP.pics.map(pid).join(',') || 'sample', w.title, w.line, w.price, w.mood || ''), () => { c.width = 260; c.height = Math.round(260*F.h/F.w); try { drawSmall(c, MP.pics.length ? magicScene(l) : magicScene(l, sampPics())); } catch(e){} }); }));
+    const pump = () => { if (g !== gen) return; const t0 = performance.now(); while (jobs.length && performance.now() - t0 < 12) jobs.shift()(); if (jobs.length) setTimeout(pump, 0); };
+    if (pio) pio.disconnect();
+    if (typeof IntersectionObserver === 'undefined'){ lazy.forEach(f => jobs.push(f)); pump(); return; }
+    pio = new IntersectionObserver(es => { if (g !== gen) return; es.forEach(en => { if (!en.isIntersecting) return; const f = lazy.get(en.target); if (f){ lazy.delete(en.target); pio.unobserve(en.target); jobs.push(f); } }); pump(); }, {root:null, rootMargin:'200px 400px'});
+    lazy.forEach((f, c) => pio.observe(c));
   }
   /* v134: the home banner shows real Tangaza posters, made with the sample photos */
   let barKey = '';

@@ -2281,7 +2281,7 @@ var de=document.documentElement;de.classList.remove('tzBoot');window.__tzSplashT
  "words": {}
 }
 </script>
-<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=0a97623b7a';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=0a97623b7a&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
+<script>(function(){function run(){var x=document.createElement('script');x.src='app.js?v=6b280a0543';x.onerror=function(){setTimeout(function(){var y=document.createElement('script');y.src='app.js?v=6b280a0543&r='+Date.now();document.body.appendChild(y);},1500);};document.body.appendChild(x);}if(document.getElementById('tzSplash')){requestAnimationFrame(function(){setTimeout(run,30);});}else run();})();</script>
 
 <script>
 /* v123: short words under the editor icons, so everyone knows what each button does (Mardochee asked).
@@ -2483,7 +2483,9 @@ label.tb.col span.tbL,.st-toolbar label.tb.col span.tbL{width:auto!important;hei
 :root{--fh1:var(--hc1);--fh2:var(--hc2);--fh3:var(--hc3);--fh4:var(--hc4)}[data-theme=sunset]{--fh4:#FF8A5B}[data-theme=kivu]{--fh3:#7DD3FC}[data-theme=hills]{--fh4:#86EFAC}[data-theme=coffee]{--fh4:#E9B44C}
 @keyframes tzFlowH{0%,100%{--tzFlowH:var(--fh1)}25%{--tzFlowH:var(--fh2)}50%{--tzFlowH:var(--fh3)}75%{--tzFlowH:var(--fh4)}}
 @keyframes tzFlowB{0%,100%{--tzFlowB:var(--flB1)}33%{--tzFlowB:var(--flB2)}66%{--tzFlowB:var(--flB3)}}
-html{animation:tzFlowH 12s ease-in-out infinite,tzFlowB 12s ease-in-out infinite}
+/* v135: the colours move only on the few items that use them (moving them on the whole page made every element restyle on every frame and slowed the app) */
+.mpBar::before,.mpb-new,.mpb-card .mpb-go,.tzGo,.tzFree,.tzHero-h .tzL2,.st-rail button[aria-pressed=true]{animation:tzFlowH 12s ease-in-out infinite}
+.chip[aria-pressed=true],.design[aria-pressed=true],.tools button[aria-pressed=true],.qm-kinds button[aria-pressed="true"],.pw-tabs button[aria-selected=true],.ps130 .ps-best,.tzMood-t.on,#tzFile .tf-chips button.on,.mp-look.best,.tzw-r input:focus,.tzw-r textarea:focus,.pw-text:focus,#studio .st-resize:hover::after,#studio .st-resize.on::after{animation:tzFlowB 12s ease-in-out infinite}
 .tzGo{background-color:var(--tzFlowH)!important}
 .tzFree{background-color:var(--tzFlowH)!important}
 .tzHero-h .tzL2{color:var(--tzFlowH)!important}
@@ -2493,7 +2495,10 @@ html{animation:tzFlowH 12s ease-in-out infinite,tzFlowB 12s ease-in-out infinite
 .ps130 .ps-best{box-shadow:0 0 0 4px color-mix(in srgb,var(--tzFlowB) 18%,transparent)!important}
 .st-rail button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--tzFlowH)!important}
 #studio .st-resize:hover::after,#studio .st-resize.on::after{background:var(--tzFlowB)!important}
-@media(prefers-reduced-motion:reduce){html{animation:none}}
+html .tzGo,html .tzFree{animation:tzFlowH 12s ease-in-out infinite!important}
+html .tzPlay .tzFree{animation:tzStamp .7s 1.4s cubic-bezier(.2,.9,.3,1.4) both,tzFlowH 12s ease-in-out infinite!important}
+@media(prefers-reduced-motion:reduce){html .tzGo,html .tzFree,html .tzPlay .tzFree{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.mpBar::before,.mpb-new,.mpb-card .mpb-go,.tzGo,.tzFree,.tzHero-h .tzL2,.st-rail button[aria-pressed=true],.chip[aria-pressed=true],.design[aria-pressed=true],.tools button[aria-pressed=true],.qm-kinds button[aria-pressed="true"],.pw-tabs button[aria-selected=true],.ps130 .ps-best,.tzMood-t.on,#tzFile .tf-chips button.on,.mp-look.best,.tzw-r input:focus,.tzw-r textarea:focus,.pw-text:focus,#studio .st-resize:hover::after,#studio .st-resize.on::after{animation:none}}
 </style>
 </body>
 </html>

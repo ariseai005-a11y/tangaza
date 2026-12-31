@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "3250cc52171e",
+ "pack": "19772dd53226",
  "packUrl": "app/pack.zip",
  "packMB": 1.72,
  "packMinCode": 6,
- "build": "tangaza-2026-12-31a",
+ "build": "tangaza-2026-12-31b",
  "apkDate": "2026-12-16",
- "notes": "v134: Many photos banner shows real Tangaza posters; Many posts and Magic Post show real templates with sample photos before you add yours; moods now show on every look and change the whole post, and words stay readable"
+ "notes": "v135: smoother app: the moving colours run only on the items that use them, and the design row in Many posts / Magic Post draws only what is on screen and reuses unchanged pictures"
 }
