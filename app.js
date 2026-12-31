@@ -11266,7 +11266,7 @@ const STAT = {q:[], t:null, sent:false};
 const statId = (k, store) => { try { let v = store.getItem(k); if (!v){ v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); store.setItem(k, v); } return v; } catch(e){ return 'x' + Math.random().toString(36).slice(2); } };
 const STAT_VISITOR = statId('tangaza.v', localStorage), STAT_SESSION = statId('tangaza.s', sessionStorage);
 /* v66: which version this phone runs, in 10 letters: a18-1210g = Android app 18 with the build of 10 Dec (g); w-1210g = website */
-const TZ_BUILD = 'tangaza-2026-12-31f';
+const TZ_BUILD = 'tangaza-2026-12-31g';
 function tzVerTag(){ const b = (TZ_BUILD.match(/(\d\d)-(\d\d)([a-z]*)$/) || []).slice(1).join('') || 'dev';
   let a = ''; try { if (window.TangazaAndroid && TangazaAndroid.version) a = String(TangazaAndroid.version()).split('.').pop(); } catch(e){}
   return ((a ? 'a' + a : 'w') + '-' + b).slice(0, 10); }
@@ -12204,7 +12204,7 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
   const sceneOf = post => mpTidy(withPost(post, () => buildScene(post.fmt, post.si)), post);
   function designsFor(tpl){   // the designs this seller may use (Pro designs only for Pro users)
     const keep = state.tpl; state.tpl = tpl;
-    try { return shownStyles().map(([st, i]) => ({i, name:st.name, pro:typeof tzProStyle === 'function' && tzProStyle(i)})).filter(x => isProUser() || !x.pro); }
+    try { return shownStyles().filter(([st]) => !st.many).map(([st, i]) => ({i, name:st.name, pro:typeof tzProStyle === 'function' && tzProStyle(i)})).filter(x => isProUser() || !x.pro); }   // v138: many-photo designs are for one poster, not one per photo
     finally { state.tpl = keep; }
   }
   const drawPost = (c, post) => { try { drawSmall(c, sceneOf(post)); } catch(e){} };
@@ -12319,8 +12319,8 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
       const title = w.title || S.biz || tr('Order now'), sub = w.title && S.biz ? S.biz : w.line, sub2 = w.title && S.biz ? w.line : '';
       const tall = H > W*1.4, mid = !wide && !tall, big = (wide ? 150 : mid ? 116 : 128)*s;
       const th = big*0.95 + (sub ? 78*s : 0) + (sub2 ? 46*s : 0) + (S.phone ? 160*s : pr ? 100*s : 0);
-      const tb = wide ? {x:pad, y:pad, w:W*0.40, h:th} : mid ? {x:pad, y:pad, w:W*(H > W*1.1 ? 0.42 : 0.47), h:th} : {x:pad, y:pad + 20*s, w:W - 2*pad, h:th};
-      const hb = wide ? {x:W*0.44, y:-H*0.02, w:W*0.58, h:H*0.68} : mid ? {x:W*0.44, y:-H*0.01, w:W*0.58, h:H*0.60} : {x:0, y:tb.y + th + 50*s, w:W, h:H*0.32};
+      const bR = pr && S.phone && !wide ? 270*s : 0, tb = wide ? {x:pad, y:pad, w:W*0.40, h:th} : mid ? {x:pad, y:pad, w:W*0.41, h:th} : {x:pad, y:pad + 20*s, w:W - 2*pad - bR, h:th};
+      const hb = wide ? {x:W*0.44, y:-H*0.02, w:W*0.58, h:H*0.68} : mid ? {x:W*0.47, y:-H*0.01, w:W*0.55, h:H*0.60} : {x:0, y:tb.y + th + 50*s, w:W, h:H*0.32};
       const sy = Math.max(hb.y + hb.h, tb.y + th) + 18*s, sb = {x:pad, y:sy, w:W - 2*pad, h:H - sy - pad};
       // text: big name, script line, Order now + the phone
       let ty = tb.y + big*0.62;
@@ -12415,7 +12415,7 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
     const th = (wide ? 0 : (t.sub ? 290 : 220)*s);
     if (wide){ K.T((t.title || '').toUpperCase(), pad, H*0.30, W*0.30, 120*s, P.ink, {fam:'anton', weight:'400', align:'left'}); if (t.sub) K.T(t.sub, pad, H*0.30 + 100*s, W*0.30, 40*s, P.acc, {weight:'700', align:'left'});
       if (t.band) K.T(t.band, pad, H*0.30 + 160*s, W*0.30, 30*s, P.ink, {weight:'600', align:'left'}); if (pr) K.B('burst', pr, onlyW(pr), pad, H*0.30 + 200*s, 230*s, 230*s, P.acc, P.accInk, {rot:-8}); }
-    else { K.T((t.title || '').toUpperCase(), W/2, pad + 80*s, W - 2*pad, 128*s, P.ink, {fam:'anton', weight:'400'}); if (t.sub) K.T(t.sub, W/2, pad + 175*s, W - 2*pad, 42*s, P.acc, {weight:'700'});
+    else { const bw2 = pr ? 230*s : 0; K.T((t.title || '').toUpperCase(), W/2 - bw2/2, pad + 80*s, W - 2*pad - bw2, 128*s, P.ink, {fam:'anton', weight:'400'}); if (t.sub) K.T(t.sub, W/2 - bw2/2, pad + 175*s, W - 2*pad - bw2, 42*s, P.acc, {weight:'700'});
       if (pr) K.B('burst', pr, onlyW(pr), W - pad - 210*s, pad - 20*s, 210*s, 210*s, P.acc, P.accInk, {rot:10}); }
     const C = wide ? {x:W*0.36, y:pad, w:W*0.64 - pad, h:H - fh - 2*pad} : {x:pad, y:pad + th, w:W - 2*pad, h:H - fh - pad - th - pad};
     let fz = 0; if (free.length){ fz = C.h*0.26; freeRow(K, free, C.x, C.y + C.h - fz, C.w, fz); fz += 12*s; }
@@ -12447,11 +12447,11 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
     const th = (t.sub ? 240 : 180)*s; if (P.tbg) K.R(W*0.12, pad - 10*s, W*0.76, th - 50*s, P.tbg, {r:30*s, shadow:18});   // a solid label, so the title reads well on a busy pattern
     K.T(t.title, W/2, pad + 70*s, W*0.7, 110*s, P.ink, {fam:P.fam || 'dancing', weight:'700', tshadow:P.tsh});
     if (t.sub) K.T(t.sub.toUpperCase(), W/2, pad + 160*s, W - 2*pad, 32*s, P.acc, {weight:'800', ls:4*s});
-    if (pr) K.B('burst', pr, onlyW(pr), W - pad - 200*s, pad - 10*s, 200*s, 200*s, P.acc, P.accInk, {rot:12});
     const C = {x:pad, y:pad + th, w:W - 2*pad, h:H - fh - pad - th - pad}; let fz = 0; if (free.length){ fz = C.h*0.25; freeRow(K, free, C.x, C.y + C.h - fz, C.w, fz); fz += 10*s; }
     const nF = framed.length; if (!nF) return; const tilts = [-5, 4, -3, 6, -6, 3, -4, 5];
     cells(nF, C.x + 20*s, C.y + 20*s, C.w - 40*s, C.h - fz - 40*s, 34*s, !wide && H > W*1.1).forEach((c0, i) => { const m = 14*s, rot = tilts[i % 8];
       K.R(c0.x, c0.y, c0.w, c0.h, '#ffffff', {rot, shadow:26}); K.I(framed[i], c0.x + m, c0.y + m, c0.w - 2*m, c0.h - 2*m, {rot}); });
+    if (pr) K.B('burst', pr, onlyW(pr), W - pad - 210*s, C.y + C.h - fz - 210*s, 210*s, 210*s, P.acc, P.accInk, {rot:12});
     if (t.band) K.T(t.band, W/2, H - fh - pad/2, W - 2*pad, 28*s, P.ink, {weight:'600'}); }});
   const MORE_LOOKS = [
     boardL('board', 'Menu board', [7, 8], {bg:'#17201B', head:'#F6E9E4', headInk:'#3B2A2A', rib:'#111111', ribInk:'#ffffff', acc:'#16A34A', band:'#0B0F0D', bandInk:'#F9A8D4', frame:'#ffffff', stripes:['#2563EB', '#F97316', '#FACC15'], plateBg:'rgba(22,163,74,.22)'}),
@@ -12584,6 +12584,29 @@ document.querySelectorAll('main > div').forEach(col => col.addEventListener('whe
       foot2(K, H - foot, foot, {w, fg:'#831843', sub:'#9D174D', pb:'#9D174D', pf:'#ffffff'}); }}
   ];
   const looksFor = n => { const b = (FORMATS[MP.fmt] && FORMATS[MP.fmt].h/FORMATS[MP.fmt].w > 1.5 && n <= 4 ? LOOKS.find(l => l.id === 'story') : null) || LOOKS.find(l => l.best.includes(n)) || LOOKS[1]; return [b, ...LOOKS.filter(l => l !== b)]; };   // v124c: tall Status posts with few photos look best full-screen
+  /* v138 Part 3: many-photo designs in the editor's Designs list — the seller's photos (or the examples) placed like a street signboard */
+  function manyDesign(fk, si, sample){
+    const st = STYLES[si], look = LOOKS.find(l => l.id === st.many), t0 = TEMPLATES[state.tpl] || {};
+    const example = sample || (t0.sample && isEmptyData(state.data[state.tpl]));
+    const d = example ? null : state.data[state.tpl] || {}, pics = [];
+    const add = v => { if (!v) return; if (typeof v === 'string'){ const im = samplePhoto(v); pics.push(im || {__ph:true, src:v}); } else pics.push(v); };
+    if (d){ add(d.hero && typeof d.hero !== 'string' ? d.hero : null); (d.items || []).forEach(i => add(i.img)); }
+    if (!pics.length){ const seen = new Set(); (t0.variants || []).forEach(v => exPhotos(v.data).forEach(u => { if (!seen.has(u) && seen.size < 6){ seen.add(u); add(u); } })); }
+    const it = (d && d.items || []).find(i => i.name || i.price) || {}, title = (d && d.title) || it.name || tr(t0.label || '') || '';
+    const w = {title, line:(d && (d.note || d.message)) || t0.cta || '', price:it.price || ''};
+    const keep = {b:state.business, p:state.phone, l:state.location, m:state.momo}, ex = example && !state.business;
+    if (ex){ state.business = t0.sampleBiz || ''; state.phone = '0788 123 456'; state.location = 'Kigali'; }
+    let sc; try { const K = kit(fk); look.build(K, pics, w); sc = K.scene; } finally { if (ex){ state.business = keep.b; state.phone = keep.p; state.location = keep.l; state.momo = keep.m; } }
+    sc.els.forEach(e => { if (e.type === 'image' && e.img && e.img.__ph){ e.src = e.img.src; e.img = null; e.soft = true; e.c1 = '#d6d3d1'; e.c2 = '#a8a29e'; } });
+    sc.example = example && !sample; return sc; }
+  try {
+    const MANY = [['resto', 'Restaurant board'], ['board', 'Menu board'], ['circles', 'Menu circles'], ['boardKitenge', 'Kitenge board'], ['slant', 'Slants'], ['honey', 'Honeycomb'], ['prints', 'Photo prints'], ['boardBlue', 'Tech board'], ['restoGold', 'Gold diamonds'], ['printsParty', 'Party prints']];
+    const first = []; MANY.forEach(([id, n]) => { if (!LOOKS.find(l => l.id === id)) return; first.push(STYLES.length); STYLES.push({name:n, many:id}); });
+    STYLE_FIRST.splice(3, 0, ...first.slice(0, 3)); STYLE_FIRST.push(...first.slice(3));   // a few near the top, the rest after the first designs
+    const bs1 = buildScene; buildScene = function(fk, si, sample){ const idx = si ?? styleOf(state.tpl), st = STYLES[idx]; if (st && st.many){ try { return manyDesign(fk, idx, sample); } catch(er){} } return bs1.apply(this, arguments); };
+    try { TZ_NEW.s = TZ_NEW.s || {}; first.forEach(i => TZ_NEW.s[i] = 'launch'); } catch(er){}
+    setTimeout(() => { try { renderDesigns(); } catch(er){} }, 0);
+  } catch(er){}
   /* v138 Part 2: the many-photo looks also live in Photo Studio, in a "Many photos" group, filled with its example photos */
   function psMany(K, look, cfg, fmt){ const pics = [], src = new Map();
     for (let i = 0; i < 6; i++){ const e = K.I(cfg.alt && i >= 4 ? cfg.alt : cfg.cat, i, 0, 0, 10, 10); K.els.pop(); if (e.img){ pics.push(e.img); src.set(e.img, e.src); } else pics.push({__ph:true, src:e.src}); }

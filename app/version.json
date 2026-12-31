@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "86b65450d0c9",
+ "pack": "5a27c222a3bd",
  "packUrl": "app/pack.zip",
  "packMB": 1.73,
  "packMinCode": 6,
- "build": "tangaza-2026-12-31f",
+ "build": "tangaza-2026-12-31g",
  "apkDate": "2026-12-16",
- "notes": "v138 part 2: Photo Studio has a new Many photos (signboards) group with 23 templates in 5 sections: food and drinks, shops and fashion, beauty, phones and tech, events"
+ "notes": "v138 part 3: 10 many-photo signboard designs in the editor's Designs list for every kind of business; they use the seller's own photos; price badges never cover the title"
 }
