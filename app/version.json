@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "ec2fba98c275",
+ "pack": "bdd7fb447f00",
  "packUrl": "app/pack.zip",
  "packMB": 1.75,
  "packMinCode": 6,
- "build": "tangaza-2027-01-02b",
+ "build": "tangaza-2027-01-02c",
  "apkDate": "2026-12-16",
- "notes": "Moods now change the whole design: 48 new mood designs (3 per mood) in Magic Post"
+ "notes": "Cut-out person and Photo background designs (they follow the mood); editor Mood panel can make the whole design again in the mood"
 }
