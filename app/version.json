@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "bdd7fb447f00",
+ "pack": "0ecb9059d204",
  "packUrl": "app/pack.zip",
  "packMB": 1.75,
  "packMinCode": 6,
- "build": "tangaza-2027-01-02c",
+ "build": "tangaza-2027-01-02d",
  "apkDate": "2026-12-16",
- "notes": "Cut-out person and Photo background designs (they follow the mood); editor Mood panel can make the whole design again in the mood"
+ "notes": "Calm side bar: 6 main tabs (Designs, Elements, Text, Photos, Magic, Style) + More; Show all tabs switch"
 }
