@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "c0e435786c50",
+ "pack": "ec2fba98c275",
  "packUrl": "app/pack.zip",
- "packMB": 1.74,
+ "packMB": 1.75,
  "packMinCode": 6,
- "build": "tangaza-2027-01-02a",
+ "build": "tangaza-2027-01-02b",
  "apkDate": "2026-12-16",
- "notes": "v140: Fix it (hard-to-read words) now picks a readable colour from the word's own colour, the design's colours and bright colours, not only white; a row of colours and a try-another button let you choose"
+ "notes": "Moods now change the whole design: 48 new mood designs (3 per mood) in Magic Post"
 }
