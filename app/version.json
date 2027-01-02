@@ -3,11 +3,11 @@
  "name": "1.0.45",
  "apk": "app/Tangaza.apk",
  "apkMB": 32.9,
- "pack": "66284a2ae1dd",
+ "pack": "c0e435786c50",
  "packUrl": "app/pack.zip",
  "packMB": 1.74,
  "packMinCode": 6,
- "build": "tangaza-2026-12-31i",
+ "build": "tangaza-2027-01-02a",
  "apkDate": "2026-12-16",
- "notes": "v139b: Editorial label stays inside the photo, Bento title always fits above the price, Layered cards sit low so faces stay free"
+ "notes": "v140: Fix it (hard-to-read words) now picks a readable colour from the word's own colour, the design's colours and bright colours, not only white; a row of colours and a try-another button let you choose"
 }
